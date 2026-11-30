@@ -85,7 +85,7 @@ for (const url of urls) {
     console.log(`FAIL ${url} (${secs}s)\n     ${text}`);
     continue;
   }
-  const body = text;
+  const body = text.replace(/^\[Fetched web content [^\n]*\n\n/, ""); // the preview shows the page, not the marker
   const scripts = Object.entries(SCRIPTS).map(([k, re]) => [k, (body.match(re) || []).length]).filter(([, n]) => n > 50).map(([k]) => k);
   const broken = (body.match(/�/g) || []).length;
   rows.push(`| ${url} | ${broken ? `${broken} broken chars` : "ok"}, ${body.length} chars | ${secs}s |`);

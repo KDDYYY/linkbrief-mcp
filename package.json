@@ -18,6 +18,8 @@
     "cli.mjs",
     "search.mjs",
     "changes.mjs",
+    "parse-worker.mjs",
+    "guard-proxy.mjs",
     "icon.png"
   ],
   "engines": {

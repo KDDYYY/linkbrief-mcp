@@ -4,6 +4,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { startGuardProxy } from "./guard-proxy.mjs";
 
 const CANDIDATES = {
   win32: [
@@ -59,8 +60,18 @@ export function sliceImage(bytes, mimeType, { tileHeight = 1500, overlap = 60, m
   return run;
 }
 
+// A page can stall the browser after loading (an alert() waiting for a click, a script that never yields), and
+// page.content() then waits forever: dialogs are dismissed, and each step and the whole render have deadlines.
+const RENDER_LIMIT_MS = 45_000;
+const within = (ms, promise, what) => Promise.race([promise, new Promise((_, fail) => setTimeout(() => fail(new Error(what)), ms).unref())]);
+
 async function renderNow(url, checkUrl) {
-  return withBrowser(async (page) => {
+  return withBrowser((page) => within(RENDER_LIMIT_MS, renderIn(page, url, checkUrl), `The page did not finish rendering within ${RENDER_LIMIT_MS / 1000} seconds in the browser: ${url}`));
+}
+
+async function renderIn(page, url, checkUrl) {
+  {
+    page.on("dialog", (d) => d.dismiss().catch(() => {}));
     await page.setRequestInterception(true);
     const allowed = new Map(); // host -> Promise<boolean>
     page.on("request", async (req) => {
@@ -69,15 +80,51 @@ async function renderNow(url, checkUrl) {
         const u = new URL(req.url());
         if (u.protocol === "data:" || u.protocol === "blob:") return await req.continue();
         if (!allowed.has(u.host)) allowed.set(u.host, checkUrl(u.href).then(() => true, () => false));
-        return (await allowed.get(u.host)) ? await req.continue() : await req.abort("blockedbyclient");
+        if (!(await allowed.get(u.host))) return await req.abort("blockedbyclient");
+        approvedHosts.add(u.hostname.replace(/^\[|\]$/g, ""));
+        return await req.continue();
       } catch { /* request already handled or page closed */ }
     });
     const response = await page.goto(url, { waitUntil: "networkidle2", timeout: 30000 }).catch((err) => {
       if (!/timeout/i.test(err.message)) throw err; // slow pages: use what has rendered so far
       return null;
     });
-    return { url: page.url(), status: response?.status() ?? 200, html: await page.content() };
-  });
+    await within(5000, page.evaluate(markConcealed), "hidden-text check timed out").catch(() => {});
+    return { url: page.url(), status: response?.status() ?? 200, html: await within(10_000, page.content(), `The page stopped responding after loading: ${url}`) };
+  }
+}
+
+// Text a person cannot see but an extractor would read, a known way to slip instructions to AI agents: moved far
+// off-screen, near-zero font size or transparent, or the same colour as its background. Marked here, where the real styles
+// are known, and removed by page.mjs. display:none is left alone (closed tabs and menus hold real content).
+// Runs in the page.
+function markConcealed() {
+  const rgba = (c) => { const m = /rgba?\(([\d.]+), ([\d.]+), ([\d.]+)(?:, ([\d.]+))?\)/.exec(c); return m ? m.slice(1, 5).map((x, i) => (x === undefined && i === 3 ? 1 : Number(x))) : null; };
+  const background = (el) => {
+    for (let n = el; n; n = n.parentElement) {
+      const c = rgba(getComputedStyle(n).backgroundColor);
+      if (c && c[3] > 0.9) return c;
+      if (getComputedStyle(n).backgroundImage !== "none") return null; // text over an image: colour says nothing
+    }
+    return [255, 255, 255, 1];
+  };
+  for (const el of document.body.querySelectorAll("*")) {
+    const own = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 0);
+    if (!own) continue;
+    const s = getComputedStyle(el);
+    if (s.display === "none") continue;
+    const r = el.getBoundingClientRect();
+    const color = rgba(s.color);
+    const bg = color && background(el);
+    // Long text only: a short white-on-white line is more likely a heading over a background drawn another way.
+    const sameColour = bg && color[3] > 0.9 && el.textContent.trim().length >= 40 && Math.abs(color[0] - bg[0]) + Math.abs(color[1] - bg[1]) + Math.abs(color[2] - bg[2]) < 12;
+    // Transparent text is a gradient heading when the background is clipped to it.
+    const transparent = color && color[3] === 0 && s.backgroundClip !== "text" && s.webkitBackgroundClip !== "text";
+    // Not opacity: fade-in animations start every block at 0 until it scrolls into view.
+    if (r.right < -1000 || r.bottom < -1000 || parseFloat(s.fontSize) <= 1 || transparent || sameColour) {
+      el.setAttribute("data-linkbrief-concealed", "");
+    }
+  }
 }
 
 // One browser is kept for IDLE_MS after its last use, so pages read one after another skip Chrome's start-up
@@ -94,16 +141,30 @@ async function launch() {
     throw new Error("JavaScript rendering needs the optional puppeteer-core package (npm install puppeteer-core).");
   }
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "linkbrief-")); // fresh profile: no cookies or logins
-  const args = ["--no-first-run", "--no-default-browser-check", "--lang=ko-KR"];
+  // Chrome's own background traffic (component and safe-browsing updates, Google account checks) is turned off:
+  // linkbrief contacts only the pages it is asked to read.
+  const args = ["--no-first-run", "--no-default-browser-check", "--lang=ko-KR", "--disable-background-networking", "--disable-component-update",
+    "--disable-sync", "--disable-domain-reliability", "--disable-client-side-phishing-detection", "--no-pings", "--disable-features=OptimizationHints,MediaRouter,AutofillServerCommunication"];
   // Same proxy as plain requests (see page.mjs); Chrome takes NO_PROXY as a semicolon list.
   const proxy = process.env.HTTPS_PROXY || process.env.https_proxy || process.env.HTTP_PROXY || process.env.http_proxy;
   const noProxy = process.env.NO_PROXY || process.env.no_proxy;
   if (proxy) args.push(`--proxy-server=${proxy}`);
   if (proxy && noProxy) args.push(`--proxy-bypass-list=${noProxy.split(",").map((s) => s.trim()).filter(Boolean).join(";")}`);
+  // Without a corporate proxy, Chrome connects through linkbrief's own guard proxy (guard-proxy.mjs), so its
+  // connections are checked like linkbrief's (DNS rebinding included). Behind a corporate proxy, that proxy
+  // resolves names and its rules apply, as for plain requests.
+  // Only hosts a page request was just approved for: Chrome's own background traffic never passes that check.
+  const guard = !proxy && browserLookup ? await startGuardProxy(browserLookup, (host) => approvedHosts.has(host)) : null;
+  if (guard) args.push(`--proxy-server=http://127.0.0.1:${guard.port}`);
   const browser = puppeteer.launch({ executablePath, headless: true, userDataDir: dir, args });
-  browser.catch(() => removeDir(dir));
-  return { browser, dir, timer: null };
+  browser.catch(() => { removeDir(dir); guard?.close(); });
+  return { browser, dir, timer: null, guard };
 }
+
+// The DNS lookup that refuses private addresses (page.mjs's guardedLookup), set by page.mjs.
+let browserLookup = null;
+const approvedHosts = new Set();
+export const setBrowserLookup = (lookup) => { browserLookup = lookup; };
 
 // Windows can keep profile files locked for a moment after close; leftovers in tmp are harmless.
 function removeDir(dir) {
@@ -114,6 +175,7 @@ async function closeShared(s) {
   if (shared === s) shared = null;
   const browser = await s.browser.catch(() => null);
   await browser?.close().catch(() => {});
+  s.guard?.close();
   removeDir(s.dir);
 }
 
