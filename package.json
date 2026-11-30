@@ -17,6 +17,7 @@
     "sites.mjs",
     "cli.mjs",
     "search.mjs",
+    "changes.mjs",
     "icon.png"
   ],
   "engines": {

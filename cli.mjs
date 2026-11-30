@@ -16,6 +16,7 @@ Options:
   --outline          Only the headings, with section sizes
   --section <name>   One section: "#3" or heading text
   --attachments      Also read the documents attached to the page (.hwp, .hwpx, .pdf, ...)
+  --changes          Only what changed since the last --changes read (saved on this PC)
   --comments         Also the comments under the post or article
   --links            Keep link URLs in the text
   --render           Open the page in your Chrome/Edge first (normally automatic)
@@ -32,7 +33,7 @@ export async function cli(argv) {
       args: argv[0] === "read" ? argv.slice(1) : argv,
       allowPositionals: true,
       options: {
-        find: { type: "string" }, outline: { type: "boolean" }, section: { type: "string" }, attachments: { type: "boolean" }, comments: { type: "boolean" },
+        find: { type: "string" }, outline: { type: "boolean" }, section: { type: "string" }, attachments: { type: "boolean" }, comments: { type: "boolean" }, changes: { type: "boolean" },
         links: { type: "boolean" }, render: { type: "boolean" }, max: { type: "string" }, start: { type: "string" }, help: { type: "boolean", short: "h" },
       },
     });
@@ -46,7 +47,7 @@ export async function cli(argv) {
     return o.help || argv[0] !== "read" ? 0 : 2;
   }
   const args = {
-    url: positionals[0], include_links: !!o.links, render: !!o.render, outline: !!o.outline, attachments: !!o.attachments, comments: !!o.comments,
+    url: positionals[0], include_links: !!o.links, render: !!o.render, outline: !!o.outline, attachments: !!o.attachments, comments: !!o.comments, changes: !!o.changes,
     ...(o.find && { find: o.find }), ...(o.section && { section: o.section }),
     ...(o.max && { max_length: Number(o.max) }), ...(o.start && { start_index: Number(o.start) }),
   };

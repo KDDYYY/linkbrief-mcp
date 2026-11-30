@@ -25,6 +25,8 @@ import { zipSync, strToU8 } from "fflate";
 import { normalizeUrl, naverCafeIds, pickFor, sites, stackExchangeSite } from "./sites.mjs";
 import { formatResults, naverSearch } from "./search.mjs";
 import { aiAgentsFor, formatComments } from "./tools.mjs";
+import { compareWithLast, diffLines } from "./changes.mjs";
+import os from "node:os";
 
 const fixture = (name) => fs.readFileSync(new URL(`./fixtures/${name}`, import.meta.url), "utf8");
 
@@ -564,6 +566,29 @@ const makeHwp = (paragraphs, { flags = 1 } = {}) => {
   [process.env.NAVER_CLIENT_ID, process.env.NAVER_CLIENT_SECRET] = saved;
   if (saved[0] === undefined) delete process.env.NAVER_CLIENT_ID;
   if (saved[1] === undefined) delete process.env.NAVER_CLIENT_SECRET;
+}
+
+// Changes since the last read: saved only when asked, line-set diff, off switch, oldest snapshots pruned
+{
+  const dir = fs.mkdtempSync(`${os.tmpdir()}/linkbrief-snap-`);
+  const saved = process.env.LINKBRIEF_SNAPSHOT_DIR;
+  process.env.LINKBRIEF_SNAPSHOT_DIR = dir;
+  const u = "https://board.example/notices";
+  const day = Date.UTC(2026, 10, 29, 9, 30);
+  assert.match((await compareWithLast(u, "# Notices\n- Notice A\n- Notice B", { now: day })).text, /^\[First read of this page with changes=true/);
+  assert.equal((await compareWithLast(u, "# Notices\n- Notice A\n- Notice B", { now: day + 1000 })).text, "[No change since the last read (2026-11-29 09:30 UTC).]");
+  assert.equal((await compareWithLast(u, "# Notices\n- Notice C\n- Notice A")).text,
+    "[Changes since the last read (2026-11-29 09:30 UTC): 1 line(s) added, 1 removed, 0 with only numbers changed.]\n\nAdded:\n+ - Notice C\n\nRemoved:\n- - Notice B");
+  assert.deepEqual(diffLines("| Post 1 | views 10 |\n| Post 2 | views 5 |", "| Post 3 | views 0 |\n| Post 1 | views 12 |\n| Post 2 | views 5 |"),
+    { added: ["| Post 1 | views 12 |"], removed: [], updated: ["| Post 3 | views 0 |"] }, "one old line pairs with one new line: counts stay right");
+  assert.deepEqual(diffLines("| Price | 10,000원 |\nOld title", "| Price | 12,000원 |\nNew title"), { added: ["New title"], removed: ["Old title"], updated: ["| Price | 12,000원 |"] });
+  assert.match((await compareWithLast("https://board.example/other", "x")).text, /^\[First read/, "per URL");
+  for (let i = 0; i < 205; i++) await compareWithLast(`https://many.example/${i}`, "x");
+  assert.equal(fs.readdirSync(dir).length, 200);
+  process.env.LINKBRIEF_SNAPSHOT_DIR = "off";
+  assert.match((await compareWithLast(u, "x")).text, /turned off/);
+  if (saved === undefined) delete process.env.LINKBRIEF_SNAPSHOT_DIR; else process.env.LINKBRIEF_SNAPSHOT_DIR = saved;
+  fs.rmSync(dir, { recursive: true, force: true });
 }
 
 // Comments: innermost comment items with an author and a text part; wrappers, notices, deleted ones and reply boxes skipped
