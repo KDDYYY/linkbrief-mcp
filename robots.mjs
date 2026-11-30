@@ -2,8 +2,10 @@
 // LINKBRIEF_ROBOTS=always (a person opening a link is not a crawler).
 export const AGENT = "linkbrief";
 
-// Rules for our agent: the most specific matching "User-agent" group (linkbrief, else *).
-export function parseRobots(text) {
+// Rules for an agent (ours by default): the most specific matching "User-agent" group (that agent, else *).
+// namedOnly: only a group that names the agent counts (an AI opt-out names the agent; "*" is a crawler rule).
+export function parseRobots(text, agent = AGENT, { namedOnly = false } = {}) {
+  agent = agent.toLowerCase();
   const groups = [];
   let current = null;
   let lastWasAgent = false;
@@ -22,7 +24,8 @@ export function parseRobots(text) {
       if (current && (key === "allow" || key === "disallow")) current.rules.push({ allow: key === "allow", path: value });
     }
   }
-  const mine = groups.filter((g) => g.agents.some((a) => a !== "*" && AGENT.startsWith(a)));
+  const mine = groups.filter((g) => g.agents.some((a) => a !== "*" && agent.startsWith(a)));
+  if (namedOnly) return mine.flatMap((g) => g.rules);
   return (mine.length ? mine : groups.filter((g) => g.agents.includes("*"))).flatMap((g) => g.rules);
 }
 
@@ -39,10 +42,22 @@ export function isAllowed(rules, pathAndQuery) {
   return !best || best.allow;
 }
 
-// Per-origin cache of parsed rules. A missing or unreadable robots.txt allows everything.
+// Per-origin cache of robots.txt text. A missing or unreadable robots.txt allows everything.
 const cache = new Map();
+const robotsText = (u, fetchRobots) => {
+  if (!cache.has(u.origin)) cache.set(u.origin, fetchRobots(`${u.origin}/robots.txt`).catch(() => ""));
+  return cache.get(u.origin);
+};
 export async function robotsAllows(url, fetchRobots) {
   const u = new URL(url);
-  if (!cache.has(u.origin)) cache.set(u.origin, fetchRobots(`${u.origin}/robots.txt`).then(parseRobots, () => []));
-  return isAllowed(await cache.get(u.origin), u.pathname + u.search);
+  return isAllowed(parseRobots(await robotsText(u, fetchRobots)), u.pathname + u.search);
+}
+
+// AI assistants reading a page because a user asked (not crawlers) have their own robots.txt names. Returns the
+// first of these agents the site explicitly disallows for this page, or "" if none.
+export const AI_USER_AGENTS = ["Claude-User", "ChatGPT-User", "Perplexity-User"];
+export async function aiOptOut(url, agents, fetchRobots) {
+  const u = new URL(url);
+  const text = await robotsText(u, fetchRobots);
+  return agents.find((agent) => !isAllowed(parseRobots(text, agent, { namedOnly: true }), u.pathname + u.search)) || "";
 }

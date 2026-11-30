@@ -55,6 +55,24 @@ const makeHwp = (paragraphs, { flags = 1 } = {}) => {
   return Buffer.from(CFB.write(doc, { type: "buffer" }));
 };
 
+// A "scanned" PDF: one gray picture per page and no text layer.
+const makeScanPdf = (pages = 1, w = 400, h = 560) => {
+  const pixels = Buffer.alloc(w * h, 255);
+  for (let y = 40; y < h - 40; y += 24) pixels.fill(30, y * w + 40, y * w + w - 40); // dark "lines of text"
+  const img = zlib.deflateSync(pixels);
+  const objs = [Buffer.from(`<< /Type /Catalog /Pages 2 0 R >>`), Buffer.from(`<< /Type /Pages /Kids [${Array.from({ length: pages }, (_, i) => `${3 + i * 2} 0 R`).join(" ")}] /Count ${pages} >>`)];
+  for (let i = 0; i < pages; i++) {
+    const s = "q 595 0 0 842 0 0 cm /Im1 Do Q";
+    objs.push(Buffer.from(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im1 ${3 + pages * 2} 0 R >> >> /Contents ${4 + i * 2} 0 R >>`));
+    objs.push(Buffer.from(`<< /Length ${s.length} >>\nstream\n${s}\nendstream`));
+  }
+  objs.push(Buffer.concat([Buffer.from(`<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} /ColorSpace /DeviceGray /BitsPerComponent 8 /Filter /FlateDecode /Length ${img.length} >>\nstream\n`), img, Buffer.from("\nendstream")]));
+  const parts = [Buffer.from("%PDF-1.4\n")]; const offsets = []; let size = parts[0].length;
+  objs.forEach((o, i) => { offsets.push(size); const b = Buffer.concat([Buffer.from(`${i + 1} 0 obj\n`), o, Buffer.from("\nendobj\n")]); parts.push(b); size += b.length; });
+  parts.push(Buffer.from(`xref\n0 ${objs.length + 1}\n0000000000 65535 f \n${offsets.map((o) => `${String(o).padStart(10, "0")} 00000 n \n`).join("")}trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${size}\n%%EOF\n`));
+  return Buffer.concat(parts);
+};
+
 const hits = {};
 const routes = {
   "/article": (req, res) => send(res, 200, "text/html", page("Plain article", para("First.") + para("Second."), '<meta name="author" content="Ann"><meta property="article:published_time" content="2026-01-02T03:04:05Z">')),
@@ -75,6 +93,7 @@ const routes = {
   "/files/notes.docx": (req, res) => send(res, 200, "application/octet-stream", docx("Word text from a link")),
   "/files/bomb.docx": (req, res) => send(res, 200, "application/octet-stream", Buffer.from(zipSync({ "word/document.xml": new Uint8Array(61 * 1024 * 1024).fill(32) }))),
   "/files/old.hwp": (req, res) => send(res, 200, "application/octet-stream", Buffer.from("HWP Document File")),
+  "/files/scan.pdf": (req, res) => send(res, 200, "application/pdf", makeScanPdf(12)),
   "/files/real.hwp": (req, res) => send(res, 200, "application/octet-stream", makeHwp(["한글 본문입니다"])),
   // Government-style downloads: generic type, the name only in Content-Disposition (raw UTF-8 or nothing at all).
   "/common/download.do": (req, res) => {
@@ -96,8 +115,11 @@ const routes = {
   "/img/poster.png": (req, res) => { hits.referer = req.headers.referer; send(res, 200, "image/png", makePng(400, 300)); },
   "/img/tiny.png": (req, res) => send(res, 200, "image/png", makePng(16, 16)),
   "/short": (req, res) => send(res, 200, "text/html", "<html><body><p>tiny</p></body></html>"),
-  "/app-shell": (req, res) => send(res, 200, "text/html", `<html><head><title>App</title></head><body><noscript>이 페이지를 실행하려면 자바스크립트를 사용해야 합니다.</noscript><div id="__nuxt"><nav>${"Menu item text for the app shell. ".repeat(10)}</nav></div></body></html>`),
-  "/robots.txt": (req, res) => send(res, 200, "text/plain", "User-agent: *\nDisallow: /docs/secret\nDisallow: /private"),
+  "/app-shell": (req, res) => send(res, 200, "text/html", `<html><head><title>App</title></head><body><noscript>이 페이지를 실행하려면 자바스크립트를 사용해야 합니다.</noscript><div id="__nuxt"><div class="menu">${"Menu item text for the app shell. ".repeat(10)}</div></div></body></html>`),
+  "/robots.txt": (req, res) => send(res, 200, "text/plain", "User-agent: *\nDisallow: /docs/secret\nDisallow: /private\n\nUser-agent: Claude-User\nDisallow: /no-claude\nDisallow: /no-ai\n\nUser-agent: ChatGPT-User\nDisallow: /no-ai"),
+  "/no-claude": (req, res) => routes["/article"](req, res),
+  "/no-ai": (req, res) => routes["/article"](req, res),
+  "/noai-meta": (req, res) => send(res, 200, "text/html", page("No AI please", para("Body."), '<meta name="robots" content="index, noai">')),
   "/private": (req, res) => routes["/article"](req, res),
   "/counted": (req, res) => { hits.counted = (hits.counted || 0) + 1; routes["/article"](req, res); },
   "/docs/": (req, res) => send(res, 200, "text/html", page("Docs home", para('<a href="intro">Intro</a> <a href="/docs/api#auth">API</a> <a href="/blog/">Blog</a> <a href="/docs/logo.png">logo</a> <a href="/docs/secret">secret</a>'))),
@@ -312,6 +334,13 @@ delete process.env.LINKBRIEF_ROBOTS;
   assert.ok(!r.err, r.text);
   assert.match(r.text, /=== Attachment 1 of 1: 공고문\.hwp \(also offered as pdf\) ===\n# 공고문\nSource: Hangul document[^\n]*\n\n모집 인원은 3명입니다\n\n접수 마감 12월 5일/);
   assert.doesNotMatch(r.text, /Attachment[^\n]*사진\.zip/, "a zip is not read as an attachment");
+  // A scanned PDF: no text layer, so its first pages come as images, with a note saying how many.
+  let scan = await client.callTool({ name: "fetch_page", arguments: { url: `${base}/files/scan.pdf` } });
+  assert.ok(!scan.isError, scan.content[0].text);
+  assert.match(scan.content[0].text, /This PDF is scanned: its pages are pictures, with no text layer\. Pages 1–8 of 12 are attached as images for you to read; the other 4 are not attached\./);
+  assert.match(scan.content[0].text, /\[This page's content is mostly in images: 8 attached below\./);
+  assert.deepEqual([...new Set(scan.content.slice(1).map((c) => `${c.type} ${c.mimeType}`))], ["image image/png"]);
+
   // A book in a series ends with the next one, for the agent to offer.
   r = await call("fetch_page", { url: `${base}/series/5` });
   assert.match(r.text, /\[Related links\. Offer to read one next if it would help the user:\]\n- Next: Book six — http:\/\/127\.0\.0\.1:\d+\/series\/6/);
@@ -327,6 +356,36 @@ delete process.env.LINKBRIEF_ROBOTS;
   r = await call("fetch_page", { url: `${base}/app-shell` });
   assert.ok(!r.err, r.text);
   assert.match(r.text, /Menu item text for the app shell/);
+
+  // AI opt-out: robots.txt rules naming the assistant in use, or "noai" on the page. This client's name ("test") is
+  // unknown, so every AI assistant name counts; "*" crawler rules do not (a person opening a link is not a crawler).
+  r = await call("fetch_page", { url: `${base}/no-claude` });
+  assert.ok(r.err && /asks AI assistants not to read its pages for users \(robots\.txt disallows Claude-User\)/.test(r.text), r.text);
+  assert.doesNotMatch(r.text, /issues\/new/, "no report link: the site chose this");
+  r = await call("fetch_page", { url: `${base}/noai-meta` });
+  assert.ok(r.err && /"noai" in the page's robots settings/.test(r.text), r.text);
+  r = await call("fetch_page", { url: `${base}/private` });
+  assert.ok(!r.err, "a * crawler rule is not an AI opt-out");
+  {
+    const asClient = async (name) => {
+      const [cs, ss] = InMemoryTransport.createLinkedPair();
+      await createServer().connect(ss);
+      const c = new Client({ name, version: "0" });
+      await c.connect(cs);
+      return async (path) => { const x = await c.callTool({ name: "fetch_page", arguments: { url: `${base}${path}` } }); return x.isError ? "refused" : "read"; };
+    };
+    const claude = await asClient("claude-code"), codex = await asClient("codex-mcp-client");
+    assert.deepEqual([await claude("/no-claude"), await claude("/no-ai"), await claude("/article")], ["refused", "refused", "read"]);
+    assert.deepEqual([await codex("/no-claude"), await codex("/no-ai")], ["read", "refused"], "only the assistant the site names is refused");
+  }
+  process.env.LINKBRIEF_AI_OPT_OUT = "note";
+  r = await call("fetch_page", { url: `${base}/no-claude` });
+  assert.ok(!r.err);
+  assert.match(r.text, /\[This site asks AI assistants not to read its pages for users \(robots\.txt disallows Claude-User\)\. Tell the user\.\]\n\n# Plain article/);
+  process.env.LINKBRIEF_AI_OPT_OUT = "ignore";
+  r = await call("fetch_page", { url: `${base}/no-claude` });
+  assert.ok(!r.err && !/asks AI assistants/.test(r.text));
+  delete process.env.LINKBRIEF_AI_OPT_OUT;
 
   // A failure that may be an unhandled site offers a prefilled issue; deliberate refusals and server errors do not.
   r = await call("fetch_page", { url: `${base}/short` });

@@ -3,6 +3,7 @@
 import { lookup as dnsLookup } from "node:dns";
 import dns from "node:dns/promises";
 import net from "node:net";
+import zlib from "node:zlib";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { Readability } from "@mozilla/readability";
@@ -10,7 +11,7 @@ import { parseHTML } from "linkedom";
 import TurndownService from "turndown";
 import { findBrowser, renderPage, sliceImage } from "./browser.mjs";
 import { documentKind, isGenericType, officeToMarkdown, sniffKind } from "./office.mjs";
-import { robotsAllows } from "./robots.mjs";
+import { aiOptOut, robotsAllows } from "./robots.mjs";
 import { normalizeUrl, pickFor, sites } from "./sites.mjs";
 
 const MAX_BYTES = 5 * 1024 * 1024;
@@ -107,6 +108,18 @@ function dropHidden(document) {
 }
 
 const prepare = (html) => dropHidden(labelLinks(inlineFrames(unwrapMediaWikiHeadings(parseHTML(html).document))));
+
+// Page furniture that can sit inside the extracted area (a site's <main> often holds it): navigation and
+// breadcrumbs, share buttons, and short screen-reader-only labels naming page regions ("사이트 이동경로",
+// "콘텐츠 영역"). Longer screen-reader text is kept: it can be real content.
+const FURNITURE = 'nav, [role="navigation"], .breadcrumb, .breadcrumbs, .share, .sns, .social-share, .share-buttons, .skip, .skip-link, .skipnav, .util';
+const SR_ONLY = ".sr-only, .blind, .visually-hidden, .screen-out, .screen_out, .a11y-hidden, .tooltip"; // tooltips: hover text, not content
+function dropFurniture(html) {
+  const { document } = parseHTML(`<html><body>${html}</body></html>`);
+  document.querySelectorAll(FURNITURE).forEach((el) => el.remove());
+  for (const el of document.querySelectorAll(SR_ONLY)) if (el.textContent.trim().length <= 40) el.remove();
+  return document.body.innerHTML;
+}
 
 // A card is a list item built from several short blocks (product or listing cards: name, tagline, price,
 // coupon price). Items with any long block (listicles, steps) or a nested list or table are not cards.
@@ -273,7 +286,7 @@ export function extract(html, { links = true, pick, url } = {}) {
     const key = anchorKey(h.textContent);
     if (id && key && !(key in anchors)) anchors[key] = id;
   }
-  const content = useArticle ? article.content : document.body?.innerHTML || html;
+  const content = dropFurniture(useArticle ? article.content : document.body?.innerHTML || html);
   return { title, byline, siteName, published, hrefs, anchors, attachments: attachmentsOf(document, url), related: relatedLinks(document, url), images: contentImages(content, url), markdown: toMarkdown(compactCards(content), { links }) };
 }
 
@@ -290,6 +303,7 @@ export function tidyMarkdown(markdown, { links = true } = {}) {
     .replace(/\[\s*\]\([^)]*\)/g, "") // links left empty once icons/images were dropped
     .replace(/^([ \t]*(?:-|\d+\.)) {2,}/gm, "$1 ") // turndown pads list markers to 4 columns
     .replace(/[ \t ]+$/gm, "")
+    .replace(/^[ \t]*[-*+]$/gm, "") // list items left empty once icon-only buttons were dropped
     .replace(/^[ \t ]+(?![-*+] |\d+\. )/gm, "") // stray indentation (often NBSP); keeps nested list items
     .replace(/\n{3,}/g, "\n\n")
     .trim();
@@ -602,7 +616,72 @@ export async function pdfToMarkdown(bytes) {
   const markdown = text.map((t, i) => `## Page ${i + 1}\n\n${t.replace(/[ \t]+\n/g, "\n").trim()}`).join("\n\n");
   // Office/HWP defaults such as "User" or "Administrator" are not real authors.
   const author = /^(user|admin(istrator)?|owner|unknown|microsoft.*)$/i.test(info.Author || "") ? "" : info.Author || "";
-  return { title: info.Title || "", byline: author, published: info.CreationDate || "", pages: totalPages, markdown };
+  const result = { title: info.Title || "", byline: author, published: info.CreationDate || "", pages: totalPages, markdown };
+  // Scanned PDFs have pages but no text: each page's scan goes to the agent as images it can read itself.
+  if (!markdown.replace(/## Page \d+/g, "").trim()) Object.assign(result, await scannedPages(pdf, totalPages));
+  return result;
+}
+
+// The largest picture on each page (the scan), shrunk to the width the model reads and cut into overlapping tiles,
+// for the first pages up to maxTiles. No browser or canvas needed: pdf.js gives the pixels, zlib writes the PNG.
+// shortcut: only the first pages are attached; a reader asking about page 30 of a scan gets a note, not the page.
+async function scannedPages(pdf, totalPages, { maxTiles = 8 } = {}) {
+  const { extractImages } = await import("unpdf");
+  const blocks = [];
+  let pagesShown = 0;
+  for (let n = 1; n <= totalPages && blocks.length < maxTiles; n++) {
+    const images = await extractImages(pdf, n).catch(() => []);
+    const scan = images.sort((a, b) => b.width * b.height - a.width * a.height)[0];
+    if (!scan || scan.width < 200 || scan.height < 200) continue;
+    blocks.push(...pixelTiles(scan, { maxTiles: maxTiles - blocks.length }));
+    pagesShown = n;
+  }
+  if (!blocks.length) throw new Error("PDF has no extractable text and no page images (an empty or vector-only drawing?)");
+  const rest = totalPages - pagesShown;
+  return {
+    markdown: `This PDF is scanned: its pages are pictures, with no text layer. Pages 1–${pagesShown} of ${totalPages} are attached as images for you to read${rest ? `; the other ${rest} are not attached` : ""}.`,
+    imageBlocks: blocks,
+  };
+}
+
+// Raw pixels (1, 3 or 4 channels) -> PNG tiles at most maxWidth wide and tileHeight high, overlapping so no line
+// of text is cut in two. Shrinks by a whole factor, averaging each square of pixels.
+export function pixelTiles({ data, width, height, channels }, { maxWidth = 1568, tileHeight = 1568, overlap = 48, maxTiles = 8 } = {}) {
+  const k = Math.max(1, Math.ceil(width / maxWidth));
+  const w = Math.floor(width / k), h = Math.floor(height / k);
+  const small = k === 1 ? data : new Uint8Array(w * h * channels);
+  if (k > 1) {
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) for (let c = 0; c < channels; c++) {
+      let sum = 0;
+      for (let dy = 0; dy < k; dy++) for (let dx = 0; dx < k; dx++) sum += data[((y * k + dy) * width + x * k + dx) * channels + c];
+      small[(y * w + x) * channels + c] = sum / (k * k);
+    }
+  }
+  // Even tiles: a 1,753-row page becomes two of ~900 rows, not 1,568 rows plus a blank sliver.
+  const count = Math.max(1, Math.ceil((h - overlap) / (tileHeight - overlap)));
+  const rows = Math.ceil((h + (count - 1) * overlap) / count);
+  const tiles = [];
+  for (let i = 0; i < count && i < maxTiles; i++) {
+    const top = Math.min(i * (rows - overlap), Math.max(0, h - rows));
+    const end = Math.min(h, top + rows);
+    tiles.push({ data: encodePng(small.subarray(top * w * channels, end * w * channels), w, end - top, channels).toString("base64"), mimeType: "image/png" });
+  }
+  return tiles;
+}
+
+function encodePng(pixels, width, height, channels) {
+  const stride = width * channels;
+  const raw = Buffer.alloc((stride + 1) * height); // each row starts with filter type 0
+  for (let y = 0; y < height; y++) Buffer.from(pixels.buffer, pixels.byteOffset + y * stride, stride).copy(raw, y * (stride + 1) + 1);
+  const chunk = (type, body) => {
+    const len = Buffer.alloc(4); len.writeUInt32BE(body.length);
+    const crc = Buffer.alloc(4); crc.writeUInt32BE(zlib.crc32(Buffer.concat([Buffer.from(type), body])));
+    return Buffer.concat([len, Buffer.from(type), body, crc]);
+  };
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(width, 0); ihdr.writeUInt32BE(height, 4);
+  ihdr[8] = 8; ihdr[9] = { 1: 0, 3: 2, 4: 6 }[channels]; // gray, RGB, RGBA
+  return Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), chunk("IHDR", ihdr), chunk("IDAT", zlib.deflateSync(raw)), chunk("IEND", Buffer.alloc(0))]);
 }
 
 // The file name in Content-Disposition. Korean servers send it percent-encoded, as raw UTF-8, or as raw EUC-KR;
@@ -629,7 +708,31 @@ const cache = new Map();
 
 // Returns { url, text }: "# title", a source line, then the main content as Markdown.
 // render: true goes straight to the headless browser; otherwise it is only a fallback.
-export function fetchText(raw, { links = true, render = false } = {}) {
+// AI opt-out: a site can ask AI assistants not to read its pages for users, by naming them in robots.txt
+// (Claude-User, ChatGPT-User, Perplexity-User) or with "noai" in its robots meta tag or X-Robots-Tag header.
+// aiAgents: the robots.txt names that stand for the assistant using linkbrief (none: not checked).
+// LINKBRIEF_AI_OPT_OUT=respect (default) refuses such pages, note reads them and says so, ignore skips the check.
+// Crawler rules for "*" are not an AI opt-out: a person opening one link is not a crawler.
+// shortcut: robots.txt is checked for the address given, not for a different host it may redirect to.
+const aiMode = () => (["note", "ignore"].includes(process.env.LINKBRIEF_AI_OPT_OUT) ? process.env.LINKBRIEF_AI_OPT_OUT : "respect");
+export async function fetchText(raw, { aiAgents = [], ...options } = {}) {
+  const mode = aiMode();
+  const check = mode !== "ignore" && aiAgents.length > 0;
+  let agent = "";
+  if (check) {
+    let url;
+    try { url = normalizeUrl(raw); } catch { url = null; }
+    if (url) agent = await aiOptOut(url, aiAgents, fetchRobotsText);
+  }
+  const optedOut = (why) => new Error(`${new URL(raw).host} asks AI assistants not to read its pages for users (${why}). linkbrief respects this; the user can open the page in a browser instead.`);
+  if (agent && mode === "respect") throw optedOut(`robots.txt disallows ${agent}`);
+  const page = await fetchCached(raw, options);
+  if (check && page.noai && mode === "respect") throw optedOut('"noai" in the page\'s robots settings');
+  const why = agent ? `robots.txt disallows ${agent}` : check && page.noai ? '"noai" in its robots settings' : "";
+  return why ? { ...page, text: `[This site asks AI assistants not to read its pages for users (${why}). Tell the user.]\n\n${page.text}` } : page;
+}
+
+function fetchCached(raw, { links = true, render = false } = {}) {
   const key = `${links}|${render}|${raw}`;
   const hit = cache.get(key);
   if (hit && Date.now() - hit.at < CACHE_MS) return hit.promise;
@@ -657,6 +760,7 @@ async function fetchRendered(url, links) {
   if (isBotWall(rendered.html)) throw botWallError(rendered.url);
   if (rendered.status >= 400) throw new Error(`Fetch failed in browser: HTTP ${rendered.status} for ${rendered.url}`);
   const page = extract(rendered.html, { links, pick: pickFor(rendered.url), url: rendered.url });
+  page.noai = hasNoai(rendered.html);
   if (page.markdown.length < 200 && !page.images.length && !page.attachments.length) throw new Error(`Page text too short even after JavaScript rendering - page may need login: ${rendered.url}`);
   return result(rendered.url, page);
 }
@@ -749,7 +853,7 @@ async function fetchPlain(raw, { links }) {
     if (kind) {
       bytes ??= await readBytes(res, MAX_PDF_BYTES);
       page = kind === "pdf" ? await pdfToMarkdown(bytes) : officeToMarkdown(bytes, kind);
-      if (kind === "pdf" && !page.markdown.replace(/## Page \d+/g, "").trim()) throw new Error(`PDF has no extractable text (scanned images?): ${url}`);
+      // A scanned PDF has no text but comes with its page images (see pdfToMarkdown).
       if (!page.markdown.trim()) throw new Error(`Document has no text: ${url}`);
       if (!page.title && filename) page.title = filename.replace(/\.[a-z0-9]+$/i, "");
     } else if (/^text\/(plain|(x-)?markdown)\b/i.test(type)) {
@@ -761,6 +865,7 @@ async function fetchPlain(raw, { links }) {
       const html = await readBody(res);
       if (isBotWall(html)) throw botWallError(url);
       page = extract(html, { links, pick: pickFor(url), url });
+      page.noai = hasNoai(html, res.headers.get("x-robots-tag"));
       if (page.markdown.length < 200 && !page.images.length && !page.attachments.length) throw browserRetryable(`Page text too short (${page.markdown.length} chars) - page may need JavaScript or login: ${url}`, url);
       // A short page whose <noscript> says JavaScript is needed is an app shell with some menu text (Nuxt, React):
       // the caller also tries the browser and keeps whichever has more content.
@@ -773,11 +878,19 @@ async function fetchPlain(raw, { links }) {
 const NEEDS_JS = /<noscript[^>]*>[^<]*(enable javascript|javascript (is )?(required|disabled)|requires javascript|turn on javascript|need(s)? (to enable )?javascript|자바스크립트|javascript를|javascript가)/i;
 
 // imagesOnly: the text is too thin to be the content, so the content is probably in the images (posters, job ads).
+// "noai" in <meta name="robots"> or the X-Robots-Tag header: the page opts out of AI use.
+function hasNoai(html, header = "") {
+  if (/\bnoai\b/i.test(header || "")) return true;
+  return [...html.matchAll(/<meta\b[^>]*>/gi)].some(([tag]) => /name\s*=\s*["']?robots\b/i.test(tag) && /content\s*=\s*["'][^"']*\bnoai\b/i.test(tag));
+}
+
 function result(url, page) {
   const images = page.images || [];
   // thin: the page's own text is too short to be its content ("see the attached notice").
   const thin = page.markdown.length < 500;
-  return { url, text: formatPage({ url, ...page }), hrefs: page.hrefs, anchors: page.anchors, images, imagesOnly: images.length > 0 && thin, attachments: page.attachments || [], related: page.related || [], thin };
+  // imageBlocks: images already made (scanned PDF pages), attached as they are instead of downloaded.
+  const imageBlocks = page.imageBlocks || [];
+  return { url, text: formatPage({ url, ...page }), hrefs: page.hrefs, anchors: page.anchors, images, imageBlocks, imagesOnly: (images.length > 0 || imageBlocks.length > 0) && thin, attachments: page.attachments || [], related: page.related || [], thin, noai: !!page.noai };
 }
 
 const IMAGE_TYPE = /^image\/(png|jpeg|gif|webp)$/;

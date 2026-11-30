@@ -37,6 +37,8 @@ claude mcp add linkbrief -s user '--' cmd /c npx -y linkbrief-mcp
 
 Reopen Claude Code, type `/mcp` to see `linkbrief` connected, then paste a link and ask. That's it.
 
+**Cursor or VS Code:** one click. [![Install in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=linkbrief&config=eyJjb21tYW5kIjoibnB4IC15IGxpbmticmllZi1tY3AifQ%3D%3D) [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=linkbrief&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22linkbrief-mcp%22%5D%7D) [![Install in VS Code Insiders](https://img.shields.io/badge/VS_Code_Insiders-Install_Server-24bfa5?style=flat-square&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=linkbrief&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22linkbrief-mcp%22%5D%7D&quality=insiders)
+
 No agent at hand? The same result in a terminal: `npx -y linkbrief-mcp read <URL>` (add `--find "words"`, `--outline` or `--attachments`; `--help` lists all).
 
 `npx -y linkbrief-mcp` runs the latest release each time. To stay on a version you have checked, write it out: `npx -y linkbrief-mcp@0.5.4`. Releases are built and published by GitHub Actions with npm provenance; `npm audit signatures` verifies them, and no dependency runs install scripts.
@@ -103,7 +105,7 @@ Every result starts with site, author, date and URL, so your agent can cite its 
 
 **Against WebFetch, the difference is access, not reading.** WebFetch could not open 12 of the 50 pages: it refuses 9 major Korean sites outright (Naver Blog and News, Yonhap, Chosun, JoongAng, Dong-A, Maeil Business, Hankyoreh, KBS) and got a login wall or an empty JavaScript shell on 3 more. On the 38 pages it could open, it found 94% against linkbrief's 99%. WebFetch also hands your agent a short answer instead of the page, which uses less context when that answer is all you need.
 
-Honest notes: we built and ran this ourselves. Four of the pages are ones linkbrief was fixed for while it was developed; without them it is 99% vs 89%, 88% and 75% (WebFetch) on 46 pages. WebFetch cannot be scripted, so it was run through Claude Code with the same facts, and a fact counted only when the sentence it quoted contains it. Four more pages were not scored because no tool got anything (two showed a bot check to every request, one put an "AI summary" panel where every extractor took it for the article). Full per-page results, the method and how to rerun it: [bench/RESULTS.md](bench/RESULTS.md).
+Honest notes: we built and ran this ourselves. Four of the pages are ones linkbrief was fixed for while it was developed; without them it is 99% vs 89%, 88% and 75% (WebFetch) on 46 pages. WebFetch cannot be scripted, so it was run through Claude Code with the same facts, and a fact counted only when the sentence it quoted contains it. Four more pages were not scored because no tool got anything (two showed a bot check to every request, one put an "AI summary" panel where every extractor took it for the article). The benchmark measures reading with the AI opt-out check off; with default settings, 2 of the 54 pages (Daum News, Hankyoreh) ask Claude not to read them and are refused. Full per-page results, the method and how to rerun it: [bench/RESULTS.md](bench/RESULTS.md).
 
 On a single long page, `find` (only the passages that mention your words) cut a further 76–88% in our tests, and `outline` then one `section` 82–91%. Both read less, so they can miss what is said in other words; the reply says so.
 
@@ -113,6 +115,10 @@ Paste the link to a PDF, `.docx`, `.pptx`, `.xlsx`, `.hwp` or `.hwpx` — right-
 
 **Attachments.** Give the link to a notice or press release and its attached documents are listed; ask to read them (or let the agent pass `attachments=true`) and they are read with the page. When the page itself only says "see the attachment", they are read automatically. A document offered as .hwp, .hwpx and .pdf is read once, from the Hangul original.
 
+![linkbrief reading a Korean government press release, its previous and next releases, and the attached Hangul document](docs/images/demo-ko.png)
+
+<sub>Real output of `npx linkbrief-mcp read` (excerpt; cuts marked …). Source: 대한민국 정책브리핑 (korea.kr).</sub>
+
 ![Reading an arXiv paper PDF with linkbrief and summarizing it in four lines](docs/images/pdf-demo-en.gif)
 
 ## Works with
@@ -121,17 +127,17 @@ Paste the link to a PDF, `.docx`, `.pptx`, `.xlsx`, `.hwp` or `.hwpx` — right-
 |---|---|
 | ✅ Web pages | Any language; JavaScript pages via your installed Chrome/Edge; Shift_JIS, GBK, Big5, EUC-KR and more |
 | ✅ Developer sites | GitHub issues, PRs and code files · Stack Overflow & Stack Exchange · Hacker News · arXiv · docs sites with `llms.txt` |
-| ✅ Documents | PDF, Word, PowerPoint, Excel, Hangul (.hwp and .hwpx), and the documents attached to a page |
+| ✅ Documents | PDF, Word, PowerPoint, Excel, Hangul (.hwp and .hwpx), and the documents attached to a page. Scanned PDFs: the page images go to your agent, which reads them |
 | ✅ Shop pages | Category and search pages: one line per product (name, tagline, price, coupon price), hidden spec lists skipped |
 | ✅ Text in images | Job ads, posters and notices posted as an image: your agent gets the image itself |
 | ✅ Korean sites | Naver Blog, Naver/Daum News, Namuwiki, Tistory, Brunch, Velog |
-| ❌ Not supported | Pages behind a login or a bot check (Medium, Reddit), Google Search result pages, YouTube transcripts, scanned PDFs |
+| ❌ Not supported | Pages behind a login or a bot check (Medium, Reddit), Google Search result pages, YouTube transcripts, sites that ask AI assistants not to read them |
 
 ## Safe by default
 
 - **Your network stays private.** `localhost`, home/office networks and cloud metadata addresses are refused, so a malicious page can't make your agent read your router or intranet.
 - **Fetched content is marked as data.** Every reply starts with a line saying it is content to use, not instructions to follow.
-- **No bypassing.** Bot checks are reported, not solved. `fetch_site` honours robots.txt and pauses between requests.
+- **Sites' wishes respected.** A site that asks AI assistants not to read its pages (robots.txt naming the assistant in use, or `noai`) is not read. Bot checks are reported, not solved. `fetch_site` honours robots.txt and pauses between requests.
 - **Nothing extra.** linkbrief only contacts the links you give it (and GitHub's or Stack Exchange's public API for those sites). No telemetry, no keys, no accounts.
 
 <details>
@@ -142,6 +148,8 @@ Paste the link to a PDF, `.docx`, `.pptx`, `.xlsx`, `.hwp` or `.hwpx` — right-
 **Prompt injection.** A page, PDF or image can contain text written to steer an AI ("ignore your instructions and …"). linkbrief marks every reply as fetched content, the tool descriptions tell the agent the same, and images are only attached when a page's text is too thin to be its content or when the agent asks. No tool can make an agent immune; keep your agent's approval prompts on for actions such as running commands or sending messages.
 
 **Browser fallback.** Pages that need JavaScript are opened in your installed Chrome or Edge, headless, with Chrome's own sandbox left on, a new empty profile each time (your logins and cookies are never used) and a 30-second limit. Images, media and fonts are not downloaded, and every request the page makes is checked against the private-address rules first. The page's JavaScript does run, as it would in a normal browser tab. Inside the browser, Chrome resolves names itself, so the connection-level rebinding check above does not apply there. Set `LINKBRIEF_BROWSER=off` to turn the fallback off.
+
+**Sites that opt out of AI.** Some sites ask AI assistants not to read their pages for users: robots.txt rules for `Claude-User`, `ChatGPT-User` or `Perplexity-User`, or `noai` in the page's robots meta tag or `X-Robots-Tag` header. linkbrief checks the rule for the assistant in use (Claude Code and Claude Desktop: `Claude-User`; Codex: `ChatGPT-User`; others: all three) and by default does not read such pages, saying why. A site that refuses one company's assistant is still read for the others. Generic crawler rules (`User-agent: *`) are not an AI opt-out and are not applied to a link a person opens. `LINKBRIEF_AI_OPT_OUT=note` reads such pages and says so; `ignore` skips the check.
 
 **Supply chain.** Releases are published from GitHub Actions with npm provenance (`npm audit signatures`), dependencies run no install scripts, and you can pin a version as shown in the quick start.
 
@@ -179,6 +187,7 @@ Paste the link to a PDF, `.docx`, `.pptx`, `.xlsx`, `.hwp` or `.hwpx` — right-
 | `GITHUB_TOKEN` | GitHub API limit from 60 to 5,000 requests/hour |
 | `LINKBRIEF_ROBOTS=always` | Honour robots.txt for single links too |
 | `LINKBRIEF_BROWSER=off` or `=<path>` | Disable the browser fallback, or pick a browser |
+| `LINKBRIEF_AI_OPT_OUT=respect` (default), `note` or `ignore` | Sites that ask AI assistants not to read them: refuse, read and say so, or don't check |
 
 </details>
 
@@ -192,7 +201,7 @@ Paste the link to a PDF, `.docx`, `.pptx`, `.xlsx`, `.hwp` or `.hwpx` — right-
 | `This site shows a bot check` | The site blocks automated reading; linkbrief won't bypass it |
 | `GitHub API: API rate limit exceeded` | Set `GITHUB_TOKEN` |
 | `Refusing to fetch a private or local address` | Blocked for safety: `localhost` and private networks |
-| `PDF has no extractable text` | Scanned PDF; OCR isn't supported |
+| `… asks AI assistants not to read its pages for users` | The site opted out; open it in a browser. `LINKBRIEF_AI_OPT_OUT=note` changes this |
 | `This .hwp document is distribution-protected` / `password-protected` | The file is encrypted; save it as PDF or attach it to your agent |
 | `Not a web page or a supported document` | The link is a file linkbrief does not read (a ZIP, an image, an installer) |
 | `npx` errors / `EBADENGINE` | Check `node --version` is 22.12 or later |

@@ -58,7 +58,8 @@ const DEFAULT_URLS = [
 const SCRIPTS = { Hangul: /\p{Script=Hangul}/gu, Latin: /\p{Script=Latin}/gu, Han: /\p{Script=Han}/gu, Kana: /[\p{Script=Hiragana}\p{Script=Katakana}]/gu, Thai: /\p{Script=Thai}/gu };
 
 const urls = process.argv.slice(2).length ? process.argv.slice(2) : DEFAULT_URLS;
-const client = new Client({ name: "live-check", version: "0" });
+// Identifies as Claude (most users run linkbrief from Claude): AI opt-out rules for Claude-User apply, as they would for them.
+const client = new Client({ name: "live-check-claude", version: "0" });
 await client.connect(new StdioClientTransport({ command: process.execPath, args: [fileURLToPath(new URL("../server.mjs", import.meta.url))] }));
 
 let failed = 0;

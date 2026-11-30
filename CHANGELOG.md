@@ -11,8 +11,13 @@
 - **Command line:** `npx linkbrief-mcp read <URL>` prints what fetch_page returns (`--find`, `--outline`, `--section`, `--attachments`, `--links`, `--max`, `--start`). It runs the real tool in-process, so the result is identical.
 - **Report a site:** failures that may be a site linkbrief does not handle yet include a link to a prefilled GitHub issue (address, error, version; `.github/ISSUE_TEMPLATE/site-not-working.yml`). Nothing is sent unless the user submits it. Deliberate refusals, missing pages, server errors and protected files get no link.
 
+- **Scanned PDFs:** a PDF with pages but no text layer no longer fails: the scan on each page goes to the agent as images (shrunk to the width the model reads, cut into even tiles, up to 8), with a note on how many pages were attached. No browser or canvas needed.
+- **AI opt-out respected (default):** a page whose site asks the assistant in use not to read it for users (robots.txt naming `Claude-User`, `ChatGPT-User` or `Perplexity-User`; `noai` in the robots meta tag or `X-Robots-Tag`) is refused with the reason. The assistant comes from the MCP client's name (Claude, Codex, Perplexity; unknown clients: all three). Generic `*` crawler rules are not applied to a link a person opens. `LINKBRIEF_AI_OPT_OUT=note` reads and says so, `ignore` skips the check.
+- **Install buttons:** one-click install for Cursor and VS Code in the README, and a Korean demo image made from real output.
+
 ### Fixed
 - A short page with attachments is no longer rejected as "page text too short".
+- Page furniture inside the extracted area is dropped: navigation and breadcrumbs, share buttons, short screen-reader-only labels and tooltips, and list items left empty by icon-only buttons.
 - Attachments are only the page's own site's documents outside references and footnotes (Wikipedia's cited PDFs are sources, not attachments).
 - Pages read through site APIs (GitHub, Stack Exchange, Hacker News) return the same shape as other pages.
 

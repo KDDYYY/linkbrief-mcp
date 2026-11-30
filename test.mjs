@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import zlib from "node:zlib";
-import { attachmentName, extract, imageSize, toMarkdown, paginate, isBlockedIp, assertPublicUrl, readBody, formatPage, pdfToMarkdown, isBotWall, fetchText, outline, section, crawlSite, find } from "./page.mjs";
+import { attachmentName, extract, imageSize, pixelTiles, toMarkdown, paginate, isBlockedIp, assertPublicUrl, readBody, formatPage, pdfToMarkdown, isBotWall, fetchText, outline, section, crawlSite, find } from "./page.mjs";
 import { findBrowser, renderPage, sliceImage } from "./browser.mjs";
 
 // Minimal grayscale PNG of the given size (for image tests).
@@ -22,6 +22,7 @@ import { deflateSync } from "fflate";
 import { documentKind, officeKind, officeToMarkdown, sniffKind } from "./office.mjs";
 import { zipSync, strToU8 } from "fflate";
 import { normalizeUrl, naverCafeIds, pickFor, sites, stackExchangeSite } from "./sites.mjs";
+import { aiAgentsFor } from "./tools.mjs";
 
 const fixture = (name) => fs.readFileSync(new URL(`./fixtures/${name}`, import.meta.url), "utf8");
 
@@ -195,6 +196,13 @@ assert.equal(normalizeUrl("https://blog.google/"), "https://blog.google/");
   const mine = parseRobots("User-agent: *\nDisallow:\n\nUser-agent: linkbrief\nDisallow: /docs/");
   assert.ok(!isAllowed(mine, "/docs/a"), "our own group beats *");
   assert.ok(isAllowed(parseRobots(""), "/anything"));
+  // An AI opt-out names the agent: with namedOnly, "*" groups do not count
+  const ai = "User-agent: *\nDisallow: /\n\nUser-agent: Claude-User\nUser-agent: GPTBot\nDisallow: /news/";
+  assert.ok(!isAllowed(parseRobots(ai, "Claude-User", { namedOnly: true }), "/news/1"));
+  assert.ok(isAllowed(parseRobots(ai, "Claude-User", { namedOnly: true }), "/about"));
+  assert.deepEqual(parseRobots(ai, "ChatGPT-User", { namedOnly: true }), [], "not named: no rules, even though * disallows all");
+  assert.ok(!isAllowed(parseRobots(ai, "ChatGPT-User"), "/about"), "without namedOnly the * group applies as before");
+  assert.deepEqual([aiAgentsFor("claude-code"), aiAgentsFor("codex-mcp-client"), aiAgentsFor("Cursor")], [["Claude-User"], ["ChatGPT-User"], ["Claude-User", "ChatGPT-User", "Perplexity-User"]]);
   const multi = parseRobots("User-agent: a\nUser-agent: *\nDisallow: /x");
   assert.ok(!isAllowed(multi, "/x/1"), "consecutive User-agent lines share one group");
 }
@@ -482,6 +490,16 @@ const makeHwp = (paragraphs, { flags = 1 } = {}) => {
   const article = extract(`<html><body><article><p>Text.</p><a href="https://other.example/report.pdf">Report.pdf</a>
     <ol class="references"><li><cite><a href="/papers/source.pdf">source.pdf</a></cite></li></ol></article></body></html>`, { url: "https://wiki.example/wiki/A" });
   assert.deepEqual(article.attachments, [], "other sites' files and cited sources are not attachments");
+}
+
+// Scanned pages: shrunk to the width the model reads, cut into even overlapping tiles, valid PNGs
+{
+  const sizes = (w, h, channels, opts) => pixelTiles({ data: new Uint8Array(w * h * channels).fill(90), width: w, height: h, channels }, opts)
+    .map((t) => { assert.equal(t.mimeType, "image/png"); const s = imageSize(Buffer.from(t.data, "base64")); return `${s.width}x${s.height}`; });
+  assert.deepEqual(sizes(2481, 3507, 1), ["1240x901", "1240x901"], "an A4 scan at 300 dpi: half size, two even tiles");
+  assert.deepEqual(sizes(800, 600, 3), ["800x600"], "small enough: one tile, not resized");
+  assert.equal(sizes(1000, 9000, 4).length, 6);
+  assert.equal(sizes(1000, 9000, 4, { maxTiles: 2 }).length, 2);
 }
 
 // Related links: series previous/next from labels, rel=next, script links, see-also lists; no false "다음"
