@@ -1,6 +1,7 @@
 // Office documents from links: .docx, .pptx, .xlsx and .hwpx (Hangul). All are ZIP files of XML;
-// only the XML parts that hold text are unpacked. Binary .hwp is reported as unsupported.
-import { strFromU8, unzipSync } from "fflate";
+// only the XML parts that hold text are unpacked. Binary .hwp (HWP 5.0) is read from its OLE container.
+import CFB from "cfb";
+import { inflateSync, strFromU8, unzipSync } from "fflate";
 
 const TYPES = {
   "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "docx",
@@ -13,12 +14,33 @@ const TYPES = {
   "application/vnd.hancom.hwp": "hwp",
 };
 
-// Document kind from the Content-Type, or from the file extension when the server sends a generic type.
-export function officeKind(type, url) {
+// Content-Types servers use for "just download this" (government sites: application/x-download).
+const GENERIC = /^(application\/(octet-stream|zip|x-zip-compressed|download|x-download|force-download|unknown|binary)|binary\/octet-stream)$/;
+export const isGenericType = (type) => { const t = (type || "").split(";")[0].trim().toLowerCase(); return !t || GENERIC.test(t); };
+
+// Document kind (pdf, docx, pptx, xlsx, hwpx, hwp) from the Content-Type, or from the file name when the type is
+// generic. name is a URL or a file name from Content-Disposition (download.do?fileId=… links carry it only there).
+export function documentKind(type, name) {
   const t = (type || "").split(";")[0].trim().toLowerCase();
+  if (/^application\/(x-)?pdf$/.test(t)) return "pdf";
   if (TYPES[t]) return TYPES[t];
-  if (t && !/^(application\/(octet-stream|zip|x-zip-compressed|download|force-download)|binary\/octet-stream)$/.test(t)) return null;
-  return /\.(docx|pptx|xlsx|hwpx|hwp)$/i.exec(new URL(url).pathname)?.[1].toLowerCase() ?? null;
+  if (!isGenericType(t)) return null;
+  const path = /^https?:\/\//i.test(name || "") ? new URL(name).pathname : name || "";
+  return /\.(pdf|docx|pptx|xlsx|hwpx|hwp)$/i.exec(path)?.[1].toLowerCase() ?? null;
+}
+export const officeKind = (type, name) => { const kind = documentKind(type, name); return kind === "pdf" ? null : kind; };
+
+// Document kind from the first bytes, for downloads that give neither a useful type nor a name.
+export function sniffKind(bytes) {
+  const b = Buffer.from(bytes.subarray(0, 8));
+  if (b.length < 8) return null;
+  if (b.toString("latin1", 0, 5) === "%PDF-") return "pdf";
+  if (b.readUInt32BE(0) === 0xd0cf11e0) return "hwp"; // OLE container; hwp() says so if it is an old Word or Excel file instead
+  if (b.toString("latin1", 0, 2) !== "PK") return null;
+  const names = [];
+  try { unzipSync(new Uint8Array(bytes), { filter: (f) => { names.push(f.name); return false; } }); } catch { return null; }
+  const has = (prefix) => names.some((n) => n.startsWith(prefix));
+  return has("word/") ? "docx" : has("ppt/") ? "pptx" : has("xl/") ? "xlsx" : has("Contents/") ? "hwpx" : null;
 }
 
 const MAX_UNPACKED = 60 * 1024 * 1024;
@@ -140,8 +162,62 @@ function hwpx(files) {
   ).join("\n\n");
 }
 
+// Binary Hangul (.hwp, HWP 5.0): an OLE compound file whose BodyText/SectionN streams hold records; paragraph text
+// is in PARA_TEXT records as UTF-16LE, with control characters for tables, fields and objects in between.
+// Distribution-protected (배포용) and password-protected documents are encrypted and refused with a reason.
+// shortcut: table cells come out as consecutive paragraphs, not as a Markdown table.
+const HWPTAG_PARA_TEXT = 67;
+function hwp(bytes) {
+  let doc;
+  try { doc = CFB.read(Buffer.from(bytes), { type: "buffer" }); } catch { throw new Error("Not a readable .hwp file"); }
+  const stream = (name) => CFB.find(doc, name)?.content;
+  const header = stream("/FileHeader");
+  if (!header || !Buffer.from(header).toString("latin1", 0, 17).startsWith("HWP Document File")) throw new Error("Not a Hangul .hwp document (an old Word or Excel file?)");
+  const flags = Buffer.from(header).readUInt32LE(36);
+  if (flags & 2) throw new Error("This .hwp document is password-protected; it cannot be read");
+  if (flags & 4) throw new Error("This .hwp document is distribution-protected (배포용 문서); it cannot be read. Save it as PDF or attach it to your agent directly");
+  const compressed = flags & 1;
+  const paragraphs = [];
+  for (let n = 0; ; n++) {
+    const raw = stream(`/BodyText/Section${n}`);
+    if (!raw) break;
+    let data = Buffer.from(raw);
+    if (compressed) {
+      data = Buffer.from(inflateSync(new Uint8Array(data)));
+      if (data.length > MAX_UNPACKED) throw new Error("Document unpacks to more than 60 MB; not read");
+    }
+    for (let at = 0; at + 4 <= data.length; ) {
+      const head = data.readUInt32LE(at);
+      let size = head >>> 20;
+      at += 4;
+      if (size === 0xfff) { size = data.readUInt32LE(at); at += 4; }
+      if ((head & 0x3ff) === HWPTAG_PARA_TEXT) paragraphs.push(paraText(data.subarray(at, at + size)));
+      at += size;
+    }
+  }
+  return paragraphs.map((p) => p.replace(/[ \t]+/g, " ").trim()).filter(Boolean).join("\n\n");
+}
+
+// UTF-16LE text with control codes below 32: 10 is a line break, 13 ends the paragraph, 9 is a tab; codes 1-23
+// other than these take 8 code units (an object or field marker) and carry no text.
+function paraText(buf) {
+  let out = "";
+  for (let i = 0; i + 1 < buf.length; ) {
+    const c = buf.readUInt16LE(i);
+    if (c >= 32) { out += String.fromCharCode(c); i += 2; continue; }
+    if (c === 10) out += "\n";
+    else if (c === 9) out += "\t";
+    else if (c === 30 || c === 31) out += " "; // non-breaking and fixed-width spaces
+    i += c === 10 || c === 13 || c === 0 || c >= 24 ? 2 : 16;
+  }
+  return out;
+}
+
 export function officeToMarkdown(bytes, kind) {
-  if (kind === "hwp") throw new Error("Old binary .hwp files are not supported. Save it as .hwpx or PDF, or attach it to your agent directly.");
+  if (kind === "hwp") {
+    const markdown = hwp(bytes);
+    return { markdown, siteName: "Hangul document" };
+  }
   const files = unpack(bytes);
   const markdown = { docx, pptx, xlsx, hwpx }[kind](files).trim();
   const core = files["docProps/core.xml"] || "";

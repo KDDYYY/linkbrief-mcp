@@ -17,7 +17,7 @@ linkbrief is an MCP server for Claude, Codex, Cursor and other agents. It fetche
 ## Why linkbrief
 
 - **Opens what others can't, reads more of it.** On 50 Korean pages it got 99% of the article text checked. Claude Code's built-in WebFetch could not open 12 of them (major Korean news sites and Naver refuse it); the usual fetch-and-Readability approach and Jina Reader got 84–87% with two and four times the output ([benchmark](#benchmark)). Ask about one thing and `find` returns only the passages that mention it.
-- **Reads what others miss.** Content posted as an image (job ads, posters, notices: the images are handed to your agent, tall ones cut into readable tiles), JavaScript pages, PDFs, Word/PowerPoint/Excel, Stack Overflow, GitHub issues and PRs, whole docs sites (it follows `llms.txt`), and Asian sites in legacy encodings.
+- **Reads what others miss.** Content posted as an image (job ads, posters, notices: the images are handed to your agent, tall ones cut into readable tiles), JavaScript pages, PDFs, Word/PowerPoint/Excel, Hangul .hwp and .hwpx (also as attachments of a notice), Stack Overflow, GitHub issues and PRs, whole docs sites (it follows `llms.txt`), and Asian sites in legacy encodings.
 - **Runs on your machine.** No API key, no account, no cost. Works behind corporate proxies.
 - **Safe by default.** Private networks are blocked, bot checks are never bypassed, and nothing else is ever contacted.
 
@@ -105,7 +105,9 @@ On a single long page, `find` (only the passages that mention your words) cut a 
 
 ## PDFs and documents
 
-Paste the link to a PDF, `.docx`, `.pptx`, `.xlsx` or `.hwpx` — right-click a download link → *Copy link address*. For files on your computer, attach them to your agent directly.
+Paste the link to a PDF, `.docx`, `.pptx`, `.xlsx`, `.hwp` or `.hwpx` — right-click a download link → *Copy link address*. Government-style download links (`download.do?fileId=…`) work too: the file is recognized by its name or its first bytes. For files on your computer, attach them to your agent directly.
+
+**Attachments.** Give the link to a notice or press release and its attached documents are listed; ask to read them (or let the agent pass `attachments=true`) and they are read with the page. When the page itself only says "see the attachment", they are read automatically. A document offered as .hwp, .hwpx and .pdf is read once, from the Hangul original.
 
 ![Reading an arXiv paper PDF with linkbrief and summarizing it in four lines](docs/images/pdf-demo-en.gif)
 
@@ -115,7 +117,7 @@ Paste the link to a PDF, `.docx`, `.pptx`, `.xlsx` or `.hwpx` — right-click a 
 |---|---|
 | ✅ Web pages | Any language; JavaScript pages via your installed Chrome/Edge; Shift_JIS, GBK, Big5, EUC-KR and more |
 | ✅ Developer sites | GitHub issues, PRs and code files · Stack Overflow & Stack Exchange · Hacker News · arXiv · docs sites with `llms.txt` |
-| ✅ Documents | PDF, Word, PowerPoint, Excel, Hangul (.hwpx) |
+| ✅ Documents | PDF, Word, PowerPoint, Excel, Hangul (.hwp and .hwpx), and the documents attached to a page |
 | ✅ Shop pages | Category and search pages: one line per product (name, tagline, price, coupon price), hidden spec lists skipped |
 | ✅ Text in images | Job ads, posters and notices posted as an image: your agent gets the image itself |
 | ✅ Korean sites | Naver Blog, Naver/Daum News, Namuwiki, Tistory, Brunch, Velog |
@@ -156,6 +158,7 @@ Paste the link to a PDF, `.docx`, `.pptx`, `.xlsx` or `.hwpx` — right-click a 
 | `include_links` | false | Keep link URLs (off saves tokens) |
 | `render` | false | Use the browser first (normally automatic) |
 | `images` | false | Also attach the page's main images (up to 8). Automatic when the text is too thin to be the content |
+| `attachments` | false | Also read the documents attached to the page (up to 5; one copy per document). Automatic when the page itself says little; attachments are always listed |
 
 **`fetch_pages`** — up to 10 `urls`, `max_length_per_page` (8000), `include_links`.
 
@@ -186,7 +189,8 @@ Paste the link to a PDF, `.docx`, `.pptx`, `.xlsx` or `.hwpx` — right-click a 
 | `GitHub API: API rate limit exceeded` | Set `GITHUB_TOKEN` |
 | `Refusing to fetch a private or local address` | Blocked for safety: `localhost` and private networks |
 | `PDF has no extractable text` | Scanned PDF; OCR isn't supported |
-| `Old binary .hwp files are not supported` | Save as .hwpx or PDF |
+| `This .hwp document is distribution-protected` / `password-protected` | The file is encrypted; save it as PDF or attach it to your agent |
+| `Not a web page or a supported document` | The link is a file linkbrief does not read (a ZIP, an image, an installer) |
 | `npx` errors / `EBADENGINE` | Check `node --version` is 22.12 or later |
 
 </details>

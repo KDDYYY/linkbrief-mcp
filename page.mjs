@@ -3,12 +3,13 @@
 import { lookup as dnsLookup } from "node:dns";
 import dns from "node:dns/promises";
 import net from "node:net";
+import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { Readability } from "@mozilla/readability";
 import { parseHTML } from "linkedom";
 import TurndownService from "turndown";
 import { findBrowser, renderPage, sliceImage } from "./browser.mjs";
-import { officeKind, officeToMarkdown } from "./office.mjs";
+import { documentKind, isGenericType, officeToMarkdown, sniffKind } from "./office.mjs";
 import { robotsAllows } from "./robots.mjs";
 import { normalizeUrl, pickFor, sites } from "./sites.mjs";
 
@@ -136,6 +137,25 @@ function compactCards(html) {
   return document.body.innerHTML;
 }
 
+// Documents linked from the page (notices and press releases: 공고문.hwp, 붙임.pdf), from anywhere on it, since
+// file lists usually sit outside the article. A link counts when its text or address names a document linkbrief
+// reads; the name comes from the link text or the address. Download buttons repeating an address are merged.
+// shortcut: javascript: download links (fn_download('123')) have no address to follow and are not listed.
+const DOC_NAME = /[^/\\\s"'<>|]*[^/\\"'<>|]*?\.(hwp|hwpx|pdf|docx|xlsx|pptx)(?![a-z0-9])/i;
+function attachmentsOf(document, base) {
+  const found = new Map();
+  for (const a of document.querySelectorAll("a[href]")) {
+    let u;
+    try { u = new URL(a.getAttribute("href"), base); } catch { continue; }
+    if (!/^https?:$/.test(u.protocol) || found.has(u.href)) continue;
+    const text = a.textContent.replace(/\s+/g, " ").trim();
+    const name = DOC_NAME.exec(text)?.[0].trim() || DOC_NAME.exec(decodeURIComponent(u.pathname.split("/").pop() || ""))?.[0];
+    if (name) found.set(u.href, { name, url: u.href });
+    if (found.size >= 20) break;
+  }
+  return [...found.values()];
+}
+
 // Category and search pages: the content is a grid of cards (products, listings), which the extractor
 // skips because each card is one big link. A grid is a list of at least 8 items, mostly cards; menus and
 // listicles are not. shortcut: lists (ul/ol) only; grids built from bare <div>s are not found.
@@ -197,7 +217,7 @@ export function extract(html, { links = true, pick, url } = {}) {
     if (id && key && !(key in anchors)) anchors[key] = id;
   }
   const content = useArticle ? article.content : document.body?.innerHTML || html;
-  return { title, byline, siteName, published, hrefs, anchors, images: contentImages(content, url), markdown: toMarkdown(compactCards(content), { links }) };
+  return { title, byline, siteName, published, hrefs, anchors, attachments: attachmentsOf(document, url), images: contentImages(content, url), markdown: toMarkdown(compactCards(content), { links }) };
 }
 
 // HTML fragment -> tidy Markdown (also used for API bodies, which need no Readability).
@@ -528,7 +548,22 @@ export async function pdfToMarkdown(bytes) {
   return { title: info.Title || "", byline: author, published: info.CreationDate || "", pages: totalPages, markdown };
 }
 
-const isPdf = (type, url) => /^application\/(x-)?pdf\b/i.test(type) || (/^(application|binary)\/octet-stream\b/i.test(type) && /\.pdf$/i.test(new URL(url).pathname));
+// The file name in Content-Disposition. Korean servers send it percent-encoded, as raw UTF-8, or as raw EUC-KR;
+// fetch exposes raw header bytes as Latin-1 characters, so those bytes are decoded again here.
+export function attachmentName(header) {
+  if (!header) return "";
+  const star = /filename\*\s*=\s*([\w-]+)?'[^']*'([^;]+)/i.exec(header);
+  if (star) { try { return decodeURIComponent(star[2].trim()); } catch { /* fall back to filename= */ } }
+  const plain = /filename\s*=\s*("([^"]*)"|[^;]+)/i.exec(header);
+  let name = (plain?.[2] ?? plain?.[1] ?? "").trim();
+  if (!name) return "";
+  if (/%[0-9a-f]{2}/i.test(name)) { try { name = decodeURIComponent(name); } catch { /* keep as is */ } }
+  if (/[\u0080-ÿ]/.test(name) && !/[^\u0000-ÿ]/.test(name)) {
+    const raw = Buffer.from(name, "latin1");
+    try { name = new TextDecoder("utf-8", { fatal: true }).decode(raw); } catch { name = new TextDecoder("euc-kr").decode(raw); }
+  }
+  return path.basename(name.replace(/\\/g, "/"));
+}
 
 // Pages are cached briefly so reading a long page in parts (start_index) does not refetch it.
 const CACHE_MS = 10 * 60 * 1000;
@@ -565,7 +600,7 @@ async function fetchRendered(url, links) {
   if (isBotWall(rendered.html)) throw botWallError(rendered.url);
   if (rendered.status >= 400) throw new Error(`Fetch failed in browser: HTTP ${rendered.status} for ${rendered.url}`);
   const page = extract(rendered.html, { links, pick: pickFor(rendered.url), url: rendered.url });
-  if (page.markdown.length < 200 && !page.images.length) throw new Error(`Page text too short even after JavaScript rendering - page may need login: ${rendered.url}`);
+  if (page.markdown.length < 200 && !page.images.length && !page.attachments.length) throw new Error(`Page text too short even after JavaScript rendering - page may need login: ${rendered.url}`);
   return result(rendered.url, page);
 }
 
@@ -616,7 +651,7 @@ export const loaderFor = (raw) => sites.find((s) => s.load && s.match(new URL(ra
 async function fetchViaLoader(site, u, links) {
   const { html, markdown, ...meta } = await site.load(u, getJson);
   const md = markdown != null ? tidyMarkdown(markdown, { links }) : toMarkdown(html, { links });
-  return { url: u.href, text: formatPage({ url: u.href, ...meta, markdown: md }) };
+  return result(u.href, { ...meta, markdown: md }); // same shape as every other page (no images or attachments)
 }
 
 async function fetchPlain(raw, { links }) {
@@ -644,13 +679,22 @@ async function fetchPlain(raw, { links }) {
     if ([403, 429, 503].includes(res.status)) throw browserRetryable(`Fetch failed: HTTP ${res.status} for ${url}`, url);
     if (!res.ok) throw new Error(`Fetch failed: HTTP ${res.status} for ${url}`);
     const type = res.headers.get("content-type") || "";
+    const filename = attachmentName(res.headers.get("content-disposition"));
+    let kind = documentKind(type, filename || url);
+    let bytes;
+    // Download links (download.do?fileId=…) with a generic type and no usable name: recognized by their first bytes.
+    if (!kind && isGenericType(type)) {
+      bytes = await readBytes(res, MAX_PDF_BYTES);
+      kind = sniffKind(bytes);
+      if (!kind) throw new Error(`Not a web page or a supported document${filename ? ` (${filename})` : ""}: ${url}`);
+    }
     let page;
-    if (isPdf(type, url)) {
-      page = await pdfToMarkdown(await readBytes(res, MAX_PDF_BYTES));
-      if (!page.markdown.replace(/## Page \d+/g, "").trim()) throw new Error(`PDF has no extractable text (scanned images?): ${url}`);
-    } else if (officeKind(type, url)) {
-      page = officeToMarkdown(await readBytes(res, MAX_PDF_BYTES), officeKind(type, url));
-      if (!page.markdown) throw new Error(`Document has no text: ${url}`);
+    if (kind) {
+      bytes ??= await readBytes(res, MAX_PDF_BYTES);
+      page = kind === "pdf" ? await pdfToMarkdown(bytes) : officeToMarkdown(bytes, kind);
+      if (kind === "pdf" && !page.markdown.replace(/## Page \d+/g, "").trim()) throw new Error(`PDF has no extractable text (scanned images?): ${url}`);
+      if (!page.markdown.trim()) throw new Error(`Document has no text: ${url}`);
+      if (!page.title && filename) page.title = filename.replace(/\.[a-z0-9]+$/i, "");
     } else if (/^text\/(plain|(x-)?markdown)\b/i.test(type)) {
       // Plain text (code files, llms.txt) and Markdown docs: links are collected before any are stripped, for fetch_site.
       const raw = (await readBody(res)).trim();
@@ -660,7 +704,7 @@ async function fetchPlain(raw, { links }) {
       const html = await readBody(res);
       if (isBotWall(html)) throw botWallError(url);
       page = extract(html, { links, pick: pickFor(url), url });
-      if (page.markdown.length < 200 && !page.images.length) throw browserRetryable(`Page text too short (${page.markdown.length} chars) - page may need JavaScript or login: ${url}`, url);
+      if (page.markdown.length < 200 && !page.images.length && !page.attachments.length) throw browserRetryable(`Page text too short (${page.markdown.length} chars) - page may need JavaScript or login: ${url}`, url);
       // A short page whose <noscript> says JavaScript is needed is an app shell with some menu text (Nuxt, React):
       // the caller also tries the browser and keeps whichever has more content.
       if (page.markdown.length < 2000 && NEEDS_JS.test(html)) return { ...result(url, page), needsJs: true };
@@ -674,7 +718,9 @@ const NEEDS_JS = /<noscript[^>]*>[^<]*(enable javascript|javascript (is )?(requi
 // imagesOnly: the text is too thin to be the content, so the content is probably in the images (posters, job ads).
 function result(url, page) {
   const images = page.images || [];
-  return { url, text: formatPage({ url, ...page }), hrefs: page.hrefs, anchors: page.anchors, images, imagesOnly: images.length > 0 && page.markdown.length < 500 };
+  // thin: the page's own text is too short to be its content ("see the attached notice").
+  const thin = page.markdown.length < 500;
+  return { url, text: formatPage({ url, ...page }), hrefs: page.hrefs, anchors: page.anchors, images, imagesOnly: images.length > 0 && thin, attachments: page.attachments || [], thin };
 }
 
 const IMAGE_TYPE = /^image\/(png|jpeg|gif|webp)$/;

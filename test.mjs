@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import zlib from "node:zlib";
-import { extract, imageSize, toMarkdown, paginate, isBlockedIp, assertPublicUrl, readBody, formatPage, pdfToMarkdown, isBotWall, fetchText, outline, section, crawlSite, find } from "./page.mjs";
+import { attachmentName, extract, imageSize, toMarkdown, paginate, isBlockedIp, assertPublicUrl, readBody, formatPage, pdfToMarkdown, isBotWall, fetchText, outline, section, crawlSite, find } from "./page.mjs";
 import { findBrowser, renderPage, sliceImage } from "./browser.mjs";
 
 // Minimal grayscale PNG of the given size (for image tests).
@@ -17,7 +17,9 @@ const makePng = (w, h) => {
 };
 
 import { parseRobots, isAllowed } from "./robots.mjs";
-import { officeKind, officeToMarkdown } from "./office.mjs";
+import CFB from "cfb";
+import { deflateSync } from "fflate";
+import { documentKind, officeKind, officeToMarkdown, sniffKind } from "./office.mjs";
 import { zipSync, strToU8 } from "fflate";
 import { normalizeUrl, naverCafeIds, pickFor, sites, stackExchangeSite } from "./sites.mjs";
 
@@ -171,10 +173,11 @@ assert.equal(normalizeUrl("https://blog.google/"), "https://blog.google/");
   const h = officeToMarkdown(zip({ "Contents/section0.xml": "<hs:sec><hp:p><hp:run><hp:t>한글 문서</hp:t></hp:run></hp:p><hp:p><hp:run><hp:t>둘째 문단</hp:t></hp:run></hp:p></hs:sec>" }), "hwpx");
   assert.equal(h.markdown, "한글 문서\n\n둘째 문단");
 
-  assert.throws(() => officeToMarkdown(Buffer.alloc(10), "hwp"), /binary \.hwp/);
+  assert.throws(() => officeToMarkdown(Buffer.alloc(10), "hwp"), /Not a readable \.hwp/);
   assert.equal(officeKind("application/vnd.openxmlformats-officedocument.wordprocessingml.document", "https://x.example/a"), "docx");
   assert.equal(officeKind("application/octet-stream", "https://x.example/files/report.HWPX"), "hwpx");
   assert.equal(officeKind("text/html", "https://x.example/a.docx"), null, "an HTML page named .docx is still a web page");
+  assert.equal(officeKind("application/x-download", "https://x.example/a.pdf"), null, "PDFs are not Office documents");
 }
 
 // robots.txt parsing and matching
@@ -424,6 +427,58 @@ assert.ok(!isBotWall(fixture("article-with-nav.html").replace("</body>", '<scrip
   await assert.rejects(fetchText("not a url"), /Invalid URL/);
   await assert.rejects(fetchText("http://127.0.0.1/", { render: true }), /private or local/);
   assert.notEqual(fetchText("https://www.google.com/search?q=x").catch(() => {}), refused, "failed fetch must not be cached");
+}
+
+// A small binary .hwp (HWP 5.0): OLE container, FileHeader with flags, and one section of PARA_TEXT records,
+// each starting with an extended control (8 code units) that must be skipped.
+const makeHwp = (paragraphs, { flags = 1 } = {}) => {
+  const rec = (tag, payload) => { const h = Buffer.alloc(4); h.writeUInt32LE((tag | (payload.length << 20)) >>> 0); return Buffer.concat([h, payload]); };
+  const para = (t) => { const ctrl = Buffer.alloc(16); ctrl.writeUInt16LE(11, 0); ctrl.writeUInt16LE(11, 14); return Buffer.concat([ctrl, Buffer.from(t, "utf16le"), Buffer.from([13, 0])]); };
+  const body = Buffer.concat(paragraphs.map((t) => rec(67, para(t))));
+  const header = Buffer.alloc(256); header.write("HWP Document File", 0, "latin1"); header.writeUInt32LE(flags, 36);
+  const doc = CFB.utils.cfb_new();
+  CFB.utils.cfb_add(doc, "/FileHeader", header);
+  CFB.utils.cfb_add(doc, "/BodyText/Section0", flags & 1 ? Buffer.from(deflateSync(body)) : body);
+  return Buffer.from(CFB.write(doc, { type: "buffer" }));
+};
+
+// Binary .hwp, document kinds by type, name and content, and download file names
+{
+  const doc = officeToMarkdown(makeHwp(["농촌 기본소득 점검", "둘째 문단\n줄바꿈"]), "hwp");
+  assert.equal(doc.markdown, "농촌 기본소득 점검\n\n둘째 문단\n줄바꿈", "control codes skipped, paragraphs kept");
+  assert.equal(officeToMarkdown(makeHwp(["압축 안 함"], { flags: 0 }), "hwp").markdown, "압축 안 함");
+  assert.throws(() => officeToMarkdown(makeHwp(["x"], { flags: 1 | 4 }), "hwp"), /distribution-protected/);
+  assert.throws(() => officeToMarkdown(makeHwp(["x"], { flags: 1 | 2 }), "hwp"), /password-protected/);
+  const word = CFB.utils.cfb_new(); CFB.utils.cfb_add(word, "/WordDocument", Buffer.alloc(64));
+  assert.throws(() => officeToMarkdown(Buffer.from(CFB.write(word, { type: "buffer" })), "hwp"), /old Word or Excel/);
+  assert.throws(() => officeToMarkdown(Buffer.from("not a document at all"), "hwp"), /Not a readable \.hwp/);
+
+  assert.equal(documentKind("application/x-download", "보도자료.hwp"), "hwp", "generic type: the file name decides");
+  assert.equal(documentKind("application/octet-stream", "https://x.example/files/a.PDF"), "pdf");
+  assert.equal(documentKind("text/html", "a.hwp"), null, "a web page stays a web page");
+  assert.equal(documentKind("application/x-download", "photos.zip"), null);
+  assert.equal(sniffKind(Buffer.from("%PDF-1.7 rest")), "pdf");
+  assert.equal(sniffKind(makeHwp(["x"])), "hwp");
+  assert.equal(sniffKind(Buffer.from(zipSync({ "word/document.xml": strToU8("<w:document/>") }))), "docx");
+  assert.equal(sniffKind(Buffer.from(zipSync({ "Contents/section0.xml": strToU8("<hs:sec/>") }))), "hwpx");
+  assert.equal(sniffKind(Buffer.from(zipSync({ "photo.jpg": strToU8("x") }))), null, "other ZIP files are not documents");
+  assert.equal(sniffKind(Buffer.from("<html><body>hi</body></html>")), null);
+
+  assert.equal(attachmentName("attachment; filename*=UTF-8''%EA%B3%B5%EA%B3%A0%EB%AC%B8.hwp"), "공고문.hwp");
+  assert.equal(attachmentName('attachment;filename="' + Buffer.from("공고문.hwp").toString("latin1") + '";'), "공고문.hwp", "raw UTF-8 bytes");
+  assert.equal(attachmentName("attachment; filename=" + Buffer.from([0xb0, 0xf8, 0xb0, 0xed, 0xb9, 0xae]).toString("latin1") + ".pdf"), "공고문.pdf", "raw EUC-KR bytes");
+  assert.equal(attachmentName('attachment; filename="..\\..\\evil/공고.hwp"'), "공고.hwp", "no directory parts");
+  assert.equal(attachmentName(null), "");
+
+  const notice = extract(`<html><body><article><p>공지 본문</p></article><div class="files">
+    <a href="/download.do?id=1">공고문.hwp</a> <a class="down" href="/download.do?id=1">내려받기</a>
+    <a href="/download.do?id=2"><img alt="pdf">공고문.pdf</a> <a href="/files/%EB%B6%99%EC%9E%84.xlsx">엑셀</a>
+    <a href="/download.do?id=3">사진.zip</a> <a href="javascript:fn_download('4')">신청서.hwp</a></div></body></html>`, { url: "https://gov.example/notice/1" });
+  assert.deepEqual(notice.attachments, [
+    { name: "공고문.hwp", url: "https://gov.example/download.do?id=1" },
+    { name: "공고문.pdf", url: "https://gov.example/download.do?id=2" },
+    { name: "붙임.xlsx", url: "https://gov.example/files/%EB%B6%99%EC%9E%84.xlsx" },
+  ], "documents from link text or address; download buttons merged; zip and javascript: links left out");
 }
 
 // Image sizes from file headers

@@ -17,7 +17,7 @@ linkbrief는 Claude, Codex, Cursor 등 MCP 에이전트용 서버입니다. 웹 
 ## 왜 linkbrief인가요?
 
 - **남들이 못 여는 곳을 열고, 더 많이 읽습니다.** 한국 웹페이지 50곳에서 확인한 본문의 99%를 가져왔습니다. Claude Code 기본 WebFetch는 12곳을 열지 못했고(주요 언론사와 네이버가 거절), 일반적인 fetch+Readability 방식과 Jina Reader는 84~87%에 분량은 2배와 4배였습니다([벤치마크](#벤치마크)). 하나만 물으면 `find`가 관련 부분만 돌려줍니다.
-- **다른 도구가 놓치는 것도 읽습니다.** 이미지로 올린 채용공고·포스터·공지(이미지를 에이전트에 그대로 넘기고, 긴 이미지는 읽기 좋게 잘라서), JavaScript 페이지, PDF, Word·PowerPoint·Excel·한글(.hwpx), Stack Overflow, GitHub 이슈·PR, 문서 사이트 통째로(`llms.txt` 지원), 네이버 블로그와 EUC-KR·Shift_JIS 같은 옛 인코딩까지.
+- **다른 도구가 놓치는 것도 읽습니다.** 이미지로 올린 채용공고·포스터·공지(이미지를 에이전트에 그대로 넘기고, 긴 이미지는 읽기 좋게 잘라서), JavaScript 페이지, PDF, Word·PowerPoint·Excel·한글(.hwp·.hwpx, 공지의 첨부파일까지), Stack Overflow, GitHub 이슈·PR, 문서 사이트 통째로(`llms.txt` 지원), 네이버 블로그와 EUC-KR·Shift_JIS 같은 옛 인코딩까지.
 - **내 PC에서 실행됩니다.** API 키·계정·비용이 없습니다. 회사 프록시 뒤에서도 동작합니다.
 - **기본이 안전합니다.** 내부망은 막고, 봇 확인은 우회하지 않으며, 그 밖의 곳에는 접속하지 않습니다.
 
@@ -105,7 +105,9 @@ claude mcp add linkbrief -s user -- node "$(pwd)/server.mjs"
 
 ## PDF와 문서 파일
 
-PDF, `.docx`, `.pptx`, `.xlsx`, `.hwpx` 링크를 붙여 넣으세요. 다운로드 링크에서 오른쪽 클릭 → *링크 주소 복사*. 내 PC에 있는 파일은 에이전트에 직접 첨부하면 됩니다.
+PDF, `.docx`, `.pptx`, `.xlsx`, `.hwp`, `.hwpx` 링크를 붙여 넣으세요. 다운로드 링크에서 오른쪽 클릭 → *링크 주소 복사*. 관공서식 다운로드 링크(`download.do?fileId=…`)도 파일 이름이나 첫 바이트로 알아봅니다. 내 PC에 있는 파일은 에이전트에 직접 첨부하면 됩니다.
+
+**첨부파일.** 공지사항이나 보도자료 링크를 주면 첨부된 문서 목록이 나오고, 읽어 달라고 하면(`attachments=true`) 본문과 함께 읽습니다. 본문이 "첨부파일 참조"뿐인 페이지는 자동으로 읽습니다. 같은 문서가 .hwp·.hwpx·.pdf로 함께 올라와 있으면 한글 원본 하나만 읽습니다.
 
 ![arXiv 논문 PDF를 linkbrief로 읽어 한국어 4줄로 요약하는 과정](docs/images/pdf-demo.gif)
 
@@ -115,7 +117,7 @@ PDF, `.docx`, `.pptx`, `.xlsx`, `.hwpx` 링크를 붙여 넣으세요. 다운로
 |---|---|
 | ✅ 웹 페이지 | 모든 언어. JavaScript 페이지는 설치된 Chrome·Edge로. Shift_JIS, GBK, Big5, EUC-KR 등 |
 | ✅ 개발자 사이트 | GitHub 이슈·PR·코드 파일 · Stack Overflow·Stack Exchange · Hacker News · arXiv · `llms.txt` 문서 사이트 |
-| ✅ 문서 | PDF, Word, PowerPoint, Excel, 한글(.hwpx) |
+| ✅ 문서 | PDF, Word, PowerPoint, Excel, 한글(.hwp, .hwpx), 페이지에 첨부된 문서 |
 | ✅ 쇼핑몰 | 카테고리·검색 목록: 상품마다 한 줄(이름·설명·가격·쿠폰가), 숨겨진 사양표는 제외 |
 | ✅ 이미지 속 글 | 이미지로 올린 채용공고·포스터·공지: 에이전트가 이미지를 직접 봅니다 |
 | ✅ 국내 사이트 | 네이버 블로그, 네이버·다음 뉴스, 나무위키, 티스토리, 브런치, 벨로그 |
@@ -156,6 +158,7 @@ PDF, `.docx`, `.pptx`, `.xlsx`, `.hwpx` 링크를 붙여 넣으세요. 다운로
 | `include_links` | false | 링크 주소 유지 (끄면 토큰 절약) |
 | `render` | false | 처음부터 브라우저로 읽기 (보통 자동) |
 | `images` | false | 본문 이미지도 함께 넘기기 (최대 8장). 글이 너무 적어 본문이 이미지인 페이지는 자동 |
+| `attachments` | false | 페이지에 첨부된 문서도 읽기 (최대 5개, 같은 문서는 한 번). 본문이 짧은 페이지는 자동, 첨부 목록은 항상 표시 |
 
 **`fetch_pages`** — `urls` 최대 10개, `max_length_per_page`(8000), `include_links`.
 
@@ -186,7 +189,8 @@ PDF, `.docx`, `.pptx`, `.xlsx`, `.hwpx` 링크를 붙여 넣으세요. 다운로
 | `GitHub API: API rate limit exceeded` | `GITHUB_TOKEN`을 넣으세요 |
 | `Refusing to fetch a private or local address` | 보안상 `localhost`·사내망은 막혀 있습니다 |
 | `PDF has no extractable text` | 스캔 PDF입니다 (OCR 미지원) |
-| `Old binary .hwp files are not supported` | .hwpx나 PDF로 저장하세요 |
+| `This .hwp document is distribution-protected` / `password-protected` | 암호화된 배포용·암호 문서입니다. PDF로 저장하거나 에이전트에 직접 첨부하세요 |
+| `Not a web page or a supported document` | linkbrief가 읽지 않는 파일입니다(ZIP, 이미지, 설치 파일 등) |
 | `npx` 오류 / `EBADENGINE` | `node --version`이 22.12 이상인지 확인 |
 
 </details>

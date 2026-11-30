@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.0 — 2026-11-30
+
+### Added
+- **Binary Hangul (.hwp, HWP 5.0):** read from its OLE container (`cfb` package): paragraphs in order, control codes skipped. Distribution-protected (배포용) and password-protected files are refused with that reason. Tested on real government press releases.
+- **Attachments:** pages list the documents they link to (.hwp, .hwpx, .pdf, .docx, .xlsx, .pptx), with their addresses even when links are off. `attachments=true` reads up to 5 with the page, one copy when the same document is offered in several formats (the Hangul or Office original is preferred over the PDF). Read automatically when the page's own text is too short to be its content ("see the attachment").
+- **Download links recognized:** a generic Content-Type (`application/x-download`, `octet-stream`) no longer hides a document. The name in Content-Disposition (percent-encoded, raw UTF-8 or raw EUC-KR) decides, else the first bytes (`%PDF`, Office/Hangul ZIP layouts, the HWP container); the file name becomes the title.
+
+### Fixed
+- A short page with attachments is no longer rejected as "page text too short".
+
 ## 0.5.4 — 2026-11-30
 
 ### Security

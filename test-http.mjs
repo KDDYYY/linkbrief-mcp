@@ -5,7 +5,8 @@ import http from "node:http";
 import zlib from "node:zlib";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
-import { strToU8, zipSync } from "fflate";
+import CFB from "cfb";
+import { deflateSync, strToU8, zipSync } from "fflate";
 import { crawlSite, fetchText, testAllowHosts } from "./page.mjs";
 import { createServer } from "./tools.mjs";
 
@@ -40,6 +41,19 @@ const makePng = (w, h) => {
   return Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), chunk("IHDR", ihdr), chunk("IDAT", zlib.deflateSync(Buffer.alloc((w + 1) * h, 200))), chunk("IEND", Buffer.alloc(0))]);
 };
 
+// A small binary .hwp (HWP 5.0): OLE container, FileHeader with flags, and one section of PARA_TEXT records,
+// each starting with an extended control (8 code units) that must be skipped.
+const makeHwp = (paragraphs, { flags = 1 } = {}) => {
+  const rec = (tag, payload) => { const h = Buffer.alloc(4); h.writeUInt32LE((tag | (payload.length << 20)) >>> 0); return Buffer.concat([h, payload]); };
+  const para = (t) => { const ctrl = Buffer.alloc(16); ctrl.writeUInt16LE(11, 0); ctrl.writeUInt16LE(11, 14); return Buffer.concat([ctrl, Buffer.from(t, "utf16le"), Buffer.from([13, 0])]); };
+  const body = Buffer.concat(paragraphs.map((t) => rec(67, para(t))));
+  const header = Buffer.alloc(256); header.write("HWP Document File", 0, "latin1"); header.writeUInt32LE(flags, 36);
+  const doc = CFB.utils.cfb_new();
+  CFB.utils.cfb_add(doc, "/FileHeader", header);
+  CFB.utils.cfb_add(doc, "/BodyText/Section0", flags & 1 ? Buffer.from(deflateSync(body)) : body);
+  return Buffer.from(CFB.write(doc, { type: "buffer" }));
+};
+
 const hits = {};
 const routes = {
   "/article": (req, res) => send(res, 200, "text/html", page("Plain article", para("First.") + para("Second."), '<meta name="author" content="Ann"><meta property="article:published_time" content="2026-01-02T03:04:05Z">')),
@@ -60,6 +74,18 @@ const routes = {
   "/files/notes.docx": (req, res) => send(res, 200, "application/octet-stream", docx("Word text from a link")),
   "/files/bomb.docx": (req, res) => send(res, 200, "application/octet-stream", Buffer.from(zipSync({ "word/document.xml": new Uint8Array(61 * 1024 * 1024).fill(32) }))),
   "/files/old.hwp": (req, res) => send(res, 200, "application/octet-stream", Buffer.from("HWP Document File")),
+  "/files/real.hwp": (req, res) => send(res, 200, "application/octet-stream", makeHwp(["한글 본문입니다"])),
+  // Government-style downloads: generic type, the name only in Content-Disposition (raw UTF-8 or nothing at all).
+  "/common/download.do": (req, res) => {
+    const id = new URL(req.url, "http://x").searchParams.get("fileId");
+    const name = { 1: "공고문.hwp", 2: "공고문.pdf", 3: "사진.zip" }[id];
+    const body = id === "1" ? makeHwp(["모집 인원은 3명입니다", "접수 마감 12월 5일"]) : id === "2" ? makePdf("Notice PDF copy") : id === "4" ? makeHwp(["이름 없는 첨부"]) : Buffer.from(zipSync({ "a.jpg": strToU8("x") }));
+    res.writeHead(200, { "content-type": "application/x-download", ...(name && { "content-disposition": `attachment;filename="${Buffer.from(name).toString("latin1")}";` }) });
+    res.end(body);
+  },
+  "/article-with-files": (req, res) => send(res, 200, "text/html", page("Article with files", para("First.") + para("Second.") + '<a href="/common/download.do?fileId=1">공고문.hwp</a>')),
+  "/notice": (req, res) => send(res, 200, "text/html", `<html><head><meta charset="utf-8"><title>채용 공고</title></head><body><article><h1>채용 공고</h1><p>첨부파일을 참고하세요.</p></article>
+    <div class="files"><a href="/common/download.do?fileId=1">공고문.hwp</a> <a href="/common/download.do?fileId=2">공고문.pdf</a> <a href="/common/download.do?fileId=3">사진.zip</a></div></body></html>`),
   "/403": (req, res) => send(res, 403, "text/html", "<html><body>Forbidden</body></html>"),
   "/500": (req, res) => send(res, 500, "text/html", "<html><body>Oops</body></html>"),
   "/botwall": (req, res) => send(res, 200, "text/html", "<html><head><title>Just a moment...</title></head><body>checking</body></html>"),
@@ -124,7 +150,16 @@ await assert.rejects(get("/json"), /Not a web page \(content-type: application\/
 assert.match((await get("/paper")).text, /PDF, 1 pages[\s\S]*## Page 1\n\nLocal PDF text/);
 assert.match((await get("/files/report.pdf")).text, /Octet PDF/);
 assert.match((await get("/files/notes.docx")).text, /Source: Word document[\s\S]*Word text from a link/);
-await assert.rejects(get("/files/old.hwp"), /binary \.hwp/);
+await assert.rejects(get("/files/old.hwp"), /Not a readable \.hwp/);
+{
+  const r = await get("/files/real.hwp");
+  assert.match(r.text, /^# real\.hwp|한글 본문입니다/);
+  assert.match(r.text, /한글 본문입니다/);
+  const named = await get("/common/download.do?fileId=1");
+  assert.match(named.text, /^# 공고문\nSource: Hangul document/, "the file name from Content-Disposition becomes the title");
+  assert.match((await get("/common/download.do?fileId=4")).text, /이름 없는 첨부/, "no name and a generic type: recognized by its first bytes");
+  await assert.rejects(get("/common/download.do?fileId=3"), /Not a web page or a supported document \(사진\.zip\)/);
+}
 
 // Errors and refusals
 await assert.rejects(get("/403"), /HTTP 403/);
@@ -269,6 +304,16 @@ delete process.env.LINKBRIEF_ROBOTS;
   assert.equal(full.content[1].type, "image");
   r = await call("fetch_pages", { urls: [`${base}/poster`] });
   assert.match(r.text, /content is mostly in images: call fetch_page with url=/);
+
+  // A notice whose text says "see the attachments": they are read, one copy per document (the Hangul original), zip left out.
+  r = await call("fetch_page", { url: `${base}/notice` });
+  assert.ok(!r.err, r.text);
+  assert.match(r.text, /=== Attachment 1 of 1: 공고문\.hwp \(also offered as pdf\) ===\n# 공고문\nSource: Hangul document[^\n]*\n\n모집 인원은 3명입니다\n\n접수 마감 12월 5일/);
+  assert.doesNotMatch(r.text, /Attachment[^\n]*사진\.zip/, "a zip is not read as an attachment");
+  // A page with real text only lists its attachments, with addresses even when links are off.
+  r = await call("fetch_page", { url: `${base}/article-with-files` });
+  assert.match(r.text, /\[Attached documents \(1\)\. Pass attachments=true to read them, or fetch_page one of these URLs:\]\n1\. 공고문\.hwp — http:\/\/127\.0\.0\.1:\d+\/common\/download\.do\?fileId=1/);
+  assert.doesNotMatch(r.text, /=== Attachment/);
 
   // An app shell whose <noscript> says JavaScript is needed: with no browser available, the plain text is still returned.
   r = await call("fetch_page", { url: `${base}/app-shell` });

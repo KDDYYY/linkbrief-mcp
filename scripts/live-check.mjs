@@ -82,7 +82,7 @@ if (!process.argv.slice(2).length) {
   // fetch_pages: several links in one call, one of them failing
   const multi = ["https://notice.tistory.com/2709", "https://en.wikipedia.org/wiki/Kimchi", "https://www.google.com/search?q=x"];
   const r = await client.callTool({ name: "fetch_pages", arguments: { urls: multi, max_length_per_page: 2000 } });
-  const sections = r.content[0].text.split(/^=== Page \d+ of \d+ ===$/m).filter(Boolean);
+  const sections = r.content[0].text.split(/^=== Page \d+ of \d+ ===$/m).slice(1); // [0] is the fetched-content marker
   const ok = sections.filter((s) => !s.includes("[Failed:")).length;
   console.log(`\n${ok === 2 && !r.isError ? "OK  " : "FAIL"} fetch_pages: ${sections.length} sections, ${ok} fetched, ${sections.length - ok} failed as expected`);
 }
