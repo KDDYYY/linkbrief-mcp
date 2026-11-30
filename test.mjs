@@ -250,8 +250,13 @@ assert.ok(!isBlockedIp("2001:4860:4860::8888"), "ordinary public IPv6 stays allo
   ].join("\n\n") });
   const r = find(t, 'pricing "api key"');
   assert.match(r, /^# Doc\nURL: https:\/\/x\.example\/doc\n\nFound \d+ blocks mentioning "pricing" or "api key"\./);
-  assert.match(r, /These passages are \d+% of the page and only contain the exact words given: parts that say it differently/, "warns what exact-word matching can miss");
-  assert.match(r, /--- in: Setup ---\nInstall it\.\n\nThen configure the API key here\./, "context before the hit");
+  assert.match(r, /These passages are \d+% of the text searched and only contain the exact words given: parts that say it differently/, "warns what exact-word matching can miss");
+  assert.match(r, /--- in: Setup, Pricing › Plans ---\nInstall it\.\n\nThen configure the API key here\./, "context before the hit; every section the passage covers");
+  // A small page: the share never passes 100%, and a passage running into the next section names both.
+  const small = find(formatPage({ url: "https://x.example/s", title: "S", markdown: "## A\n\nproxy one.\n\n## B\n\nproxy two." }), "proxy");
+  assert.match(small, /are (\d{1,2}|100)% of the text searched/);
+  assert.match(small, /--- in: A, B ---/);
+  assert.match(outline(formatPage({ url: "https://x.example/o", title: "O", markdown: "## Env\n\nSet HTTPS\\_PROXY and **bold** text." })), /Set HTTPS_PROXY and bold text\./);
   assert.match(r, /## Pricing\n\n### Plans\n\nFree and Pro plans\./, "a matching heading brings the text under it");
   assert.match(r, /```\npricing = 1  # inside code\n\nstill code\n```/, "a code block stays whole");
   assert.match(r, /--- in: References ---\n- reference 40 x+\n- reference 41 about pricing tiers/, "a long list is cut to the matching line and its neighbours");

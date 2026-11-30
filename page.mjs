@@ -487,7 +487,8 @@ export function outline(text, anchors) {
   const top = Math.min(...secs.map((s) => s.level));
   const rows = secs.map((s, i) => {
     const first = body.slice(s.start, s.ownEnd).split("\n").slice(1).map((l) => l.trim()).find((l) => l && !/^[|-]+$/.test(l)) || "";
-    const plain = first.replace(MD_LINK, "$1").replace(/[*_`>|#]/g, "").replace(/\s+/g, " ").trim();
+    // Markup goes; an escaped character (HTTPS\_PROXY) stays as the character itself.
+    const plain = first.replace(MD_LINK, "$1").replace(/\\(.)|[*_`>|#]/g, (m, escaped) => escaped ?? "").replace(/\s+/g, " ").trim();
     const preview = plain.length > 100 ? `${plain.slice(0, 100)}…` : plain;
     const anchor = anchorOf(s, anchors);
     // Headings made only of markup ("## **") end up empty: label them so the agent picks them by number.
@@ -572,17 +573,21 @@ export function find(text, query, { context = 1, maxPassages = 20 } = {}) {
     if (last && from <= last.to + 1) last.to = Math.max(last.to, to);
     else ranges.push({ from, to });
   }
+  let shownChars = 0;
   const passages = ranges.map(({ from, to }) => {
-    const where = blocks[from].path.join(" › ");
     // Lines cut from one long list are rejoined with single newlines, so the list keeps its shape.
     const shown = blocks.slice(from, to + 1);
+    shownChars += shown.reduce((a, b) => a + b.text.length, 0);
+    // A passage with matches in several sections names each of them (not sections shown only as context).
+    const paths = [...new Set(kept.filter(({ i }) => i >= from && i <= to).map(({ i }) => blocks[i].path.join(" › ")).filter(Boolean))];
+    const where = paths.filter((p) => !paths.some((q) => q !== p && q.startsWith(`${p} › `))).join(", "); // "Pricing › Plans" covers "Pricing"
     const body = shown.map((b, k) => (k && b.line && shown[k - 1].line ? "\n" : k ? "\n\n" : "") + b.text).join("");
     return `--- ${where ? `in: ${where}` : "top of page"} ---\n${body}`;
   });
   const more = hits.length > kept.length ? ` (best ${kept.length} of ${hits.length} matching blocks shown)` : "";
-  const share = Math.max(1, Math.round((passages.join("").length / Math.max(1, body.length)) * 100));
+  const share = Math.min(100, Math.max(1, Math.round((shownChars / Math.max(1, body.length)) * 100)));
   // Exact-word matching misses text that says the same thing differently; say so, so the agent can read more.
-  const caveat = `These passages are ${share}% of the page and only contain the exact words given: parts that say it differently (synonyms, other spellings or languages) are not included. If they do not answer the question, read the outline or the whole page.`;
+  const caveat = `These passages are ${share}% of the text searched and only contain the exact words given: parts that say it differently (synonyms, other spellings or languages) are not included. If they do not answer the question, read the outline or the whole page.`;
   return `${head}\n\nFound ${hits.length} block${hits.length > 1 ? "s" : ""} mentioning ${terms.map((t) => `"${t}"`).join(" or ")}${more}. ${caveat} Read a whole part with section="<heading>".\n\n${passages.join("\n\n")}`;
 }
 
