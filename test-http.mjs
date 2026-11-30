@@ -8,6 +8,7 @@ import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import CFB from "cfb";
 import { deflateSync, strToU8, zipSync } from "fflate";
 import { crawlSite, fetchText, testAllowHosts } from "./page.mjs";
+import { cli } from "./cli.mjs";
 import { createServer } from "./tools.mjs";
 
 process.env.LINKBRIEF_BROWSER = "off"; // the browser fallback has its own test in test.mjs
@@ -83,6 +84,7 @@ const routes = {
     res.writeHead(200, { "content-type": "application/x-download", ...(name && { "content-disposition": `attachment;filename="${Buffer.from(name).toString("latin1")}";` }) });
     res.end(body);
   },
+  "/series/5": (req, res) => send(res, 200, "text/html", page("Book five", '<table><tr><th>Followed by</th><td><a href="/series/6">Book six</a></td></tr></table>' + para("Plot."))),
   "/article-with-files": (req, res) => send(res, 200, "text/html", page("Article with files", para("First.") + para("Second.") + '<a href="/common/download.do?fileId=1">공고문.hwp</a>')),
   "/notice": (req, res) => send(res, 200, "text/html", `<html><head><meta charset="utf-8"><title>채용 공고</title></head><body><article><h1>채용 공고</h1><p>첨부파일을 참고하세요.</p></article>
     <div class="files"><a href="/common/download.do?fileId=1">공고문.hwp</a> <a href="/common/download.do?fileId=2">공고문.pdf</a> <a href="/common/download.do?fileId=3">사진.zip</a></div></body></html>`),
@@ -310,6 +312,12 @@ delete process.env.LINKBRIEF_ROBOTS;
   assert.ok(!r.err, r.text);
   assert.match(r.text, /=== Attachment 1 of 1: 공고문\.hwp \(also offered as pdf\) ===\n# 공고문\nSource: Hangul document[^\n]*\n\n모집 인원은 3명입니다\n\n접수 마감 12월 5일/);
   assert.doesNotMatch(r.text, /Attachment[^\n]*사진\.zip/, "a zip is not read as an attachment");
+  // A book in a series ends with the next one, for the agent to offer.
+  r = await call("fetch_page", { url: `${base}/series/5` });
+  assert.match(r.text, /\[Related links\. Offer to read one next if it would help the user:\]\n- Next: Book six — http:\/\/127\.0\.0\.1:\d+\/series\/6/);
+  r = await call("fetch_page", { url: `${base}/series/5`, find: "Plot" });
+  assert.match(r.text, /- Next: Book six/, "also with find");
+
   // A page with real text only lists its attachments, with addresses even when links are off.
   r = await call("fetch_page", { url: `${base}/article-with-files` });
   assert.match(r.text, /\[Attached documents \(1\)\. Pass attachments=true to read them, or fetch_page one of these URLs:\]\n1\. 공고문\.hwp — http:\/\/127\.0\.0\.1:\d+\/common\/download\.do\?fileId=1/);
@@ -319,6 +327,42 @@ delete process.env.LINKBRIEF_ROBOTS;
   r = await call("fetch_page", { url: `${base}/app-shell` });
   assert.ok(!r.err, r.text);
   assert.match(r.text, /Menu item text for the app shell/);
+
+  // A failure that may be an unhandled site offers a prefilled issue; deliberate refusals and server errors do not.
+  r = await call("fetch_page", { url: `${base}/short` });
+  assert.ok(r.err);
+  const issue = new URL(/https:\/\/github\.com\/KDDYYY\/linkbrief-mcp\/issues\/new\?\S+/.exec(r.text)[0]);
+  assert.equal(issue.searchParams.get("template"), "site-not-working.yml");
+  assert.equal(issue.searchParams.get("url"), `${base}/short`);
+  assert.match(issue.searchParams.get("error"), /^Page text too short/);
+  for (const path of ["/botwall", "/500", "/nope"]) {
+    r = await call("fetch_page", { url: `${base}${path}` });
+    assert.ok(r.err && !r.text.includes("issues/new"), `${path}: ${r.text}`);
+  }
+
+  // The command line prints what fetch_page returns; errors go to stderr with a non-zero exit code.
+  {
+    const run = async (...argv) => {
+      let out = "", err = "";
+      const [w1, w2] = [process.stdout.write, process.stderr.write];
+      process.stdout.write = (s) => { out += s; return true; };
+      process.stderr.write = (s) => { err += s; return true; };
+      try { return { code: await cli(argv), out, err }; } finally { [process.stdout.write, process.stderr.write] = [w1, w2]; }
+    };
+    let c = await run("read", `${base}/series/5`, "--find", "Plot");
+    assert.equal(c.code, 0, c.err);
+    assert.match(c.out, /^\[Fetched web content[^\n]*\n\n# Book five[\s\S]*Found 1 block mentioning "plot"[\s\S]*- Next: Book six/);
+    c = await run("read", "not a url");
+    assert.equal(c.code, 1);
+    assert.equal(c.err, "Not a valid http(s) URL: not a url\n");
+    c = await run("read", `${base}/article`, "--max", "600");
+    assert.equal(c.code, 1);
+    assert.match(c.err, /^Invalid --max \(1000 to 100000\): Too small/, "schema errors use the CLI's option names");
+    c = await run("read");
+    assert.equal(c.code, 2, "a missing URL is a usage error");
+    assert.match(c.out, /^Read a link as clean Markdown/);
+    assert.equal((await run("--help")).code, 0);
+  }
 
   r = await call("fetch_page", { url: "not a url" });
   assert.ok(r.err, "schema rejects invalid URLs");

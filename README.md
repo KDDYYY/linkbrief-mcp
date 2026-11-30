@@ -37,6 +37,8 @@ claude mcp add linkbrief -s user '--' cmd /c npx -y linkbrief-mcp
 
 Reopen Claude Code, type `/mcp` to see `linkbrief` connected, then paste a link and ask. That's it.
 
+No agent at hand? The same result in a terminal: `npx -y linkbrief-mcp read <URL>` (add `--find "words"`, `--outline` or `--attachments`; `--help` lists all).
+
 `npx -y linkbrief-mcp` runs the latest release each time. To stay on a version you have checked, write it out: `npx -y linkbrief-mcp@0.5.4`. Releases are built and published by GitHub Actions with npm provenance; `npm audit signatures` verifies them, and no dependency runs install scripts.
 
 <details>
@@ -82,6 +84,8 @@ No commands to learn — talk to your agent as usual and include the link.
 | *Why does the accepted answer work?* `https://stackoverflow.com/questions/…` | Question and top answers, via the official API |
 | *Make a cheat sheet from these docs:* `https://docs.python.org/3/tutorial/` | Reads the section, `llms.txt` first if the site has one |
 | *Compare these three articles:* `<link> <link> <link>` | Reads up to 10 links at once |
+| *Summarize this book, then tell me about the next one:* `https://en.wikipedia.org/wiki/…` | Ends with the previous and next in a series and "see also" links, so your agent can offer to read on |
+| *Summarize this notice and its attachment:* `https://www.korea.kr/…` | Lists the attached .hwp/.pdf files and reads them |
 
 Every result starts with site, author, date and URL, so your agent can cite its sources — down to the section (`…#History`).
 
@@ -218,7 +222,7 @@ Code: `tools.mjs` (MCP tools), `page.mjs` (fetching, safety, extraction, PDFs), 
 
 To support a new site, add a rule to `sites.mjs` (`rewrite`, `pick`, `load` or `refuse`) with a test in `test.mjs`. Test HTML in `fixtures/` must be written by you, not copied from a real article.
 
-"This site doesn't work" issues with the URL are especially welcome.
+"This site doesn't work" issues with the URL are especially welcome. When a page fails in a way that may be a site linkbrief does not handle yet, the error includes a link to a prefilled issue (address, error, version); nothing is sent unless you submit it, and the issue is public.
 
 </details>
 

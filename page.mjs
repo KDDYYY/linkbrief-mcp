@@ -142,18 +142,75 @@ function compactCards(html) {
 // reads; the name comes from the link text or the address. Download buttons repeating an address are merged.
 // shortcut: javascript: download links (fn_download('123')) have no address to follow and are not listed.
 const DOC_NAME = /[^/\\\s"'<>|]*[^/\\"'<>|]*?\.(hwp|hwpx|pdf|docx|xlsx|pptx)(?![a-z0-9])/i;
+// Attachments live on the page's own site; PDFs cited in references or footnotes (Wikipedia) are sources, not attachments.
+const siteOf = (host) => host.replace(/^www\./, "");
+const sameSite = (a, b) => { const [x, y] = [siteOf(a), siteOf(b)]; return x === y || x.endsWith(`.${y}`) || y.endsWith(`.${x}`); };
 function attachmentsOf(document, base) {
   const found = new Map();
+  if (!base) return [];
+  const home = new URL(base).hostname;
   for (const a of document.querySelectorAll("a[href]")) {
     let u;
     try { u = new URL(a.getAttribute("href"), base); } catch { continue; }
-    if (!/^https?:$/.test(u.protocol) || found.has(u.href)) continue;
+    if (!/^https?:$/.test(u.protocol) || found.has(u.href) || !sameSite(u.hostname, home)) continue;
+    if (a.closest(".references, .reflist, .citation, cite, sup, .footnotes, footer")) continue;
     const text = a.textContent.replace(/\s+/g, " ").trim();
     const name = DOC_NAME.exec(text)?.[0].trim() || DOC_NAME.exec(decodeURIComponent(u.pathname.split("/").pop() || ""))?.[0];
     if (name) found.set(u.href, { name, url: u.href });
     if (found.size >= 20) break;
   }
   return [...found.values()];
+}
+
+// Links worth reading next, so the agent can offer them ("read the sequel too?"): rel="next"/"prev" links,
+// short labels such as "Preceded by", "다음 작품", "후속작", "이전글" next to a link (infobox rows, dt/dd, news
+// "previous/next article"), and up to 5 links under a "See also" / "같이 보기" / "관련 문서" heading.
+const REL_LABELS = [
+  ["previous", /^(preceded by|previous( (book|article|post|episode|chapter|page))?|prev|이전 ?(작품|글|기사|편|화|회|페이지)?|전작|◀ ?이전)$/i],
+  ["next", /^(followed by|next( (book|article|post|episode|chapter|page))?|다음 ?(작품|글|기사|편|화|회|페이지)?|후속작|다음 ?▶)$/i],
+];
+const SEE_ALSO = /^(see also|related (articles|pages|links|posts)|같이 보기|관련 ?(문서|글|기사|항목|링크)|함께 보면 좋은)/i;
+const linkText = (a) => (a.textContent || a.getAttribute("title") || "").replace(/\s+/g, " ").trim();
+function relatedLinks(document, base) {
+  const out = [];
+  const add = (rel, a, label = "") => {
+    if (!a || out.length >= 10) return;
+    // Korean sites often navigate by script: href="javascript:;" onclick="goView('/news/view.do?id=1')".
+    let href = a.getAttribute("href") || "";
+    if (/^(javascript:|#|$)/i.test(href.trim())) href = /['"]((?:https?:\/\/|\/)[^'"\s]+)['"]/.exec(a.getAttribute("onclick") || "")?.[1] || "";
+    let u;
+    try { u = new URL(href, base); } catch { return; }
+    const text = linkText(a);
+    const title = label && text.startsWith(label) ? text.slice(label.length).trim() : text; // "이전기사냉방…" -> "냉방…"
+    if (!/^https?:$/.test(u.protocol) || !title || u.href.split("#")[0] === String(base).split("#")[0] || out.some((x) => x.url === u.href)) return;
+    out.push({ rel, title: title.slice(0, 120), url: u.href });
+  };
+  for (const a of document.querySelectorAll('a[rel~="prev"], a[rel~="previous"], a[rel~="next"]')) add(/next/.test(a.getAttribute("rel")) ? "next" : "previous", a);
+  for (const el of document.querySelectorAll("th, td, dt, strong, b, span, em, div, p, li")) {
+    const label = el.textContent.replace(/[\s ]+/g, " ").trim();
+    if (label.length > 20) continue;
+    const rel = REL_LABELS.find(([, re]) => re.test(label))?.[0];
+    if (!rel) continue;
+    // The link that goes with the label: the one it sits in, the cell or dd beside it, or what follows it.
+    const own = el.closest("a[href]");
+    const beside = el.matches("th, dt, td") ? el.nextElementSibling : null;
+    const after = el.nextElementSibling?.matches("a[href]") ? el.nextElementSibling : el.nextElementSibling?.querySelector("a[href]");
+    const link = (own && linkText(own) !== label ? own : null) || beside?.querySelector("a[href]") || after;
+    add(rel, link, label);
+  }
+  for (const h of document.querySelectorAll("h2, h3, h4")) {
+    if (!SEE_ALSO.test(h.textContent.trim())) continue;
+    let added = 0;
+    for (let el = h.nextElementSibling; el && !/^H[1-4]$/.test(el.tagName) && added < 5; el = el.nextElementSibling) {
+      for (const a of el.querySelectorAll("li a[href]")) {
+        if (added >= 5 || /portal/i.test(linkText(a))) continue;
+        const before = out.length;
+        add("see also", a);
+        added += out.length - before;
+      }
+    }
+  }
+  return out;
 }
 
 // Category and search pages: the content is a grid of cards (products, listings), which the extractor
@@ -217,7 +274,7 @@ export function extract(html, { links = true, pick, url } = {}) {
     if (id && key && !(key in anchors)) anchors[key] = id;
   }
   const content = useArticle ? article.content : document.body?.innerHTML || html;
-  return { title, byline, siteName, published, hrefs, anchors, attachments: attachmentsOf(document, url), images: contentImages(content, url), markdown: toMarkdown(compactCards(content), { links }) };
+  return { title, byline, siteName, published, hrefs, anchors, attachments: attachmentsOf(document, url), related: relatedLinks(document, url), images: contentImages(content, url), markdown: toMarkdown(compactCards(content), { links }) };
 }
 
 // HTML fragment -> tidy Markdown (also used for API bodies, which need no Readability).
@@ -720,7 +777,7 @@ function result(url, page) {
   const images = page.images || [];
   // thin: the page's own text is too short to be its content ("see the attached notice").
   const thin = page.markdown.length < 500;
-  return { url, text: formatPage({ url, ...page }), hrefs: page.hrefs, anchors: page.anchors, images, imagesOnly: images.length > 0 && thin, attachments: page.attachments || [], thin };
+  return { url, text: formatPage({ url, ...page }), hrefs: page.hrefs, anchors: page.anchors, images, imagesOnly: images.length > 0 && thin, attachments: page.attachments || [], related: page.related || [], thin };
 }
 
 const IMAGE_TYPE = /^image\/(png|jpeg|gif|webp)$/;

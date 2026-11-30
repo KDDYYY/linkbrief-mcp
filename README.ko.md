@@ -37,6 +37,8 @@ claude mcp add linkbrief -s user '--' cmd /c npx -y linkbrief-mcp
 
 Claude Code를 다시 열고 `/mcp`에서 `linkbrief`가 연결됐는지 확인한 뒤, 링크와 함께 부탁하면 끝입니다.
 
+에이전트 없이 터미널에서 같은 결과를 보려면 `npx -y linkbrief-mcp read <URL>`을 쓰세요(`--find "단어"`, `--outline`, `--attachments` 등, 전체 옵션은 `--help`).
+
 `npx -y linkbrief-mcp`는 실행할 때마다 최신 버전을 씁니다. 확인한 버전에 머물고 싶다면 `npx -y linkbrief-mcp@0.5.4`처럼 버전을 적으세요. 배포는 GitHub Actions가 npm 출처 증명과 함께 하며 `npm audit signatures`로 확인할 수 있고, 의존성 중 설치 스크립트를 실행하는 것은 없습니다.
 
 <details>
@@ -82,6 +84,8 @@ claude mcp add linkbrief -s user -- node "$(pwd)/server.mjs"
 | *채택된 답이 왜 되는지 설명해 줘:* `https://stackoverflow.com/questions/…` | 질문과 추천 답변 (공식 API) |
 | *이 튜토리얼로 요약표 만들어 줘:* `https://docs.python.org/3/tutorial/` | 섹션 전체를 읽습니다 (`llms.txt`가 있으면 먼저) |
 | *세 기사 논조 비교해 줘:* `<링크> <링크> <링크>` | 최대 10개를 한 번에 읽습니다 |
+| *이 책 정리하고, 다음 편도 알려 줘:* `https://ko.wikipedia.org/wiki/…` | 끝에 이전·다음 편과 "같이 보기" 링크를 붙여, 에이전트가 이어서 읽을지 물어볼 수 있습니다 |
+| *이 공지랑 첨부파일 요약해 줘:* `https://www.korea.kr/…` | 첨부된 .hwp·.pdf 목록을 보여 주고 읽습니다 |
 
 결과 맨 위에 사이트·작성자·작성일·주소가 붙어, 문단 단위(`…#s-2`)까지 출처를 달 수 있습니다.
 
@@ -218,7 +222,7 @@ node page.mjs <URL>         # 한 페이지의 추출 결과 보기
 
 새 사이트는 `sites.mjs`에 규칙(`rewrite`, `pick`, `load`, `refuse`)을 추가하고 `test.mjs`에 테스트를 넣어 주세요. `fixtures/`의 테스트 HTML은 실제 글을 복사하지 말고 직접 작성해 주세요.
 
-"이 사이트가 안 돼요" 이슈를 주소와 함께 올려 주시면 특히 반갑습니다.
+"이 사이트가 안 돼요" 이슈를 주소와 함께 올려 주시면 특히 반갑습니다. linkbrief가 아직 다루지 못하는 사이트로 보이는 실패에는, 주소·오류·버전이 미리 채워진 이슈 작성 링크가 붙습니다. 직접 제출하기 전에는 아무것도 전송되지 않고, 이슈는 공개됩니다.
 
 </details>
 

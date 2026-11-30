@@ -7,8 +7,14 @@
 - **Attachments:** pages list the documents they link to (.hwp, .hwpx, .pdf, .docx, .xlsx, .pptx), with their addresses even when links are off. `attachments=true` reads up to 5 with the page, one copy when the same document is offered in several formats (the Hangul or Office original is preferred over the PDF). Read automatically when the page's own text is too short to be its content ("see the attachment").
 - **Download links recognized:** a generic Content-Type (`application/x-download`, `octet-stream`) no longer hides a document. The name in Content-Disposition (percent-encoded, raw UTF-8 or raw EUC-KR) decides, else the first bytes (`%PDF`, Office/Hangul ZIP layouts, the HWP container); the file name becomes the title.
 
+- **Related links:** pages end with the links worth reading next: previous and next in a series (infobox "Preceded by / Followed by", "이전/다음 작품", "전작/후속작", news "이전기사/다음기사", `rel=next`), and up to 5 "See also / 같이 보기 / 관련 문서" links. Script links (`href="javascript:;" onclick="goView('/news/…')"`) are followed to their address. The agent is told to offer reading one next.
+- **Command line:** `npx linkbrief-mcp read <URL>` prints what fetch_page returns (`--find`, `--outline`, `--section`, `--attachments`, `--links`, `--max`, `--start`). It runs the real tool in-process, so the result is identical.
+- **Report a site:** failures that may be a site linkbrief does not handle yet include a link to a prefilled GitHub issue (address, error, version; `.github/ISSUE_TEMPLATE/site-not-working.yml`). Nothing is sent unless the user submits it. Deliberate refusals, missing pages, server errors and protected files get no link.
+
 ### Fixed
 - A short page with attachments is no longer rejected as "page text too short".
+- Attachments are only the page's own site's documents outside references and footnotes (Wikipedia's cited PDFs are sources, not attachments).
+- Pages read through site APIs (GitHub, Stack Exchange, Hacker News) return the same shape as other pages.
 
 ## 0.5.4 — 2026-11-30
 

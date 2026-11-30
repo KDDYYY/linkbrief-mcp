@@ -1,0 +1,32 @@
+name: A site or file does not work
+description: linkbrief failed on a page or file, or returned the wrong part of it.
+title: "Site: "
+labels: ["site"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! This issue is public: check that the address below holds nothing private (a login token, a personal file link) before you submit.
+  - type: input
+    id: url
+    attributes:
+      label: Address
+      description: The page or file you gave linkbrief.
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: What happened
+      description: The error message, or what was wrong with the result (empty, the wrong block, missing text).
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      description: Optional. For example "the article text", "the attached .hwp file".
+  - type: input
+    id: version
+    attributes:
+      label: linkbrief version

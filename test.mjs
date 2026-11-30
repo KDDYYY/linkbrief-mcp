@@ -479,6 +479,28 @@ const makeHwp = (paragraphs, { flags = 1 } = {}) => {
     { name: "공고문.pdf", url: "https://gov.example/download.do?id=2" },
     { name: "붙임.xlsx", url: "https://gov.example/files/%EB%B6%99%EC%9E%84.xlsx" },
   ], "documents from link text or address; download buttons merged; zip and javascript: links left out");
+  const article = extract(`<html><body><article><p>Text.</p><a href="https://other.example/report.pdf">Report.pdf</a>
+    <ol class="references"><li><cite><a href="/papers/source.pdf">source.pdf</a></cite></li></ol></article></body></html>`, { url: "https://wiki.example/wiki/A" });
+  assert.deepEqual(article.attachments, [], "other sites' files and cited sources are not attachments");
+}
+
+// Related links: series previous/next from labels, rel=next, script links, see-also lists; no false "다음"
+{
+  const page = `<html><body><a href="https://www.daum.net/">다음</a><nav><a href="/list?page=2">다음 ▶</a></nav><article><h1>불사조 기사단</h1>
+    <table class="infobox"><tr><th>Preceded&nbsp;by</th><td><i><a href="/wiki/Goblet">Goblet of Fire</a></i></td></tr>
+    <tr><th>Followed by</th><td><a href="/wiki/Prince">Half-Blood Prince</a></td></tr></table>
+    <p>${"Story text. ".repeat(30)}</p><dl><dt>후속작</dt><dd><a href="/wiki/Prince">Half-Blood Prince</a></dd></dl>
+    <a class="prev" href="javascript:;" onclick="goView('/news/view.do?id=7')"><span>이전기사</span><strong>지난 기사 제목</strong></a>
+    <h2>See also</h2><ul><li><a href="/wiki/Portal:Novels">Novels portal</a></li><li><a href="/wiki/Series">Harry Potter series</a></li></ul>
+    <h2>References</h2><ul><li><a href="/ref">A reference</a></li></ul></article><link rel="next" href="/ignored"><a rel="next" href="/chapter/2">Chapter 2</a></body></html>`;
+  const related = extract(page, { url: "https://wiki.example/wiki/Phoenix" }).related;
+  assert.deepEqual(related.map((r) => [r.rel, r.title, r.url]), [
+    ["next", "Chapter 2", "https://wiki.example/chapter/2"],
+    ["previous", "Goblet of Fire", "https://wiki.example/wiki/Goblet"],
+    ["next", "Half-Blood Prince", "https://wiki.example/wiki/Prince"],
+    ["previous", "지난 기사 제목", "https://wiki.example/news/view.do?id=7"],
+    ["see also", "Harry Potter series", "https://wiki.example/wiki/Series"],
+  ], JSON.stringify(related));
 }
 
 // Image sizes from file headers

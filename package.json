@@ -15,6 +15,7 @@
     "office.mjs",
     "robots.mjs",
     "sites.mjs",
+    "cli.mjs",
     "icon.png"
   ],
   "engines": {
