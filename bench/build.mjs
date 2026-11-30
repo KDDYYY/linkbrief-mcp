@@ -2,7 +2,7 @@
 // shows on that page, not from linkbrief, so no tool under test defines its own answers.
 // The facts come from the page's largest visible block of paragraphs (skipping menus, sidebars, related-article
 // lists, notices and footers), spread over its start, middle and end. A source may also list facts by hand.
-// Usage: node bench/build.mjs   (needs Chrome/Edge and puppeteer-core; takes a few minutes)
+// Usage: node bench/build.mjs [--holdout] [--missing | --visible]   (needs Chrome/Edge and puppeteer-core; a few minutes)
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -10,7 +10,9 @@ import { fileURLToPath } from "node:url";
 import { findBrowser } from "../browser.mjs";
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
-const sources = JSON.parse(fs.readFileSync(path.join(dir, "sources.json"), "utf8"));
+// --holdout: the pages chosen after development (sources-holdout.json), never used to change linkbrief.
+const set = process.argv.includes("--holdout") ? "-holdout" : "";
+const sources = JSON.parse(fs.readFileSync(path.join(dir, `sources${set}.json`), "utf8"));
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36";
 const puppeteer = (await import("puppeteer-core")).default;
 const browser = await puppeteer.launch({ executablePath: findBrowser(), headless: true, userDataDir: fs.mkdtempSync(path.join(os.tmpdir(), "bench-")) });
@@ -48,11 +50,15 @@ async function render(url) {
           lines.push(l);
         }
       }
+      const links = [...document.querySelectorAll("a[href]")].map((a) => a.href);
+      // Everything Chrome shows outside page furniture, for the precision measure in run.mjs.
+      for (const el of document.querySelectorAll("nav, header, footer, aside, [role=navigation], [role=banner], [role=contentinfo], [role=complementary]")) el.style.display = "none";
       return {
         url: location.href,
         title: (document.querySelector('meta[property="og:title"]')?.content || document.title || "").trim(),
         lines,
-        links: [...document.querySelectorAll("a[href]")].map((a) => a.href),
+        links,
+        main: document.body.innerText,
       };
     });
   } finally {
@@ -76,13 +82,21 @@ const pieces = (lines) => {
 
 // --missing keeps the pages already in sites.json and builds only the others (hand-written facts always apply),
 // so adding a page does not hit every site again.
-const previous = process.argv.includes("--missing") && fs.existsSync(path.join(dir, "sites.json"))
-  ? JSON.parse(fs.readFileSync(path.join(dir, "sites.json"), "utf8")).sites : [];
+// --visible keeps every page's facts and only records what Chrome shows (for run.mjs's coverage and precision).
+const visibleOnly = process.argv.includes("--visible");
+const previous = (visibleOnly || process.argv.includes("--missing")) && fs.existsSync(path.join(dir, `sites${set}.json`))
+  ? JSON.parse(fs.readFileSync(path.join(dir, `sites${set}.json`), "utf8")).sites : [];
 const sites = [];
+const visible = {};
 for (const s of sources) {
   const kept = previous.find((p) => p.name === s.name);
   if (kept) {
     sites.push(s.facts ? { ...kept, url: s.url || kept.url, facts: s.facts } : kept);
+    if (visibleOnly) {
+      const page = await render(kept.url).catch(() => null);
+      if (page) visible[kept.name] = { lines: page.lines, main: page.main };
+      console.log(`${page ? "ok  " : "skip"} ${kept.name} (visible text)`);
+    }
     continue;
   }
   try {
@@ -97,11 +111,14 @@ for (const s of sources) {
     if (!s.facts && page.lines.length < 3) throw new Error(`not enough visible paragraphs (${page.lines.length})`);
     const facts = s.facts || pieces(page.lines);
     sites.push({ category: s.category, name: s.name, url, title: page.title, facts });
+    visible[s.name] = { lines: page.lines, main: page.main };
     console.log(`ok   ${s.name}  ${url}\n     ${facts.join("  |  ")}`);
   } catch (err) {
     console.log(`skip ${s.name}: ${err.message}`);
   }
 }
 await browser.close();
-fs.writeFileSync(path.join(dir, "sites.json"), JSON.stringify({ built: new Date().toISOString().slice(0, 10), sites }, null, 2) + "\n");
-console.log(`\n${sites.length} of ${sources.length} sites written to bench/sites.json`);
+if (!visibleOnly) fs.writeFileSync(path.join(dir, `sites${set}.json`), JSON.stringify({ built: new Date().toISOString().slice(0, 10), sites }, null, 2) + "\n");
+// Large and only a snapshot of the pages on the day: kept out of git (bench/.gitignore), rebuilt with --visible.
+if (Object.keys(visible).length) fs.writeFileSync(path.join(dir, `visible${set}.json`), JSON.stringify(visible));
+console.log(`\n${sites.length} of ${sources.length} sites in bench/sites${set}.json, visible text for ${Object.keys(visible).length}`);
