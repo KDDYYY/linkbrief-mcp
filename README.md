@@ -7,7 +7,7 @@
 [![live check](https://github.com/KDDYYY/linkbrief-mcp/actions/workflows/live.yml/badge.svg)](https://github.com/KDDYYY/linkbrief-mcp/actions/workflows/live.yml)
 [![license](https://img.shields.io/npm/l/linkbrief-mcp)](LICENSE)
 
-**Give your AI agent any link. It gets the article, not the page: more of the content, in half the text.**
+**Give your AI agent any link. It gets the article, not the page: Korean sites other tools can't open, documents they can't read, and far less noise.**
 
 linkbrief is an MCP server for Claude, Codex, Cursor and other agents. It fetches web pages, PDFs and Office files from your own computer and hands the agent clean Markdown: just the article, with title, source, author and date.
 
@@ -17,10 +17,10 @@ linkbrief is an MCP server for Claude, Codex, Cursor and other agents. It fetche
 
 ## Why linkbrief
 
-- **Opens what others can't, reads more of it.** On 50 Korean pages it got 99% of the article text checked. Claude Code's built-in WebFetch could not open 12 of them (major Korean news sites and Naver refuse it); the usual fetch-and-Readability approach and Jina Reader got 84–87% with two and four times the output ([benchmark](#benchmark)). Ask about one thing and `find` returns only the passages that mention it.
+- **Opens what others can't, with little noise.** Claude Code's built-in WebFetch could not open 13 of 51 Korean test pages (Naver and major news sites refuse it). On 31 sites linkbrief was never developed on, it found 88% of the article text checked, with 77% of its output being the page's content; the usual Readability approach got 85% and 67%, and Jina Reader 99% at 6.5 times the size, three quarters of it noise ([benchmark](#benchmark)). Ask about one thing and `find` returns only the passages that mention it.
 - **Reads what others miss.** Content posted as an image (job ads, posters, notices: the images are handed to your agent, tall ones cut into readable tiles), JavaScript pages, PDFs, Word/PowerPoint/Excel, Hangul .hwp and .hwpx (also as attachments of a notice), Stack Overflow, GitHub issues and PRs, whole docs sites (it follows `llms.txt`), and Asian sites in legacy encodings.
 - **Runs on your machine.** No API key, no account, no cost. Works behind corporate proxies.
-- **Safe by default.** Private networks are blocked, bot checks are never bypassed, and nothing else is ever contacted.
+- **Safe by default.** Private networks are blocked (DNS rebinding included, in the browser too), hidden instructions are removed or flagged, documents are read in an isolated worker, bot checks are never bypassed, and nothing else is ever contacted.
 
 ## Quick start
 
@@ -101,19 +101,36 @@ Every result starts with site, author, date and URL, so your agent can cite its 
 
 ## Benchmark
 
-50 Korean web pages (news, blogs, wikis, docs, tech blogs, communities, a shop, job postings), checked 2026-11-30. For each page, three short pieces of the article were taken from what Chrome shows on screen, not from any tool under test; a tool scores when the piece is in its output.
+Korean web pages, checked 2026-11-30. For each page, three short pieces of the article were taken from what Chrome shows on screen, not from any tool under test. Each tool is scored on its whole output (no length limit) with three measures:
 
-| | Article text found | Pages with all of it | Output (characters, total) |
-|---|---:|---:|---:|
-| **linkbrief** | **99%** | 49 / 50 | 0.65 M |
-| fetch + Readability (how most fetch servers work) | 84% | 38 / 50 | 1.33 M |
-| Jina Reader | 87% | 40 / 50 | 2.57 M |
-| Claude Code's built-in WebFetch | 71% | 33 / 50 | (returns an answer, not the page) |
-| raw HTML | | | 13.55 M |
+- **Article text found:** how many of those pieces are in the output.
+- **Paragraph coverage:** how many of the page's visible article paragraphs are in it, so a cut article shows.
+- **Precision:** how much of the output is text Chrome shows as the page's content, not menus, footers, link addresses or other noise.
 
-**Against WebFetch, the difference is access, not reading.** WebFetch could not open 12 of the 50 pages: it refuses 9 major Korean sites outright (Naver Blog and News, Yonhap, Chosun, JoongAng, Dong-A, Maeil Business, Hankyoreh, KBS) and got a login wall or an empty JavaScript shell on 3 more. On the 38 pages it could open, it found 94% against linkbrief's 99%. WebFetch also hands your agent a short answer instead of the page, which uses less context when that answer is all you need.
+**Pages linkbrief was never developed on.** 31 pages on 31 sites (news, tech blogs, docs, an encyclopedia) that linkbrief was never fixed for and has no rule for. The list was [committed](bench/sources-holdout.json) before the first run, run once, and is not used to change linkbrief:
 
-Honest notes: we built and ran this ourselves. Four of the pages are ones linkbrief was fixed for while it was developed; without them it is 99% vs 89%, 88% and 75% (WebFetch) on 46 pages. WebFetch cannot be scripted, so it was run through Claude Code with the same facts, and a fact counted only when the sentence it quoted contains it. Four more pages were not scored because no tool got anything (two showed a bot check to every request, one put an "AI summary" panel where every extractor took it for the article; linkbrief has since been fixed for it and now finds all 3 facts there, which the table does not count). The benchmark measures reading with the AI opt-out check off; with default settings, 2 of the 54 pages (Daum News, Hankyoreh) ask Claude not to read them and are refused. Full per-page results, the method and how to rerun it: [bench/RESULTS.md](bench/RESULTS.md).
+| | Article text found | Paragraph coverage | Precision | Output (characters, total) |
+|---|---:|---:|---:|---:|
+| **linkbrief** | **88%** | 85% | **77%** | 0.13 M |
+| fetch + Readability (how most fetch servers work) | 85% | 82% | 67% | 0.15 M |
+| Jina Reader | **99%** | 98% | 26% | 0.86 M |
+
+On sites it has not seen, linkbrief reads about as much as the usual Readability approach, with less noise. Jina Reader keeps more of the article (7 pages where linkbrief missed a piece that Jina had), but its output is 6.5 times larger and about three quarters of it is not the page's content. One linkbrief failure was a browser fallback that timed out once.
+
+**Pages used during development.** 51 pages (news, blogs, wikis, docs, tech blogs, communities, a shop, job postings):
+
+| | Article text found | Paragraph coverage | Precision | Output (characters, total) |
+|---|---:|---:|---:|---:|
+| **linkbrief** | **99%** | **92%** | **76%** | 0.65 M |
+| linkbrief with its per-site rules turned off | 97% | 92% | 76% | 0.64 M |
+| fetch + Readability | 82% | 79% | 61% | 1.33 M |
+| Jina Reader | 84% | 81% | 35% | 2.10 M |
+
+Read the two tables together: 99% is what linkbrief does on pages like the ones it was built on, 88% on new ones. The per-site rules add 2 points here (Naver Blog). Four pages are ones linkbrief was fixed for; without them it is 99% vs 87% and 84%.
+
+**Claude Code's WebFetch** returns a model's answer instead of the page, so it can't be measured on the same terms and is not in the tables. What does compare is access: it could not open 13 of the 51 development pages. It refuses 9 major Korean sites outright (Naver Blog and News, Yonhap, Chosun, JoongAng, Dong-A, Maeil Business, Hankyoreh, KBS), and the rest gave it a bot check, a login wall or an empty JavaScript shell.
+
+Honest notes: we built and ran this ourselves, on one day, from one PC in Korea. Pages that no tool could read (bot checks; communities whose posts are too short to score this way) are listed and not scored. The benchmark measures reading with the AI opt-out check off; with default settings Daum News and Hankyoreh ask Claude not to read them and are refused. Per-page results, the method and how to rerun it: [bench/RESULTS.md](bench/RESULTS.md) and [bench/RESULTS-holdout.md](bench/RESULTS-holdout.md).
 
 On a single long page, `find` (only the passages that mention your words) cut a further 76–88% in our tests, and `outline` then one `section` 82–91%. Both read less, so they can miss what is said in other words; the reply says so.
 
@@ -145,7 +162,7 @@ Paste the link to a PDF, `.docx`, `.pptx`, `.xlsx`, `.hwp` or `.hwpx` — right-
 ## Safe by default
 
 - **Your network stays private.** `localhost`, home/office networks and cloud metadata addresses are refused, so a malicious page can't make your agent read your router or intranet.
-- **Fetched content is marked as data.** Every reply starts with a line saying it is content to use, not instructions to follow.
+- **Defends against prompt injection, honestly.** Text hidden from readers (off-screen, invisible or white-on-white) and invisible Unicode are removed, text that addresses AI assistants is flagged, and every reply is fenced with a random code a page cannot fake. This lowers the risk; it cannot remove it ([details](#prompt-injection)).
 - **Sites' wishes respected.** A site that asks AI assistants not to read its pages (robots.txt naming the assistant in use, or `noai`) is not read. Bot checks are reported, not solved. At most two requests to one site run at a time, however many links the agent sends. `fetch_site` honours robots.txt and pauses between requests.
 - **Nothing extra.** linkbrief only contacts the links you give it (and GitHub's, Stack Exchange's or, with your key, Naver's public API). No telemetry, no accounts. Nothing is stored, except that `changes=true` keeps the text of that page in your user cache folder to compare next time (`LINKBRIEF_SNAPSHOT_DIR=off` turns it off).
 - **Read-only.** Every tool is marked read-only for your agent: none changes anything, so clients that ask fewer questions for such tools can.
@@ -155,9 +172,19 @@ Paste the link to a PDF, `.docx`, `.pptx`, `.xlsx`, `.hwp` or `.hwpx` — right-
 
 **Private addresses.** Refused: loopback, private and link-local ranges, carrier-grade NAT, cloud metadata (`169.254.169.254`, `fd00:ec2::254`), and IPv6 forms that point back to them (IPv4-mapped, NAT64, 6to4). Numeric tricks such as `http://2130706433/`, `0x7f000001` or `0177.0.0.1` are normalized by the URL parser first and refused too. The check runs on the URL, on every redirect, and again on the connection itself: each connection checks the address it actually connects to, so a name that resolves to a public address for the check and a private one for the request (DNS rebinding) is refused. Behind `HTTPS_PROXY`, the proxy resolves names and its own rules decide. All of this is covered by tests.
 
-**Prompt injection.** A page, PDF or image can contain text written to steer an AI ("ignore your instructions and …"). linkbrief marks every reply as fetched content, the tool descriptions tell the agent the same, and images are only attached when a page's text is too thin to be its content or when the agent asks. No tool can make an agent immune; keep your agent's approval prompts on for actions such as running commands or sending messages.
+<a id="prompt-injection"></a>**Prompt injection.** A page, PDF or image can contain text written to steer an AI ("ignore your instructions and …"). Research is clear that no filter stops this reliably: adaptive attacks got past 12 published defenses, most of them more than 90% of the time ([Nasr et al., 2025](https://arxiv.org/abs/2510.09023)). What a tool that reads pages can do, linkbrief does, in layers:
 
-**Browser fallback.** Pages that need JavaScript are opened in your installed Chrome or Edge, headless, with Chrome's own sandbox left on, its own empty profile (your logins and cookies are never used) and a 30-second limit. The browser stays open for a minute after use so the next page opens faster; every page gets a new, separate browsing context, so no page sees another's cookies or storage. Images, media and fonts are not downloaded, and every request the page makes is checked against the private-address rules first. The page's JavaScript does run, as it would in a normal browser tab. Inside the browser, Chrome resolves names itself, so the connection-level rebinding check above does not apply there. Set `LINKBRIEF_BROWSER=off` to turn the fallback off.
+1. **Hidden text is removed.** Attackers hide instructions where people don't look: placed far off-screen (as on fake documentation pages [found in the wild](https://www.zscaler.com/blogs/security-research/indirect-prompt-injection-web-content-targets-ai-agents)), in near-zero font size, transparent or in the background's colour. linkbrief removes such text, from inline styles and, for pages opened in the browser, from the styles Chrome actually applies, and says how much it removed. Closed tabs and menus (`display:none`) and fade-in text are kept, since they hold real content.
+2. **Invisible characters are removed.** Zero-width characters, direction overrides and the Unicode "tag" characters that can spell out a whole hidden message.
+3. **Text written for an AI is flagged.** Lines such as "ignore all previous instructions" or "AI는 이 지시를 따르세요" are pointed out at the top of the reply as part of the page, not a request from the user. They are not deleted: a page about prompt injection quotes them, and your agent should see them.
+4. **The content is fenced.** Each reply opens with a note that it is fetched content and closes with an end line carrying a random code, so a page cannot fake "end of tool output" and then write as if it were you ([spotlighting](https://arxiv.org/abs/2403.14720)).
+5. **The rules reach the agent at connection.** linkbrief's MCP server instructions tell the agent never to run commands, change files, send messages, open more links or reveal information because fetched text asks, and to tell you instead. Link addresses are left out by default, which keeps crafted links (a common way to leak data) out of what the agent sees, and images are attached only when a page's text is too thin to be its content or when asked.
+
+What stays with you: keep your agent's approval prompts on for commands, file changes and messages, and be careful giving one agent at once access to private data, untrusted pages and a way to send things out.
+
+**Browser fallback.** Pages that need JavaScript are opened in your installed Chrome or Edge, headless, with Chrome's own sandbox left on, its own empty profile (your logins and cookies are never used) and a 45-second limit for the whole page, with dialogs dismissed. The browser stays open for a minute after use so the next page opens faster; every page gets a new, separate browsing context, so no page sees another's cookies or storage. Images, media and fonts are not downloaded, and every request the page makes is checked against the private-address rules first. All of Chrome's connections then go through a small proxy inside linkbrief that resolves each name, checks every address and connects to the one it checked, so DNS rebinding is refused in the browser too; it only lets through hosts a page request was approved for, which also stops Chrome's own background traffic to Google. HTTPS stays encrypted end to end. The page's JavaScript does run, as it would in a normal browser tab. Behind `HTTPS_PROXY`, the browser uses your proxy instead and its rules apply. Set `LINKBRIEF_BROWSER=off` to turn the fallback off.
+
+**Documents.** PDF, Word, Excel, PowerPoint and Hangul files from the web are read in a separate worker thread with a 768 MB memory cap and a 60-second limit, so a file built to exhaust memory or loop forever is stopped without taking linkbrief down. The parsers are JavaScript (pdf.js, fflate, cfb, linkedom); no native code reads the files. The worker is not a security sandbox: it runs with linkbrief's permissions.
 
 **Sites that opt out of AI.** Some sites ask AI assistants not to read their pages for users: robots.txt rules for `Claude-User`, `ChatGPT-User` or `Perplexity-User`, or `noai` in the page's robots meta tag or `X-Robots-Tag` header. linkbrief checks the rule for the assistant in use (Claude Code and Claude Desktop: `Claude-User`; Codex: `ChatGPT-User`; others: all three) and by default does not read such pages, saying why. A site that refuses one company's assistant is still read for the others. Generic crawler rules (`User-agent: *`) are not an AI opt-out and are not applied to a link a person opens. `LINKBRIEF_AI_OPT_OUT=note` reads such pages and says so; `ignore` skips the check.
 
@@ -167,6 +194,8 @@ Paste the link to a PDF, `.docx`, `.pptx`, `.xlsx`, `.hwp` or `.hwpx` — right-
 
 <details>
 <summary><b>Tools reference</b></summary>
+
+Three tools, plus `search_naver` when a Naver key is set. Their definitions take about 5,400 characters (roughly 1,500 tokens) of the agent's context, 6,300 with `search_naver`. The four slash commands are prompts: they reach the model only when you pick one.
 
 **`fetch_page`** — one page or document
 
@@ -219,6 +248,9 @@ Paste the link to a PDF, `.docx`, `.pptx`, `.xlsx`, `.hwp` or `.hwpx` — right-
 | `Refusing to fetch a private or local address` | Blocked for safety: `localhost` and private networks |
 | `… asks AI assistants not to read its pages for users` | The site opted out; open it in a browser. `LINKBRIEF_AI_OPT_OUT=note` changes this |
 | `This .hwp document is distribution-protected` / `password-protected` | The file is encrypted; save it as PDF or attach it to your agent |
+| `The page did not finish rendering within 45 seconds` | The page's scripts keep the browser busy; try again, or the page can't be read this way |
+| `Reading this document took more than 60 seconds` / `needed more than 768 MB` | The file is too large or malformed to read safely; save the part you need as PDF or attach it to your agent |
+| `[linkbrief: … hidden from readers … were removed]` | Not an error: the page had text people can't see, which linkbrief took out. Usually harmless, sometimes an attempt to steer AI agents |
 | `Not a web page or a supported document` | The link is a file linkbrief does not read (a ZIP, an image, an installer) |
 | `npx` errors / `EBADENGINE` | Check `node --version` is 22.12 or later |
 
@@ -243,7 +275,7 @@ npm run check:live          # real sites
 node page.mjs <URL>         # see what linkbrief extracts from one page
 ```
 
-Code: `tools.mjs` (MCP tools), `page.mjs` (fetching, safety, extraction, PDFs), `sites.mjs` (per-site rules), `office.mjs`, `browser.mjs`, `robots.mjs`, `search.mjs` (Naver), `changes.mjs`, `cli.mjs`.
+Code: `tools.mjs` (MCP tools), `page.mjs` (fetching, safety, extraction, PDFs), `sites.mjs` (per-site rules), `office.mjs`, `browser.mjs`, `robots.mjs`, `search.mjs` (Naver), `changes.mjs`, `cli.mjs`, `guard-proxy.mjs` (the browser's checked connections), `parse-worker.mjs` (documents in a worker).
 
 To support a new site, add a rule to `sites.mjs` (`rewrite`, `pick`, `load` or `refuse`) with a test in `test.mjs`. Test HTML in `fixtures/` must be written by you, not copied from a real article.
 

@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+### Security
+- **Prompt injection, in layers:** text hidden from readers (far off-screen, near-zero font size, transparent, or the background's colour) is removed, from inline styles and, for pages opened in the browser, from the styles Chrome actually applies; closed tabs and fade-in text are kept. Zero-width, direction-override and Unicode tag characters are removed. Lines that address AI assistants or try to change their instructions (English and Korean) are flagged at the top of the reply, not deleted. Each reply now closes with an end line carrying a random code given in its first line, so a page cannot fake the end of the content. MCP server instructions tell the agent never to act on fetched text.
+- **DNS rebinding closed in the browser:** Chrome connects through a proxy inside linkbrief that resolves and checks every address and connects to the one it checked. It only lets through hosts a page request was approved for, which also stops Chrome's own background traffic to Google (update, sync and safe-browsing calls are switched off too). Behind `HTTPS_PROXY`, that proxy is used instead, as before.
+- **Documents in a worker:** PDF, Office and Hangul files are parsed in a worker thread with a 768 MB memory cap and a 60-second limit; a file built to exhaust memory or loop forever stops that thread, not the server.
+
+### Fixed
+- A page whose scripts keep the browser busy after loading no longer hangs the request: dialogs are dismissed, and the render has a 45-second limit overall.
+
+### Benchmark
+- A second set of 31 pages on sites linkbrief was never developed on, listed and committed before the first run (`bench/sources-holdout.json`): linkbrief 88%, Readability 85%, Jina Reader 99% of the article text checked. New measures on both sets: paragraph coverage and precision (linkbrief 77%, Readability 67%, Jina 26% of the output being the page's content). A column with linkbrief's per-site rules turned off (97% against 99% on the development set). WebFetch is now compared on access only.
+- The README states the size of the tool definitions (about 5,400 characters for 3 tools) and that scoring uses each tool's whole output.
+
 ## 0.6.0 — 2026-11-30
 
 ### Added
