@@ -84,12 +84,29 @@ for (const site of saved ? [] : sites) {
 
 // Pages where no tool found a single fact say nothing about which tool is better (the site refused automated
 // requests, or every extractor took the same wrong block): they are listed and left out of the scores.
+// Claude Code's WebFetch cannot be scripted: its results are gathered separately (bench/webfetch.json, one
+// call per page asking for the sentence that holds each fact) and scored here with the same normalization.
+// It returns a model's answer, not the page, so it has no output size.
+const wfFile = path.join(dir, "webfetch.json");
+if (fs.existsSync(wfFile)) {
+  const wf = JSON.parse(fs.readFileSync(wfFile, "utf8")).pages;
+  rows.forEach((row) => {
+    const i = sites.findIndex((x) => x.url === row.url);
+    const page = wf[i];
+    if (!page) return;
+    const facts = sites[i].facts;
+    const found = page.status === "ok" ? facts.filter((fact, k) => page.quotes[k] && norm(page.quotes[k]).includes(norm(fact))).length : 0;
+    row.results.webfetch = { ok: page.status === "ok", found, of: facts.length, chars: null, ms: null, ...(page.error && { error: page.error }) };
+  });
+}
+const toolNames = Object.keys(rows[0].results);
+const size = (n) => (n == null ? "—" : n.toLocaleString("en"));
 const unreachable = rows.filter((r) => Object.values(r.results).every((x) => x.found === 0));
 const scored = rows.filter((r) => !unreachable.includes(r));
 // Summary per tool over the scored pages: facts found (a failed page finds none), pages with every fact, size, time.
 const median = (xs) => { const s = [...xs].sort((a, b) => a - b); return s.length ? s[Math.floor(s.length / 2)] : 0; };
 const total = scored.reduce((a, r) => a + Object.values(r.results)[0].of, 0);
-const summary = Object.keys(tools).map((name) => {
+const summary = toolNames.map((name) => {
   const rs = scored.map((r) => r.results[name]);
   const ok = rs.filter((r) => r.ok);
   return {
@@ -97,9 +114,9 @@ const summary = Object.keys(tools).map((name) => {
     recall: rs.reduce((a, r) => a + r.found, 0) / total,
     complete: rs.filter((r) => r.found === r.of).length,
     failed: rs.length - ok.length,
-    medianChars: median(ok.map((r) => r.chars)),
-    totalChars: ok.reduce((a, r) => a + r.chars, 0),
-    medianMs: median(rs.map((r) => r.ms)),
+    medianChars: ok.some((r) => r.chars == null) ? null : median(ok.map((r) => r.chars)),
+    totalChars: ok.some((r) => r.chars == null) ? null : ok.reduce((a, r) => a + r.chars, 0),
+    medianMs: rs.some((r) => r.ms == null) ? null : median(rs.map((r) => r.ms)),
   };
 });
 const pct = (x) => `${Math.round(x * 100)}%`;
@@ -116,17 +133,18 @@ const md = [
   "",
   "| Tool | Facts found | Pages with every fact | Failed pages | Median output (chars) | Total output (chars) | Median time |",
   "|---|---:|---:|---:|---:|---:|---:|",
-  ...summary.map((s) => `| ${s.name} | **${pct(s.recall)}** | ${s.complete} / ${scored.length} | ${s.failed} | ${s.medianChars.toLocaleString("en")} | ${s.totalChars.toLocaleString("en")} | ${(s.medianMs / 1000).toFixed(1)} s |`),
+  ...summary.map((s) => `| ${s.name} | **${pct(s.recall)}** | ${s.complete} / ${scored.length} | ${s.failed} | ${size(s.medianChars)} | ${size(s.totalChars)} | ${s.medianMs == null ? "—" : `${(s.medianMs / 1000).toFixed(1)} s`} |`),
   `| raw HTML | — | — | — | ${median(scored.map((r) => r.rawChars).filter(Boolean)).toLocaleString("en")} | ${scored.reduce((a, r) => a + (r.rawChars || 0), 0).toLocaleString("en")} | — |`,
   "",
-  ...(tunedNames.length ? [`Without the ${tunedNames.length} pages linkbrief was fixed for during its development (${tunedNames.join(", ")}), facts found over ${untuned.length} pages: ${Object.keys(tools).map((k) => `${k} ${pct(untunedScore(k))}`).join(", ")}.`, ""] : []),
+  ...(tunedNames.length ? [`Without the ${tunedNames.length} pages linkbrief was fixed for during its development (${tunedNames.join(", ")}), facts found over ${untuned.length} pages: ${toolNames.map((k) => `${k} ${pct(untunedScore(k))}`).join(", ")}.`, ""] : []),
   "Characters, not tokens: Korean text costs roughly one token per 1–2 characters depending on the model's tokenizer.",
+  ...(toolNames.includes("webfetch") ? ["", "webfetch is Claude Code's built-in WebFetch, run through Claude Code (it cannot be scripted): one call per page asking whether the page contains each fact and for the sentence that holds it; a fact counts only when that sentence contains it. It returns a model's answer rather than the page, so it has no output size, and on long pages it passes on only the first part word for word and summarizes the rest. Raw answers: `bench/webfetch.json`."] : []),
   "",
   "## Per page",
   "",
-  `| Page | Category | ${Object.keys(tools).join(" | ")} |`,
-  `|---|---|${Object.keys(tools).map(() => "---:").join("|")}|`,
-  ...rows.map((r) => `| [${r.name}${unreachable.includes(r) ? " (not scored)" : ""}](${r.url}) | ${r.category} | ${Object.keys(tools).map((k) => (r.results[k].ok ? `${r.results[k].found}/${r.results[k].of} · ${r.results[k].chars.toLocaleString("en")}` : `fail`)).join(" | ")} |`),
+  `| Page | Category | ${toolNames.join(" | ")} |`,
+  `|---|---|${toolNames.map(() => "---:").join("|")}|`,
+  ...rows.map((r) => `| [${r.name}${unreachable.includes(r) ? " (not scored)" : ""}](${r.url}) | ${r.category} | ${toolNames.map((k) => (r.results[k].ok ? `${r.results[k].found}/${r.results[k].of}${r.results[k].chars == null ? "" : ` · ${size(r.results[k].chars)}`}` : "fail")).join(" | ")} |`),
   "",
   "Cells: facts found · output characters.",
   "",

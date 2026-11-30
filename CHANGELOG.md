@@ -13,7 +13,7 @@
 - `find` replies say how much of the page the passages cover and that text using other words (synonyms, other spellings or languages) is not included, so the agent knows when to read more.
 
 ### Added
-- `bench/`: a reproducible benchmark on 51 Korean web pages comparing linkbrief with the usual fetch-and-Readability approach and Jina Reader. Answer facts come from what Chrome shows on each page, not from any tool under test.
+- `bench/`: a reproducible benchmark on 50 scored Korean web pages comparing linkbrief with the usual fetch-and-Readability approach, Jina Reader and Claude Code's WebFetch (run through Claude Code; it refuses 9 major Korean sites). Answer facts come from what Chrome shows on each page, not from any tool under test.
 
 ## 0.5.3 — 2026-11-27
 

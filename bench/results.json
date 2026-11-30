@@ -28,6 +28,15 @@
       "medianChars": 28100,
       "totalChars": 2574406,
       "medianMs": 686
+    },
+    {
+      "name": "webfetch",
+      "recall": 0.7133333333333334,
+      "complete": 33,
+      "failed": 12,
+      "medianChars": null,
+      "totalChars": null,
+      "medianMs": null
     }
   ],
   "unreachable": [
@@ -62,6 +71,14 @@
           "of": 3,
           "chars": 6797,
           "ms": 597
+        },
+        "webfetch": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": null,
+          "ms": null,
+          "error": "Claude Code is unable to fetch from m.blog.naver.com"
         }
       },
       "rawChars": 117065
@@ -91,6 +108,13 @@
           "of": 3,
           "chars": 18605,
           "ms": 783
+        },
+        "webfetch": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": null,
+          "ms": null
         }
       },
       "rawChars": 41998
@@ -120,6 +144,13 @@
           "of": 3,
           "chars": 18084,
           "ms": 16176
+        },
+        "webfetch": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": null,
+          "ms": null
         }
       },
       "rawChars": 146671
@@ -150,6 +181,13 @@
           "of": 3,
           "chars": 2047,
           "ms": 11213
+        },
+        "webfetch": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": null,
+          "ms": null
         }
       },
       "rawChars": null
@@ -179,6 +217,14 @@
           "of": 3,
           "chars": 42094,
           "ms": 519
+        },
+        "webfetch": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": null,
+          "ms": null,
+          "error": "Claude Code is unable to fetch from n.news.naver.com"
         }
       },
       "rawChars": 266973
@@ -208,6 +254,13 @@
           "of": 3,
           "chars": 4810,
           "ms": 674
+        },
+        "webfetch": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": null,
+          "ms": null
         }
       },
       "rawChars": 88414
@@ -237,6 +290,14 @@
           "of": 3,
           "chars": 66232,
           "ms": 595
+        },
+        "webfetch": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": null,
+          "ms": null,
+          "error": "Claude Code is unable to fetch from www.yna.co.kr"
         }
       },
       "rawChars": 157261
@@ -266,6 +327,14 @@
           "of": 3,
           "chars": 31440,
           "ms": 590
+        },
+        "webfetch": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": null,
+          "ms": null,
+          "error": "Claude Code is unable to fetch from www.hani.co.kr"
         }
       },
       "rawChars": 83068
@@ -295,6 +364,13 @@
           "of": 3,
           "chars": 41903,
           "ms": 730
+        },
+        "webfetch": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": null,
+          "ms": null
         }
       },
       "rawChars": 433193
@@ -324,6 +400,14 @@
           "of": 3,
           "chars": 412,
           "ms": 310
+        },
+        "webfetch": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": null,
+          "ms": null,
+          "error": "Claude Code is unable to fetch from www.joongang.co.kr"
         }
       },
       "rawChars": 433345
@@ -353,6 +437,14 @@
           "of": 3,
           "chars": 38001,
           "ms": 10099
+        },
+        "webfetch": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": null,
+          "ms": null,
+          "error": "Claude Code is unable to fetch from www.donga.com"
         }
       },
       "rawChars": 234148
@@ -383,6 +475,14 @@
           "of": 3,
           "chars": 28100,
           "ms": 601
+        },
+        "webfetch": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": null,
+          "ms": null,
+          "error": "Claude Code is unable to fetch from www.chosun.com"
         }
       },
       "rawChars": 104643
@@ -412,6 +512,14 @@
           "of": 3,
           "chars": 30840,
           "ms": 508
+        },
+        "webfetch": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": null,
+          "ms": null,
+          "error": "Claude Code is unable to fetch from news.kbs.co.kr"
         }
       },
       "rawChars": 270583
@@ -441,6 +549,13 @@
           "of": 3,
           "chars": 26932,
           "ms": 3415
+        },
+        "webfetch": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": null,
+          "ms": null
         }
       },
       "rawChars": 108463
@@ -470,6 +585,13 @@
           "of": 3,
           "chars": 24468,
           "ms": 6872
+        },
+        "webfetch": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": null,
+          "ms": null
         }
       },
       "rawChars": 43377
@@ -499,6 +621,14 @@
           "of": 3,
           "chars": 9590,
           "ms": 471
+        },
+        "webfetch": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": null,
+          "ms": null,
+          "error": "Claude Code is unable to fetch from www.mk.co.kr"
         }
       },
       "rawChars": 219745
@@ -528,6 +658,13 @@
           "of": 3,
           "chars": 24559,
           "ms": 463
+        },
+        "webfetch": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": null,
+          "ms": null
         }
       },
       "rawChars": 49485
@@ -557,6 +694,13 @@
           "of": 3,
           "chars": 6078,
           "ms": 608
+        },
+        "webfetch": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": null,
+          "ms": null
         }
       },
       "rawChars": 72510
@@ -586,6 +730,13 @@
           "of": 3,
           "chars": 4313,
           "ms": 567
+        },
+        "webfetch": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": null,
+          "ms": null
         }
       },
       "rawChars": 150268
@@ -616,6 +767,13 @@
           "chars": 0,
           "ms": 215,
           "error": "HTTP 403: AbuseAlleviationError: Anonymous access to domain www.newsis.com blocked until S"
+        },
+        "webfetch": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": null,
+          "ms": null
         }
       },
       "rawChars": 144386
@@ -645,6 +803,13 @@
           "of": 3,
           "chars": 4291,
           "ms": 282
+        },
+        "webfetch": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": null,
+          "ms": null
         }
       },
       "rawChars": 154717
@@ -676,6 +841,14 @@
           "of": 3,
           "chars": 452,
           "ms": 2656
+        },
+        "webfetch": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": null,
+          "ms": null,
+          "error": "HTTP 403"
         }
       },
       "rawChars": 5660
@@ -707,6 +880,14 @@
           "of": 3,
           "chars": 452,
           "ms": 2774
+        },
+        "webfetch": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": null,
+          "ms": null,
+          "error": "HTTP 403"
         }
       },
       "rawChars": 5660
@@ -736,6 +917,13 @@
           "of": 3,
           "chars": 54397,
           "ms": 654
+        },
+        "webfetch": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": null,
+          "ms": null
         }
       },
       "rawChars": 294224
@@ -765,6 +953,13 @@
           "of": 3,
           "chars": 509337,
           "ms": 4007
+        },
+        "webfetch": {
+          "ok": true,
+          "found": 1,
+          "of": 3,
+          "chars": null,
+          "ms": null
         }
       },
       "rawChars": 2326519
@@ -794,6 +989,13 @@
           "of": 3,
           "chars": 106052,
           "ms": 728
+        },
+        "webfetch": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": null,
+          "ms": null
         }
       },
       "rawChars": 568371
@@ -823,6 +1025,13 @@
           "of": 3,
           "chars": 75201,
           "ms": 391
+        },
+        "webfetch": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": null,
+          "ms": null
         }
       },
       "rawChars": 223742
@@ -854,6 +1063,14 @@
           "of": 3,
           "chars": 448,
           "ms": 1911
+        },
+        "webfetch": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": null,
+          "ms": null,
+          "error": "HTTP 403"
         }
       },
       "rawChars": 5681
@@ -883,6 +1100,13 @@
           "of": 3,
           "chars": 182,
           "ms": 4221
+        },
+        "webfetch": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": null,
+          "ms": null
         }
       },
       "rawChars": 71406
@@ -912,6 +1136,14 @@
           "of": 3,
           "chars": 2429,
           "ms": 819
+        },
+        "webfetch": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": null,
+          "ms": null,
+          "error": "empty app shell (navigation and title only)"
         }
       },
       "rawChars": 48192,
@@ -942,6 +1174,13 @@
           "of": 3,
           "chars": 13178,
           "ms": 332
+        },
+        "webfetch": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": null,
+          "ms": null
         }
       },
       "rawChars": 38409
@@ -971,6 +1210,13 @@
           "of": 3,
           "chars": 31945,
           "ms": 7568
+        },
+        "webfetch": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": null,
+          "ms": null
         }
       },
       "rawChars": 253396
@@ -1000,6 +1246,13 @@
           "of": 3,
           "chars": 36287,
           "ms": 659
+        },
+        "webfetch": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": null,
+          "ms": null
         }
       },
       "rawChars": 68421
@@ -1029,6 +1282,13 @@
           "of": 3,
           "chars": 7934,
           "ms": 641
+        },
+        "webfetch": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": null,
+          "ms": null
         }
       },
       "rawChars": 126300
@@ -1058,6 +1318,13 @@
           "of": 3,
           "chars": 34391,
           "ms": 381
+        },
+        "webfetch": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": null,
+          "ms": null
         }
       },
       "rawChars": 134145
@@ -1087,6 +1354,13 @@
           "of": 3,
           "chars": 75140,
           "ms": 694
+        },
+        "webfetch": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": null,
+          "ms": null
         }
       },
       "rawChars": 598000,
@@ -1117,6 +1391,14 @@
           "of": 3,
           "chars": 14253,
           "ms": 686
+        },
+        "webfetch": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": null,
+          "ms": null,
+          "error": "login wall (posting body not in the fetched page)"
         }
       },
       "rawChars": 456293,
@@ -1148,6 +1430,14 @@
           "of": 3,
           "chars": 4973,
           "ms": 422
+        },
+        "webfetch": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": null,
+          "ms": null,
+          "error": "empty app shell (only \"LG Careers\")"
         }
       },
       "rawChars": 2043,
@@ -1178,6 +1468,13 @@
           "of": 3,
           "chars": 92181,
           "ms": 858
+        },
+        "webfetch": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": null,
+          "ms": null
         }
       },
       "rawChars": 467359
@@ -1207,6 +1504,13 @@
           "of": 3,
           "chars": 20920,
           "ms": 342
+        },
+        "webfetch": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": null,
+          "ms": null
         }
       },
       "rawChars": 76574
@@ -1236,6 +1540,13 @@
           "of": 3,
           "chars": 34019,
           "ms": 752
+        },
+        "webfetch": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": null,
+          "ms": null
         }
       },
       "rawChars": 127325
@@ -1265,6 +1576,13 @@
           "of": 3,
           "chars": 46029,
           "ms": 17849
+        },
+        "webfetch": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": null,
+          "ms": null
         }
       },
       "rawChars": 156550
@@ -1294,6 +1612,13 @@
           "of": 3,
           "chars": 14093,
           "ms": 313
+        },
+        "webfetch": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": null,
+          "ms": null
         }
       },
       "rawChars": 68587
@@ -1323,6 +1648,13 @@
           "of": 3,
           "chars": 24656,
           "ms": 417
+        },
+        "webfetch": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": null,
+          "ms": null
         }
       },
       "rawChars": 101688
@@ -1352,6 +1684,14 @@
           "of": 3,
           "chars": 61745,
           "ms": 13690
+        },
+        "webfetch": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": null,
+          "ms": null,
+          "error": "Claude Code is unable to fetch from www.yna.co.kr"
         }
       },
       "rawChars": 149209
@@ -1381,6 +1721,13 @@
           "of": 3,
           "chars": 274679,
           "ms": 1801
+        },
+        "webfetch": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": null,
+          "ms": null
         }
       },
       "rawChars": 1275984
@@ -1410,6 +1757,13 @@
           "of": 3,
           "chars": 115706,
           "ms": 779
+        },
+        "webfetch": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": null,
+          "ms": null
         }
       },
       "rawChars": 385999
@@ -1439,6 +1793,13 @@
           "of": 3,
           "chars": 24073,
           "ms": 362
+        },
+        "webfetch": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": null,
+          "ms": null
         }
       },
       "rawChars": 107153
@@ -1468,6 +1829,13 @@
           "of": 3,
           "chars": 43222,
           "ms": 419
+        },
+        "webfetch": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": null,
+          "ms": null
         }
       },
       "rawChars": 238533
@@ -1497,6 +1865,13 @@
           "of": 3,
           "chars": 225130,
           "ms": 1572
+        },
+        "webfetch": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": null,
+          "ms": null
         }
       },
       "rawChars": 919744
@@ -1526,6 +1901,13 @@
           "of": 3,
           "chars": 37687,
           "ms": 2181
+        },
+        "webfetch": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": null,
+          "ms": null
         }
       },
       "rawChars": 287267
@@ -1555,6 +1937,13 @@
           "of": 3,
           "chars": 139139,
           "ms": 2509
+        },
+        "webfetch": {
+          "ok": true,
+          "found": 1,
+          "of": 3,
+          "chars": null,
+          "ms": null
         }
       },
       "rawChars": 611514
@@ -1584,6 +1973,13 @@
           "of": 3,
           "chars": 19834,
           "ms": 2848
+        },
+        "webfetch": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": null,
+          "ms": null
         }
       },
       "rawChars": 66628
@@ -1613,6 +2009,13 @@
           "of": 3,
           "chars": 15588,
           "ms": 3199
+        },
+        "webfetch": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": null,
+          "ms": null
         }
       },
       "rawChars": 202918

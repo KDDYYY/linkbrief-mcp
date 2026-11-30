@@ -16,7 +16,7 @@ linkbrief is an MCP server for Claude, Codex, Cursor and other agents. It fetche
 
 ## Why linkbrief
 
-- **More content, less text.** On 50 Korean pages it got 99% of the article text checked, versus 84–89% for the usual fetch-and-Readability approach and Jina Reader, with half and a quarter of their output ([benchmark](#benchmark)). Ask about one thing and `find` returns only the passages that mention it.
+- **Opens what others can't, reads more of it.** On 50 Korean pages it got 99% of the article text checked. Claude Code's built-in WebFetch could not open 12 of them (major Korean news sites and Naver refuse it); the usual fetch-and-Readability approach and Jina Reader got 84–87% with two and four times the output ([benchmark](#benchmark)). Ask about one thing and `find` returns only the passages that mention it.
 - **Reads what others miss.** Content posted as an image (job ads, posters, notices: the images are handed to your agent, tall ones cut into readable tiles), JavaScript pages, PDFs, Word/PowerPoint/Excel, Stack Overflow, GitHub issues and PRs, whole docs sites (it follows `llms.txt`), and Asian sites in legacy encodings.
 - **Runs on your machine.** No API key, no account, no cost. Works behind corporate proxies.
 - **Safe by default.** Private networks are blocked, bot checks are never bypassed, and nothing else is ever contacted.
@@ -94,9 +94,12 @@ Every result starts with site, author, date and URL, so your agent can cite its 
 | **linkbrief** | **99%** | 49 / 50 | 0.65 M |
 | fetch + Readability (how most fetch servers work) | 84% | 38 / 50 | 1.33 M |
 | Jina Reader | 87% | 40 / 50 | 2.57 M |
+| Claude Code's built-in WebFetch | 71% | 33 / 50 | (returns an answer, not the page) |
 | raw HTML | | | 13.55 M |
 
-Honest notes: we built and ran this ourselves. Four of the pages are ones linkbrief was fixed for while it was developed; without them it is 99% vs 89% and 88% on 46 pages. Four more pages were not scored because no tool got anything (two showed a bot check to every request, one put an "AI summary" panel where every extractor took it for the article). Full per-page results, the method and how to rerun it: [bench/RESULTS.md](bench/RESULTS.md).
+**Against WebFetch, the difference is access, not reading.** WebFetch could not open 12 of the 50 pages: it refuses 9 major Korean sites outright (Naver Blog and News, Yonhap, Chosun, JoongAng, Dong-A, Maeil Business, Hankyoreh, KBS) and got a login wall or an empty JavaScript shell on 3 more. On the 38 pages it could open, it found 94% against linkbrief's 99%. WebFetch also hands your agent a short answer instead of the page, which uses less context when that answer is all you need.
+
+Honest notes: we built and ran this ourselves. Four of the pages are ones linkbrief was fixed for while it was developed; without them it is 99% vs 89%, 88% and 75% (WebFetch) on 46 pages. WebFetch cannot be scripted, so it was run through Claude Code with the same facts, and a fact counted only when the sentence it quoted contains it. Four more pages were not scored because no tool got anything (two showed a bot check to every request, one put an "AI summary" panel where every extractor took it for the article). Full per-page results, the method and how to rerun it: [bench/RESULTS.md](bench/RESULTS.md).
 
 On a single long page, `find` (only the passages that mention your words) cut a further 76–88% in our tests, and `outline` then one `section` 82–91%. Both read less, so they can miss what is said in other words; the reply says so.
 
