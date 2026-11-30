@@ -1,0 +1,1462 @@
+{
+  "built": "2026-11-30",
+  "run": "2026-11-30T06:52:10.500Z",
+  "summary": [
+    {
+      "name": "linkbrief",
+      "recall": 0.8817204301075269,
+      "complete": 23,
+      "failed": 1,
+      "medianChars": 2472,
+      "totalChars": 132676,
+      "medianMs": 152,
+      "coverage": 0.8538920800790405,
+      "precision": 0.7745606234166689
+    },
+    {
+      "name": "linkbrief, no site rules",
+      "recall": 0.9139784946236559,
+      "complete": 24,
+      "failed": 0,
+      "medianChars": 2472,
+      "totalChars": 138797,
+      "medianMs": 145,
+      "coverage": 0.8861501445951695,
+      "precision": 0.7517110925181606
+    },
+    {
+      "name": "readability",
+      "recall": 0.8494623655913979,
+      "complete": 22,
+      "failed": 0,
+      "medianChars": 2465,
+      "totalChars": 151348,
+      "medianMs": 106,
+      "coverage": 0.8157332886206126,
+      "precision": 0.6671105418799329
+    },
+    {
+      "name": "jina",
+      "recall": 0.989247311827957,
+      "complete": 30,
+      "failed": 0,
+      "medianChars": 17862,
+      "totalChars": 858036,
+      "medianMs": 6707,
+      "coverage": 0.9774396378269617,
+      "precision": 0.25981769266977406
+    }
+  ],
+  "unreachable": [
+    "요즘IT"
+  ],
+  "rows": [
+    {
+      "name": "한국일보",
+      "category": "news",
+      "url": "https://www.hankookilbo.com/news/article/A2026113010080003214",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 908,
+          "ms": 309,
+          "coverage": 0.8,
+          "precision": 0.7391304347826086
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 908,
+          "ms": 50,
+          "coverage": 0.8,
+          "precision": 0.7391304347826086
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 980,
+          "ms": 18,
+          "coverage": 1,
+          "precision": 0.76
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 27896,
+          "ms": 16027,
+          "coverage": 1,
+          "precision": 0.02981366459627329
+        }
+      },
+      "rawChars": 92931
+    },
+    {
+      "name": "연합뉴스TV",
+      "category": "news",
+      "url": "https://www.yonhapnewstv.co.kr/news/MYH202611301528183",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 4548,
+          "ms": 211,
+          "coverage": 0.8,
+          "precision": 0.7241379310344828
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 4548,
+          "ms": 179,
+          "coverage": 0.8,
+          "precision": 0.7241379310344828
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 8702,
+          "ms": 106,
+          "coverage": 0.8,
+          "precision": 0.2889908256880734
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 9989,
+          "ms": 6707,
+          "coverage": 0.8,
+          "precision": 0.23404255319148937
+        }
+      },
+      "rawChars": 61949
+    },
+    {
+      "name": "경기일보",
+      "category": "news",
+      "url": "https://www.kyeonggi.com/article/20261130580292",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 1491,
+          "ms": 103,
+          "coverage": 1,
+          "precision": 0.8648648648648649
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 1491,
+          "ms": 94,
+          "coverage": 1,
+          "precision": 0.8648648648648649
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 1507,
+          "ms": 92,
+          "coverage": 1,
+          "precision": 0.8157894736842105
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 15173,
+          "ms": 16210,
+          "coverage": 1,
+          "precision": 0.10653753026634383
+        }
+      },
+      "rawChars": 74490
+    },
+    {
+      "name": "매일신문",
+      "category": "news",
+      "url": "https://www.imaeil.com/page/view/2026113010543252248",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 1341,
+          "ms": 7544,
+          "coverage": 0.6666666666666666,
+          "precision": 0.8529411764705882
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 1341,
+          "ms": 4804,
+          "coverage": 0.6666666666666666,
+          "precision": 0.8529411764705882
+        },
+        "readability": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 1379,
+          "ms": 271,
+          "coverage": 0.6666666666666666,
+          "precision": 0.8571428571428571
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 40150,
+          "ms": 16658,
+          "coverage": 1,
+          "precision": 0.04481546572934974
+        }
+      },
+      "rawChars": 92287
+    },
+    {
+      "name": "뉴스핌",
+      "category": "news",
+      "url": "https://www.newspim.com/news/view/20261130001017",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2435,
+          "ms": 213,
+          "coverage": 0.8125,
+          "precision": 0.9354838709677419
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2435,
+          "ms": 183,
+          "coverage": 0.8125,
+          "precision": 0.9354838709677419
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2465,
+          "ms": 156,
+          "coverage": 0.8125,
+          "precision": 0.8888888888888888
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 37080,
+          "ms": 9944,
+          "coverage": 1,
+          "precision": 0.10500963391136801
+        }
+      },
+      "rawChars": 150034
+    },
+    {
+      "name": "이투데이",
+      "category": "news",
+      "url": "https://www.etoday.co.kr/news/view/2654818",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 3753,
+          "ms": 376,
+          "coverage": 1,
+          "precision": 0.5054945054945055
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 3753,
+          "ms": 334,
+          "coverage": 1,
+          "precision": 0.5054945054945055
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 10149,
+          "ms": 262,
+          "coverage": 1,
+          "precision": 0.1975806451612903
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 10269,
+          "ms": 8778,
+          "coverage": 1,
+          "precision": 0.16974169741697417
+        }
+      },
+      "rawChars": 125736
+    },
+    {
+      "name": "텐아시아",
+      "category": "news",
+      "url": "https://www.tenasia.co.kr/article/2026113089234",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 1182,
+          "ms": 127,
+          "coverage": 1,
+          "precision": 0.7931034482758621
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 1182,
+          "ms": 102,
+          "coverage": 1,
+          "precision": 0.7931034482758621
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 1730,
+          "ms": 58,
+          "coverage": 1,
+          "precision": 0.5681818181818182
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 9632,
+          "ms": 9661,
+          "coverage": 1,
+          "precision": 0.12313432835820895
+        }
+      },
+      "rawChars": 60622
+    },
+    {
+      "name": "서울신문",
+      "category": "news",
+      "url": "https://www.seoul.co.kr/news/economy/2026/11/30/20261130500169",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2687,
+          "ms": 292,
+          "coverage": 1,
+          "precision": 0.8405797101449275
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2687,
+          "ms": 215,
+          "coverage": 1,
+          "precision": 0.8405797101449275
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2772,
+          "ms": 235,
+          "coverage": 1,
+          "precision": 0.8169014084507042
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 62196,
+          "ms": 10430,
+          "coverage": 1,
+          "precision": 0.04780433574207893
+        }
+      },
+      "rawChars": 179599
+    },
+    {
+      "name": "문화일보",
+      "category": "news",
+      "url": "https://www.munhwa.com/article/11635163",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2554,
+          "ms": 152,
+          "coverage": 1,
+          "precision": 0.4838709677419355
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2554,
+          "ms": 142,
+          "coverage": 1,
+          "precision": 0.4838709677419355
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 1375,
+          "ms": 89,
+          "coverage": 1,
+          "precision": 0.8285714285714286
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 17705,
+          "ms": 6637,
+          "coverage": 1,
+          "precision": 0.06196581196581197
+        }
+      },
+      "rawChars": 94999
+    },
+    {
+      "name": "헤럴드경제",
+      "category": "news",
+      "url": "https://biz.heraldcorp.com/article/10954198",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 1112,
+          "ms": 133,
+          "coverage": 1,
+          "precision": 0.8571428571428571
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 1112,
+          "ms": 121,
+          "coverage": 1,
+          "precision": 0.8571428571428571
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 1333,
+          "ms": 93,
+          "coverage": 1,
+          "precision": 0.6571428571428571
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 21430,
+          "ms": 16655,
+          "coverage": 1,
+          "precision": 0.1111111111111111
+        }
+      },
+      "rawChars": 102377
+    },
+    {
+      "name": "이데일리",
+      "category": "news",
+      "url": "https://www.edaily.co.kr/News/Read?newsId=02843766645650968",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2191,
+          "ms": 148,
+          "coverage": 1,
+          "precision": 0.8392857142857143
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2191,
+          "ms": 134,
+          "coverage": 1,
+          "precision": 0.8392857142857143
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2468,
+          "ms": 115,
+          "coverage": 1,
+          "precision": 0.7777777777777778
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 49223,
+          "ms": 677,
+          "coverage": 1,
+          "precision": 0.04831932773109244
+        }
+      },
+      "rawChars": 113942
+    },
+    {
+      "name": "파이낸셜뉴스",
+      "category": "news",
+      "url": "https://www.fnnews.com/news/202611301512370107",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 1277,
+          "ms": 75,
+          "coverage": 1,
+          "precision": 0.8064516129032258
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 1277,
+          "ms": 73,
+          "coverage": 1,
+          "precision": 0.8064516129032258
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 1423,
+          "ms": 43,
+          "coverage": 1,
+          "precision": 0.7714285714285715
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 17862,
+          "ms": 8541,
+          "coverage": 1,
+          "precision": 0.05823293172690763
+        }
+      },
+      "rawChars": 66892
+    },
+    {
+      "name": "한국경제",
+      "category": "news",
+      "url": "https://www.hankyung.com/article/2026113088556",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 1852,
+          "ms": 96,
+          "coverage": 1,
+          "precision": 0.8541666666666666
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 1852,
+          "ms": 105,
+          "coverage": 1,
+          "precision": 0.8541666666666666
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2993,
+          "ms": 62,
+          "coverage": 0.8333333333333334,
+          "precision": 0.40963855421686746
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 16062,
+          "ms": 501,
+          "coverage": 0.8333333333333334,
+          "precision": 0.1244343891402715
+        }
+      },
+      "rawChars": 99343
+    },
+    {
+      "name": "JTBC",
+      "category": "news",
+      "url": "https://news.jtbc.co.kr/article/NB12330458",
+      "results": {
+        "linkbrief": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": 0,
+          "ms": 2684,
+          "error": "Page text too short (58 chars) - page may need JavaScript or login: https://news.jtbc.co.kr/article/NB12330458 (browser "
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 6121,
+          "ms": 13659,
+          "coverage": 1,
+          "precision": 0.06622516556291391
+        },
+        "readability": {
+          "ok": true,
+          "found": 0,
+          "of": 3,
+          "chars": 142,
+          "ms": 131,
+          "coverage": 0,
+          "precision": 0
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 28210,
+          "ms": 9731,
+          "coverage": 1,
+          "precision": 0.012610340479192938
+        }
+      },
+      "rawChars": 141091
+    },
+    {
+      "name": "아이뉴스24",
+      "category": "news",
+      "url": "https://www.inews24.com/view/2029430",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2472,
+          "ms": 108,
+          "coverage": 1,
+          "precision": 0.9016393442622951
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2472,
+          "ms": 101,
+          "coverage": 1,
+          "precision": 0.9016393442622951
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2713,
+          "ms": 86,
+          "coverage": 1,
+          "precision": 0.7647058823529411
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2869,
+          "ms": 344,
+          "coverage": 1,
+          "precision": 0.726027397260274
+        }
+      },
+      "rawChars": 186336
+    },
+    {
+      "name": "프레시안",
+      "category": "news",
+      "url": "https://www.pressian.com/pages/articles/2026113014363322771",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 720,
+          "ms": 132,
+          "coverage": 0.6666666666666666,
+          "precision": 0.6666666666666666
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 720,
+          "ms": 145,
+          "coverage": 0.6666666666666666,
+          "precision": 0.6666666666666666
+        },
+        "readability": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 717,
+          "ms": 248,
+          "coverage": 0.6666666666666666,
+          "precision": 0.6666666666666666
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 16200,
+          "ms": 4621,
+          "coverage": 1,
+          "precision": 0.04487179487179487
+        }
+      },
+      "rawChars": 89416
+    },
+    {
+      "name": "시사IN",
+      "category": "news",
+      "url": "https://www.sisain.co.kr/news/articleView.html?idxno=58896",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 697,
+          "ms": 61,
+          "coverage": 0.6666666666666666,
+          "precision": 0.7058823529411765
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 697,
+          "ms": 62,
+          "coverage": 0.6666666666666666,
+          "precision": 0.7058823529411765
+        },
+        "readability": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 880,
+          "ms": 29,
+          "coverage": 0.6666666666666666,
+          "precision": 0.5
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 12167,
+          "ms": 1468,
+          "coverage": 1,
+          "precision": 0.05654761904761905
+        }
+      },
+      "rawChars": 118905
+    },
+    {
+      "name": "부산일보",
+      "category": "news",
+      "url": "https://www.busan.com/view/busan/view.php?code=2026113012325277353",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 1,
+          "of": 3,
+          "chars": 969,
+          "ms": 5602,
+          "coverage": 0.11904761904761904,
+          "precision": 0.75
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 1,
+          "of": 3,
+          "chars": 969,
+          "ms": 6605,
+          "coverage": 0.11904761904761904,
+          "precision": 0.75
+        },
+        "readability": {
+          "ok": true,
+          "found": 1,
+          "of": 3,
+          "chars": 1086,
+          "ms": 84,
+          "coverage": 0.11904761904761904,
+          "precision": 0.7407407407407407
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 29843,
+          "ms": 8982,
+          "coverage": 1,
+          "precision": 0.25690276110444177
+        }
+      },
+      "rawChars": 182991
+    },
+    {
+      "name": "디지털타임스",
+      "category": "news",
+      "url": "https://www.dt.co.kr/article/12098001",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 3199,
+          "ms": 152,
+          "coverage": 0.6666666666666666,
+          "precision": 0.3291139240506329
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 3199,
+          "ms": 199,
+          "coverage": 0.6666666666666666,
+          "precision": 0.3291139240506329
+        },
+        "readability": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 765,
+          "ms": 78,
+          "coverage": 0.6666666666666666,
+          "precision": 0.6842105263157895
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 43516,
+          "ms": 10245,
+          "coverage": 1,
+          "precision": 0.024529844644317254
+        }
+      },
+      "rawChars": 120798
+    },
+    {
+      "name": "데일리안",
+      "category": "news",
+      "url": "https://www.dailian.co.kr/news/view/1721302",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 1993,
+          "ms": 226,
+          "coverage": 0.8333333333333334,
+          "precision": 0.8235294117647058
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 1993,
+          "ms": 214,
+          "coverage": 0.8333333333333334,
+          "precision": 0.8235294117647058
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 1829,
+          "ms": 150,
+          "coverage": 0.8333333333333334,
+          "precision": 0.8913043478260869
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 33216,
+          "ms": 8845,
+          "coverage": 1,
+          "precision": 0.0763819095477387
+        }
+      },
+      "rawChars": 159915
+    },
+    {
+      "name": "뉴스1",
+      "category": "news",
+      "url": "https://www.news1.kr/sports/soccer/6370707",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 6205,
+          "ms": 6507,
+          "coverage": 1,
+          "precision": 0.2014388489208633
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 6205,
+          "ms": 8062,
+          "coverage": 1,
+          "precision": 0.2014388489208633
+        },
+        "readability": {
+          "ok": true,
+          "found": 0,
+          "of": 3,
+          "chars": 3088,
+          "ms": 294,
+          "coverage": 0,
+          "precision": 0.0136986301369863
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 47208,
+          "ms": 10018,
+          "coverage": 1,
+          "precision": 0.01957831325301205
+        }
+      },
+      "rawChars": 101590
+    },
+    {
+      "name": "토스",
+      "category": "tech",
+      "url": "https://toss.tech/article/multi-task-learning-in-finance",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 8209,
+          "ms": 954,
+          "coverage": 1,
+          "precision": 0.885
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 8209,
+          "ms": 680,
+          "coverage": 1,
+          "precision": 0.885
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 8595,
+          "ms": 631,
+          "coverage": 1,
+          "precision": 0.9047619047619048
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 8714,
+          "ms": 5926,
+          "coverage": 1,
+          "precision": 0.8873239436619719
+        }
+      },
+      "rawChars": 356930
+    },
+    {
+      "name": "카카오페이",
+      "category": "tech",
+      "url": "https://tech.kakaopay.com/post/multi-agent-ai-code-reviewer-jorgit/",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 13384,
+          "ms": 95,
+          "coverage": 1,
+          "precision": 0.9790419161676647
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 13384,
+          "ms": 93,
+          "coverage": 1,
+          "precision": 0.9790419161676647
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 14527,
+          "ms": 45,
+          "coverage": 1,
+          "precision": 0.8383561643835616
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 17459,
+          "ms": 2739,
+          "coverage": 1,
+          "precision": 0.648590021691974
+        }
+      },
+      "rawChars": 111127
+    },
+    {
+      "name": "LY Corp",
+      "category": "tech",
+      "url": "https://techblog.lycorp.co.jp/ko/similar-text-filter-minhash-knn",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 16676,
+          "ms": 131,
+          "coverage": 0.9821428571428571,
+          "precision": 0.9683698296836983
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 16676,
+          "ms": 130,
+          "coverage": 0.9821428571428571,
+          "precision": 0.9683698296836983
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 19436,
+          "ms": 88,
+          "coverage": 0.9464285714285714,
+          "precision": 0.8135593220338984
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 19665,
+          "ms": 1756,
+          "coverage": 0.9464285714285714,
+          "precision": 0.7875
+        }
+      },
+      "rawChars": 284813
+    },
+    {
+      "name": "요즘IT",
+      "category": "tech",
+      "url": "https://yozm.wishket.com/magazine/detail/4065/",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 0,
+          "of": 3,
+          "chars": 608,
+          "ms": 132,
+          "coverage": 0,
+          "precision": 0.4666666666666667
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 0,
+          "of": 3,
+          "chars": 608,
+          "ms": 122,
+          "coverage": 0,
+          "precision": 0.4666666666666667
+        },
+        "readability": {
+          "ok": true,
+          "found": 0,
+          "of": 3,
+          "chars": 1359,
+          "ms": 123,
+          "coverage": 0,
+          "precision": 0.15789473684210525
+        },
+        "jina": {
+          "ok": true,
+          "found": 0,
+          "of": 3,
+          "chars": 436,
+          "ms": 4041,
+          "coverage": 0,
+          "precision": 0
+        }
+      },
+      "rawChars": 241880
+    },
+    {
+      "name": "올리브영",
+      "category": "tech",
+      "url": "https://oliveyoung.tech/2026-11-27/global-offline-system-open/",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 7735,
+          "ms": 123,
+          "coverage": 1,
+          "precision": 0.9384615384615385
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 7735,
+          "ms": 125,
+          "coverage": 1,
+          "precision": 0.9384615384615385
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 8383,
+          "ms": 142,
+          "coverage": 1,
+          "precision": 0.8888888888888888
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 8478,
+          "ms": 4746,
+          "coverage": 1,
+          "precision": 0.8644859813084113
+        }
+      },
+      "rawChars": 101922
+    },
+    {
+      "name": "한국민족문화대백과",
+      "category": "reference",
+      "url": "https://encykorea.aks.ac.kr/Article/E0059663",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 12613,
+          "ms": 128,
+          "coverage": 0.9014084507042254,
+          "precision": 0.928125
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 12613,
+          "ms": 116,
+          "coverage": 0.9014084507042254,
+          "precision": 0.928125
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 14520,
+          "ms": 117,
+          "coverage": 0.8309859154929577,
+          "precision": 0.6442048517520216
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 17164,
+          "ms": 8976,
+          "coverage": 0.8309859154929577,
+          "precision": 0.5272331154684096
+        }
+      },
+      "rawChars": 126533
+    },
+    {
+      "name": "React 한국어",
+      "category": "docs",
+      "url": "https://ko.react.dev/learn/thinking-in-react",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 15212,
+          "ms": 430,
+          "coverage": 1,
+          "precision": 0.8703241895261845
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 15212,
+          "ms": 576,
+          "coverage": 1,
+          "precision": 0.8703241895261845
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 17531,
+          "ms": 296,
+          "coverage": 0.9375,
+          "precision": 0.8111888111888111
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 26755,
+          "ms": 1788,
+          "coverage": 0.9375,
+          "precision": 0.5153284671532846
+        }
+      },
+      "rawChars": 275328
+    },
+    {
+      "name": "Vue 한국어",
+      "category": "docs",
+      "url": "https://ko.vuejs.org/guide/introduction.html",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 5502,
+          "ms": 125,
+          "coverage": 1,
+          "precision": 0.8102189781021898
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 5502,
+          "ms": 159,
+          "coverage": 1,
+          "precision": 0.8102189781021898
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 7458,
+          "ms": 148,
+          "coverage": 1,
+          "precision": 0.6256983240223464
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 7641,
+          "ms": 3280,
+          "coverage": 1,
+          "precision": 0.5606060606060606
+        }
+      },
+      "rawChars": 110740
+    },
+    {
+      "name": "Kubernetes 한국어",
+      "category": "docs",
+      "url": "https://kubernetes.io/ko/docs/concepts/overview/",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 5361,
+          "ms": 462,
+          "coverage": 1,
+          "precision": 0.7205882352941176
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 5361,
+          "ms": 370,
+          "coverage": 1,
+          "precision": 0.7205882352941176
+        },
+        "readability": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 5797,
+          "ms": 751,
+          "coverage": 0.9523809523809523,
+          "precision": 0.821917808219178
+        },
+        "jina": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 124397,
+          "ms": 5114,
+          "coverage": 0.9523809523809523,
+          "precision": 0.03941513032422123
+        }
+      },
+      "rawChars": 529037
+    },
+    {
+      "name": "Next.js 한국어",
+      "category": "docs",
+      "url": "https://nextjs-ko.org/docs",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 1981,
+          "ms": 220,
+          "coverage": 0.5555555555555556,
+          "precision": 0.7450980392156863
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 1981,
+          "ms": 402,
+          "coverage": 0.5555555555555556,
+          "precision": 0.7450980392156863
+        },
+        "readability": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 2151,
+          "ms": 92,
+          "coverage": 0.5555555555555556,
+          "precision": 0.5636363636363636
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 77046,
+          "ms": 2514,
+          "coverage": 1,
+          "precision": 0.019230769230769232
+        }
+      },
+      "rawChars": 542298
+    },
+    {
+      "name": "Git 책 한국어",
+      "category": "docs",
+      "url": "https://git-scm.com/book/ko/v2/%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0-%EB%B2%84%EC%A0%84-%EA%B4%80%EB%A6%AC%EB%9E%80%3F",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2417,
+          "ms": 100,
+          "coverage": 1,
+          "precision": 0.9166666666666666
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2417,
+          "ms": 98,
+          "coverage": 1,
+          "precision": 0.9166666666666666
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2454,
+          "ms": 59,
+          "coverage": 1,
+          "precision": 0.8688524590163934
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2821,
+          "ms": 1339,
+          "coverage": 1,
+          "precision": 0.7222222222222222
+        }
+      },
+      "rawChars": 128284
+    }
+  ]
+}

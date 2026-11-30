@@ -6,7 +6,13 @@
 //                plain Markdown (the official fetch server works this way)
 //   jina         Jina Reader (r.jina.ai), a free public URL-to-Markdown service; only public URLs are sent
 //   raw HTML     size of the downloaded HTML, for reference
-// Usage: node bench/run.mjs [--no-jina]   or   node bench/run.mjs --report (redraw RESULTS.md from results.json)
+//   linkbrief, no site rules   the same code with sites.mjs emptied, to show what the per-site rules add
+// Usage: node bench/run.mjs [--holdout] [--no-jina]   or   --report (redraw RESULTS.md from results.json)
+// --holdout runs the pages chosen after development (sites-holdout.json) into RESULTS-holdout.md.
+// With bench/visible*.json (build.mjs --visible) it also measures, per tool:
+//   coverage   share of all the page's visible article paragraphs whose middle piece is in the output
+//   precision  share of the output (30-character chunks) that Chrome shows on the page outside menus,
+//              headers, footers and sidebars; link URLs and notes the tool adds count against it
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -14,9 +20,15 @@ import { Readability } from "@mozilla/readability";
 import { parseHTML } from "linkedom";
 import TurndownService from "turndown";
 import { fetchText } from "../page.mjs";
+import { sites as rules } from "../sites.mjs";
+// A second copy of page.mjs (its own result cache) runs with the site rules taken out.
+const bare = await import("../page.mjs?no-site-rules");
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
-const { built, sites } = JSON.parse(fs.readFileSync(path.join(dir, "sites.json"), "utf8"));
+const set = process.argv.includes("--holdout") ? "-holdout" : "";
+const { built, sites } = JSON.parse(fs.readFileSync(path.join(dir, `sites${set}.json`), "utf8"));
+const visibleFile = path.join(dir, `visible${set}.json`);
+const visible = fs.existsSync(visibleFile) ? JSON.parse(fs.readFileSync(visibleFile, "utf8")) : {};
 const useJina = !process.argv.includes("--no-jina");
 const reportOnly = process.argv.includes("--report");
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36";
@@ -39,6 +51,10 @@ const tools = {
   async linkbrief(url) {
     return (await fetchText(url, { links: false })).text;
   },
+  async "linkbrief, no site rules"(url) {
+    const saved = rules.splice(0);
+    try { return (await bare.fetchText(url, { links: false })).text; } finally { rules.push(...saved); }
+  },
   async readability(url) {
     const { status, html } = await download(url);
     if (status >= 400) throw new Error(`HTTP ${status}`);
@@ -55,7 +71,21 @@ const tools = {
 };
 if (!useJina) delete tools.jina;
 
-const saved = reportOnly ? JSON.parse(fs.readFileSync(path.join(dir, "results.json"), "utf8")) : null;
+const saved = reportOnly ? JSON.parse(fs.readFileSync(path.join(dir, `results${set}.json`), "utf8")) : null;
+// Article paragraphs: the front 60% of the visible paragraphs, where the article sits before comments.
+const middle = (l) => { const m = Math.max(0, Math.floor(l.length / 2) - 10); return norm(l.slice(m, m + 20)); };
+function quality(name, text) {
+  const v = visible[name];
+  if (!v) return {};
+  const n = norm(text);
+  const paras = v.lines.slice(0, Math.max(3, Math.ceil(v.lines.length * 0.6))).map(middle).filter((p) => p.length >= 10);
+  const main = norm(v.main);
+  const chunks = n.match(/.{30}/gu) || [];
+  return {
+    coverage: paras.length ? paras.filter((p) => n.includes(p)).length / paras.length : null,
+    precision: chunks.length ? chunks.filter((c) => main.includes(c)).length / chunks.length : null,
+  };
+}
 if (saved) for (const name of Object.keys(tools)) if (!(name in saved.rows[0].results)) delete tools[name];
 const rows = saved ? saved.rows : [];
 let lastJina = 0;
@@ -73,7 +103,7 @@ for (const site of saved ? [] : sites) {
       const text = await run(site.url);
       const n = norm(text);
       const found = site.facts.filter((f) => n.includes(norm(f))).length;
-      row.results[name] = { ok: true, found, of: site.facts.length, chars: text.length, ms: Date.now() - started };
+      row.results[name] = { ok: true, found, of: site.facts.length, chars: text.length, ms: Date.now() - started, ...quality(site.name, text) };
     } catch (err) {
       row.results[name] = { ok: false, found: 0, of: site.facts.length, chars: 0, ms: Date.now() - started, error: err.message.slice(0, 120) };
     }
@@ -88,6 +118,7 @@ for (const site of saved ? [] : sites) {
 // call per page asking for the sentence that holds each fact) and scored here with the same normalization.
 // It returns a model's answer, not the page, so it has no output size.
 const wfFile = path.join(dir, "webfetch.json");
+if (set) { /* WebFetch was only run on the main set */ } else
 if (fs.existsSync(wfFile)) {
   const wf = JSON.parse(fs.readFileSync(wfFile, "utf8")).pages;
   rows.forEach((row) => {
@@ -117,6 +148,9 @@ const summary = toolNames.map((name) => {
     medianChars: ok.some((r) => r.chars == null) ? null : median(ok.map((r) => r.chars)),
     totalChars: ok.some((r) => r.chars == null) ? null : ok.reduce((a, r) => a + r.chars, 0),
     medianMs: rs.some((r) => r.ms == null) ? null : median(rs.map((r) => r.ms)),
+    // Failed pages cover nothing; precision is over the pages a tool returned.
+    coverage: rs.some((r) => r.ok && r.coverage != null) ? rs.reduce((a, r) => a + (r.ok ? r.coverage ?? 0 : 0), 0) / rs.length : null,
+    precision: ok.some((r) => r.precision != null) ? ok.filter((r) => r.precision != null).reduce((a, r) => a + r.precision, 0) / ok.filter((r) => r.precision != null).length : null,
   };
 });
 const pct = (x) => `${Math.round(x * 100)}%`;
@@ -125,16 +159,19 @@ const tunedNames = sites.filter((x) => x.tuned).map((x) => x.name);
 const untuned = scored.filter((r) => !tunedNames.includes(r.name));
 const untunedScore = (name) => untuned.reduce((a, r) => a + r.results[name].found, 0) / untuned.reduce((a, r) => a + r.results[name].of, 0);
 const md = [
-  `# Benchmark: ${scored.length} Korean web pages`,
+  `# Benchmark${set ? " (pages chosen after development)" : ""}: ${scored.length} Korean web pages`,
+  ...(set ? ["", "These pages were listed (bench/sources-holdout.json, committed before any run) on sites linkbrief was never fixed for and has no rule for, and were run once. They are not used to change linkbrief."] : []),
   "",
-  `Answer facts built ${built} from what Chrome shows on each page (\`bench/build.mjs\`); run ${(saved?.run || new Date().toISOString()).slice(0, 10)} with \`node bench/run.mjs\`.`,
+  `Answer facts built ${built} from what Chrome shows on each page (\`bench/build.mjs\`); run ${(saved?.run || new Date().toISOString()).slice(0, 10)} with \`node bench/run.mjs${set ? " --holdout" : ""}\`.`,
   "Each page has 3 facts: short pieces of its main text, spread over the article (a few were picked by hand where the automatic pick landed in comments or a preview of another article). A tool scores a fact when the piece is in its output, ignoring spaces and Markdown formatting.",
   ...(unreachable.length ? ["", `Not scored (no tool found any fact): ${unreachable.map((r) => `${r.name} (${Object.entries(r.results).map(([k, x]) => `${k} ${x.ok ? `${x.chars} chars` : "failed"}`).join(", ")})`).join("; ")}. Usually the site showed a bot check to every request from the test machine, or all extractors took the same wrong block.`] : []),
   "",
-  "| Tool | Facts found | Pages with every fact | Failed pages | Median output (chars) | Total output (chars) | Median time |",
-  "|---|---:|---:|---:|---:|---:|---:|",
-  ...summary.map((s) => `| ${s.name} | **${pct(s.recall)}** | ${s.complete} / ${scored.length} | ${s.failed} | ${size(s.medianChars)} | ${size(s.totalChars)} | ${s.medianMs == null ? "—" : `${(s.medianMs / 1000).toFixed(1)} s`} |`),
-  `| raw HTML | — | — | — | ${median(scored.map((r) => r.rawChars).filter(Boolean)).toLocaleString("en")} | ${scored.reduce((a, r) => a + (r.rawChars || 0), 0).toLocaleString("en")} | — |`,
+  "| Tool | Facts found | Pages with every fact | Paragraph coverage | Precision | Failed pages | Median output (chars) | Total output (chars) | Median time |",
+  "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+  ...summary.map((s) => `| ${s.name} | **${pct(s.recall)}** | ${s.complete} / ${scored.length} | ${s.coverage == null ? "—" : pct(s.coverage)} | ${s.precision == null ? "—" : pct(s.precision)} | ${s.failed} | ${size(s.medianChars)} | ${size(s.totalChars)} | ${s.medianMs == null ? "—" : `${(s.medianMs / 1000).toFixed(1)} s`} |`),
+  `| raw HTML | — | — | — | — | — | ${median(scored.map((r) => r.rawChars).filter(Boolean)).toLocaleString("en")} | ${scored.reduce((a, r) => a + (r.rawChars || 0), 0).toLocaleString("en")} | — |`,
+  "",
+  "Paragraph coverage: share of the page's visible article paragraphs (the front 60% of paragraphs of 60+ characters, outside menus, headers, footers and sidebars) whose middle 20 characters are in the output; a failed page counts as 0. Precision: share of the output, in 30-character pieces, that Chrome shows on the page outside menus, headers, footers and sidebars; link addresses, image addresses and a tool's own notes count against it. Both use Chrome's view of the page on the day of the run.",
   "",
   ...(tunedNames.length ? [`Without the ${tunedNames.length} pages linkbrief was fixed for during its development (${tunedNames.join(", ")}), facts found over ${untuned.length} pages: ${toolNames.map((k) => `${k} ${pct(untunedScore(k))}`).join(", ")}.`, ""] : []),
   "Characters, not tokens: Korean text costs roughly one token per 1–2 characters depending on the model's tokenizer.",
@@ -149,7 +186,7 @@ const md = [
   "Cells: facts found · output characters.",
   "",
 ];
-fs.writeFileSync(path.join(dir, "RESULTS.md"), md.join("\n"));
-fs.writeFileSync(path.join(dir, "results.json"), JSON.stringify({ built, run: saved?.run || new Date().toISOString(), summary, unreachable: unreachable.map((r) => r.name), rows }, null, 2) + "\n");
+fs.writeFileSync(path.join(dir, `RESULTS${set}.md`), md.join("\n"));
+fs.writeFileSync(path.join(dir, `results${set}.json`), JSON.stringify({ built, run: saved?.run || new Date().toISOString(), summary, unreachable: unreachable.map((r) => r.name), rows }, null, 2) + "\n");
 console.log("\n" + md.slice(5, 7 + summary.length + 1).join("\n"));
 process.exit(0);

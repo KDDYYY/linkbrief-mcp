@@ -120,5 +120,7 @@ for (const s of sources) {
 await browser.close();
 if (!visibleOnly) fs.writeFileSync(path.join(dir, `sites${set}.json`), JSON.stringify({ built: new Date().toISOString().slice(0, 10), sites }, null, 2) + "\n");
 // Large and only a snapshot of the pages on the day: kept out of git (bench/.gitignore), rebuilt with --visible.
-if (Object.keys(visible).length) fs.writeFileSync(path.join(dir, `visible${set}.json`), JSON.stringify(visible));
+const visibleFile = path.join(dir, `visible${set}.json`);
+const visibleBefore = fs.existsSync(visibleFile) ? JSON.parse(fs.readFileSync(visibleFile, "utf8")) : {};
+if (Object.keys(visible).length) fs.writeFileSync(visibleFile, JSON.stringify({ ...visibleBefore, ...visible }));
 console.log(`\n${sites.length} of ${sources.length} sites in bench/sites${set}.json, visible text for ${Object.keys(visible).length}`);
