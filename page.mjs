@@ -601,10 +601,31 @@ async function get(url, cookie, extraHeaders) {
     signal: AbortSignal.timeout(20000),
   });
   // One retry: connections to some hosts (Naver) intermittently time out.
-  return once().catch(once).catch((err) => {
+  return withHostSlot(url, () => once().catch(once)).catch((err) => {
     if (err.cause?.code === "EPRIVATE") throw new Error(`${err.cause.message} (${url})`);
     throw new Error(`Could not reach ${url}: ${err.cause?.code || err.cause?.message || err.message}`);
   });
+}
+
+// At most HOST_LIMIT requests to one site at a time: fetch_pages, attachments and crawls would otherwise send
+// bursts, and sites block the address that sends them (for the user, not only for linkbrief).
+// shortcut: the slot is held until the response starts, not while its body downloads.
+const HOST_LIMIT = 2;
+const hostSlots = new Map(); // host -> { active, waiting }
+export async function withHostSlot(url, fn) {
+  const host = new URL(url).host;
+  if (!hostSlots.has(host)) hostSlots.set(host, { active: 0, waiting: [] });
+  const slot = hostSlots.get(host);
+  if (slot.active >= HOST_LIMIT) await new Promise((resolve) => slot.waiting.push(resolve));
+  slot.active++;
+  try {
+    return await fn();
+  } finally {
+    slot.active--;
+    const next = slot.waiting.shift();
+    if (next) next();
+    else if (!slot.active) hostSlots.delete(host);
+  }
 }
 
 // PDF text per page. unpdf is imported lazily so web-page users never load pdf.js.

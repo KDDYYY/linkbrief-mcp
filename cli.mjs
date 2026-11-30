@@ -4,6 +4,7 @@
 import { parseArgs } from "node:util";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
+import { closeBrowser } from "./browser.mjs";
 import { createServer } from "./tools.mjs";
 
 const HELP = `Read a link as clean Markdown (the same result an AI agent gets through MCP).
@@ -69,5 +70,6 @@ export async function cli(argv) {
     return 0;
   } finally {
     await client.close();
+    await closeBrowser(); // a kept browser would hold the command open for a minute
   }
 }

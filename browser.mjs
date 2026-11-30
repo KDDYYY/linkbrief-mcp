@@ -31,7 +31,7 @@ export function findBrowser() {
 // Renders url and returns the final HTML. Every request the page makes goes through checkUrl
 // (the same private-address guard as plain fetches); images, media and fonts are skipped.
 // Renders run one at a time, so fetch_pages with many JS pages never opens ten browsers at once.
-// shortcut: launches a fresh browser per call (~1-2 s); keep one alive if rendering becomes frequent.
+// The browser is kept for a minute between pages (see withBrowser); each page gets a new, empty browser context.
 let queue = Promise.resolve();
 export function renderPage(url, checkUrl) {
   const run = queue.then(() => renderNow(url, checkUrl));
@@ -80,26 +80,58 @@ async function renderNow(url, checkUrl) {
   });
 }
 
-async function withBrowser(fn) {
+// One browser is kept for IDLE_MS after its last use, so pages read one after another skip Chrome's start-up
+// (about 2-3 s each). Every use gets its own new browser context (like an incognito window): no cookies,
+// storage or logins carry over from one page to the next, and the profile is a new empty folder per browser.
+const IDLE_MS = 60_000;
+let shared = null; // { browser: Promise<Browser>, dir, timer }
+
+async function launch() {
   const executablePath = findBrowser();
   if (!executablePath) throw new Error("No Chrome or Edge found for JavaScript rendering (set LINKBRIEF_BROWSER to its path).");
   let puppeteer;
   try { puppeteer = (await import("puppeteer-core")).default; } catch {
     throw new Error("JavaScript rendering needs the optional puppeteer-core package (npm install puppeteer-core).");
   }
-  const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), "linkbrief-")); // fresh profile: no cookies or logins
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "linkbrief-")); // fresh profile: no cookies or logins
   const args = ["--no-first-run", "--no-default-browser-check", "--lang=ko-KR"];
   // Same proxy as plain requests (see page.mjs); Chrome takes NO_PROXY as a semicolon list.
   const proxy = process.env.HTTPS_PROXY || process.env.https_proxy || process.env.HTTP_PROXY || process.env.http_proxy;
   const noProxy = process.env.NO_PROXY || process.env.no_proxy;
   if (proxy) args.push(`--proxy-server=${proxy}`);
   if (proxy && noProxy) args.push(`--proxy-bypass-list=${noProxy.split(",").map((s) => s.trim()).filter(Boolean).join(";")}`);
-  const browser = await puppeteer.launch({ executablePath, headless: true, userDataDir, args });
+  const browser = puppeteer.launch({ executablePath, headless: true, userDataDir: dir, args });
+  browser.catch(() => removeDir(dir));
+  return { browser, dir, timer: null };
+}
+
+// Windows can keep profile files locked for a moment after close; leftovers in tmp are harmless.
+function removeDir(dir) {
+  try { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* ignore */ }
+}
+
+async function closeShared(s) {
+  if (shared === s) shared = null;
+  const browser = await s.browser.catch(() => null);
+  await browser?.close().catch(() => {});
+  removeDir(s.dir);
+}
+
+async function withBrowser(fn) {
+  if (shared && !(await shared.browser.catch(() => null))?.connected) await closeShared(shared);
+  shared ??= await launch();
+  const s = shared;
+  clearTimeout(s.timer);
+  const browser = await s.browser.catch((err) => { closeShared(s); throw err; });
+  const context = await browser.createBrowserContext();
   try {
-    return await fn(await browser.newPage());
+    return await fn(await context.newPage());
   } finally {
-    await browser.close().catch(() => {});
-    // Windows can keep profile files locked for a moment after close; leftovers in tmp are harmless.
-    try { fs.rmSync(userDataDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* ignore */ }
+    await context.close().catch(() => {});
+    s.timer = setTimeout(() => closeShared(s), IDLE_MS);
+    s.timer.unref(); // an idle browser never keeps the process alive; puppeteer closes it when the process exits
   }
 }
+
+// For tests and shutdown: close the kept browser now.
+export const closeBrowser = () => (shared ? closeShared(shared) : Promise.resolve());

@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import zlib from "node:zlib";
-import { attachmentName, extract, imageSize, pixelTiles, toMarkdown, paginate, isBlockedIp, assertPublicUrl, readBody, formatPage, pdfToMarkdown, isBotWall, fetchText, outline, section, crawlSite, find } from "./page.mjs";
-import { findBrowser, renderPage, sliceImage } from "./browser.mjs";
+import { attachmentName, extract, imageSize, pixelTiles, toMarkdown, withHostSlot, paginate, isBlockedIp, assertPublicUrl, readBody, formatPage, pdfToMarkdown, isBotWall, fetchText, outline, section, crawlSite, find } from "./page.mjs";
+import http from "node:http";
+import { closeBrowser, findBrowser, renderPage, sliceImage } from "./browser.mjs";
 
 // Minimal grayscale PNG of the given size (for image tests).
 const makePng = (w, h) => {
@@ -492,6 +493,19 @@ const makeHwp = (paragraphs, { flags = 1 } = {}) => {
   assert.deepEqual(article.attachments, [], "other sites' files and cited sources are not attachments");
 }
 
+// At most 2 requests to one site at a time; other sites are not held up; a failure frees its slot
+{
+  let active = 0, max = 0;
+  const job = (u) => withHostSlot(u, async () => { active++; max = Math.max(max, active); await new Promise((r) => setTimeout(r, 20)); active--; return u; });
+  assert.equal((await Promise.all([1, 2, 3, 4, 5, 6].map((i) => job(`https://a.example/${i}`)))).length, 6);
+  assert.equal(max, 2);
+  max = 0;
+  await Promise.all([1, 2, 3, 4].map((i) => job(`https://s${i}.example/`)));
+  assert.equal(max, 4);
+  await assert.rejects(withHostSlot("https://b.example/", async () => { throw new Error("boom"); }), /boom/);
+  assert.equal(await withHostSlot("https://b.example/", async () => "ok"), "ok");
+}
+
 // Scanned pages: shrunk to the width the model reads, cut into even overlapping tiles, valid PNGs
 {
   const sizes = (w, h, channels, opts) => pixelTiles({ data: new Uint8Array(w * h * channels).fill(90), width: w, height: h, channels }, opts)
@@ -602,6 +616,19 @@ if (findBrowser() && await import("puppeteer-core").then(() => true, () => false
     throw err;
   });
   if (r) {
+    // The browser is reused between pages, but each page starts with no cookies or storage from the one before.
+    {
+      const srv = http.createServer((q, s) => {
+        s.writeHead(200, { "content-type": "text/html", ...(q.url === "/set" && { "set-cookie": "session=secret; Path=/" }) });
+        s.end(`<html><body><div id=a></div><script>document.getElementById("a").textContent = "BEFORE cookie=" + (document.cookie || "none") + " storage=" + (localStorage.getItem("k") || "none"); localStorage.setItem("k", "kept");</script></body></html>`);
+      });
+      await new Promise((resolve) => srv.listen(0, "127.0.0.1", resolve));
+      const at = `http://127.0.0.1:${srv.address().port}`;
+      const seen = [];
+      for (const p of ["/set", "/read"]) seen.push(/BEFORE [^<]+/.exec((await renderPage(at + p, async () => {})).html)?.[0]);
+      srv.close();
+      assert.deepEqual(seen, ["BEFORE cookie=session=secret storage=none", "BEFORE cookie=none storage=none"]);
+    }
     // Tall images are cut into overlapping JPEG tiles no taller than the tile height.
     const tiles = await sliceImage(makePng(600, 3300), "image/png", { tileHeight: 1500, overlap: 60 });
     assert.equal(tiles.length, 3);
@@ -702,4 +729,5 @@ for (const [charset, bytes, text] of [
 await assert.rejects(readBody(new Response("x", { headers: { "content-type": "image/png" } })), /Not a web page/);
 await assert.rejects(readBody(new Response(Buffer.alloc(5 * 1024 * 1024 + 1), { headers: { "content-type": "text/html" } })), /larger than/);
 
+await closeBrowser(); // the kept browser would otherwise hold the process open until it times out
 console.log("ok");
