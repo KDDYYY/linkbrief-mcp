@@ -1,0 +1,26 @@
+name: live check
+
+# Reads ~40 real sites every week (and on demand) so a site that changed its layout shows up before users report
+# it. Runs from a US GitHub runner: a few Korean sites may refuse foreign addresses, hence the 80% bar.
+on:
+  schedule:
+    - cron: "0 0 * * 1" # Mondays 09:00 KST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check:live
+        env:
+          LIVE_MIN_OK: "0.8"

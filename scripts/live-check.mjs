@@ -1,5 +1,8 @@
 // Live check against real sites through the MCP server (needs internet; not part of `npm test`).
 // Usage: npm run check:live [-- <url> ...]
+// LIVE_MIN_OK=0.8 exits with 1 when fewer than 80% of the pages are read (the weekly CI run). A site's AI
+// opt-out is the site's choice, not a failure. In GitHub Actions a summary table goes to the job summary.
+import { appendFileSync } from "node:fs";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { fileURLToPath } from "node:url";
@@ -63,19 +66,29 @@ const client = new Client({ name: "live-check-claude", version: "0" });
 await client.connect(new StdioClientTransport({ command: process.execPath, args: [fileURLToPath(new URL("../server.mjs", import.meta.url))] }));
 
 let failed = 0;
+let optedOut = 0;
+const rows = [];
 for (const url of urls) {
   const started = Date.now();
   const r = await client.callTool({ name: "fetch_page", arguments: { url, max_length: 100000 } });
   const text = r.content[0].text;
   const secs = ((Date.now() - started) / 1000).toFixed(1);
+  if (r.isError && /asks AI assistants not to read/.test(text)) {
+    optedOut++;
+    rows.push(`| ${url} | AI opt-out | ${secs}s |`);
+    console.log(`SKIP ${url} (${secs}s) site opts out of AI assistants`);
+    continue;
+  }
   if (r.isError) {
     failed++;
+    rows.push(`| ${url} | **failed**: ${text.split("\n")[0].replace(/\|/g, "/").slice(0, 160)} | ${secs}s |`);
     console.log(`FAIL ${url} (${secs}s)\n     ${text}`);
     continue;
   }
   const body = text;
   const scripts = Object.entries(SCRIPTS).map(([k, re]) => [k, (body.match(re) || []).length]).filter(([, n]) => n > 50).map(([k]) => k);
   const broken = (body.match(/�/g) || []).length;
+  rows.push(`| ${url} | ${broken ? `${broken} broken chars` : "ok"}, ${body.length} chars | ${secs}s |`);
   console.log(`${broken ? "WARN" : "OK  "} ${url} (${secs}s) ${body.length} chars, scripts: ${scripts.join("+") || "-"}${broken ? `, ${broken} broken chars` : ""}`);
   console.log(`     ${body.slice(0, 160).replace(/\s+/g, " ")}`);
 }
@@ -85,7 +98,17 @@ if (!process.argv.slice(2).length) {
   const r = await client.callTool({ name: "fetch_pages", arguments: { urls: multi, max_length_per_page: 2000 } });
   const sections = r.content[0].text.split(/^=== Page \d+ of \d+ ===$/m).slice(1); // [0] is the fetched-content marker
   const ok = sections.filter((s) => !s.includes("[Failed:")).length;
+  const good = ok === 2 && !r.isError;
+  if (!good) failed++;
+  rows.push(`| fetch_pages (3 links, 1 must fail) | ${good ? "ok" : "**failed**"} | |`);
   console.log(`\n${ok === 2 && !r.isError ? "OK  " : "FAIL"} fetch_pages: ${sections.length} sections, ${ok} fetched, ${sections.length - ok} failed as expected`);
 }
 await client.close();
-console.log(`\n${urls.length - failed}/${urls.length} fetched`);
+const checked = urls.length - optedOut;
+const read = checked - failed;
+console.log(`\n${read}/${checked} fetched${optedOut ? `, ${optedOut} skipped (AI opt-out)` : ""}`);
+if (process.env.GITHUB_STEP_SUMMARY) {
+  appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Live check: ${read}/${checked} read${optedOut ? `, ${optedOut} opted out of AI` : ""}\n\n| Page | Result | Time |\n|---|---|---|\n${rows.join("\n")}\n`);
+}
+const minOk = Number(process.env.LIVE_MIN_OK || 0);
+if (minOk && read / checked < minOk) process.exitCode = 1;
