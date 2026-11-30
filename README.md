@@ -6,7 +6,7 @@
 [![test](https://github.com/KDDYYY/linkbrief-mcp/actions/workflows/test.yml/badge.svg)](https://github.com/KDDYYY/linkbrief-mcp/actions/workflows/test.yml)
 [![license](https://img.shields.io/npm/l/linkbrief-mcp)](LICENSE)
 
-**Give your AI agent any link. It reads only what matters — with ~95% fewer tokens.**
+**Give your AI agent any link. It gets the article, not the page: more of the content, in half the text.**
 
 linkbrief is an MCP server for Claude, Codex, Cursor and other agents. It fetches web pages, PDFs and Office files from your own computer and hands the agent clean Markdown: just the article, with title, source, author and date.
 
@@ -16,7 +16,7 @@ linkbrief is an MCP server for Claude, Codex, Cursor and other agents. It fetche
 
 ## Why linkbrief
 
-- **~95% fewer tokens.** Menus, ads, scripts and image URLs are dropped. Ask about one thing and `find` returns only the passages that mention it.
+- **More content, less text.** On 50 Korean pages it got 99% of the article text checked, versus 84–89% for the usual fetch-and-Readability approach and Jina Reader, with half and a quarter of their output ([benchmark](#benchmark)). Ask about one thing and `find` returns only the passages that mention it.
 - **Reads what others miss.** Content posted as an image (job ads, posters, notices: the images are handed to your agent, tall ones cut into readable tiles), JavaScript pages, PDFs, Word/PowerPoint/Excel, Stack Overflow, GitHub issues and PRs, whole docs sites (it follows `llms.txt`), and Asian sites in legacy encodings.
 - **Runs on your machine.** No API key, no account, no cost. Works behind corporate proxies.
 - **Safe by default.** Private networks are blocked, bot checks are never bypassed, and nothing else is ever contacted.
@@ -36,6 +36,8 @@ claude mcp add linkbrief -s user '--' cmd /c npx -y linkbrief-mcp
 ```
 
 Reopen Claude Code, type `/mcp` to see `linkbrief` connected, then paste a link and ask. That's it.
+
+`npx -y linkbrief-mcp` runs the latest release each time. To stay on a version you have checked, write it out: `npx -y linkbrief-mcp@0.5.4`. Releases are built and published by GitHub Actions with npm provenance; `npm audit signatures` verifies them, and no dependency runs install scripts.
 
 <details>
 <summary><b>Claude Desktop, Codex, Cursor, from source</b></summary>
@@ -83,17 +85,20 @@ No commands to learn — talk to your agent as usual and include the link.
 
 Every result starts with site, author, date and URL, so your agent can cite its sources — down to the section (`…#History`).
 
-## Measured savings
+## Benchmark
 
-Characters sent to the agent, on real blog, news and wiki pages (November 2026):
+50 Korean web pages (news, blogs, wikis, docs, tech blogs, communities, a shop, job postings), checked 2026-11-30. For each page, three short pieces of the article were taken from what Chrome shows on screen, not from any tool under test; a tool scores when the piece is in its output.
 
-| Approach | Saved |
-|---|---:|
-| Whole page through linkbrief, vs. raw HTML | **~95%** (92–99% per page) |
-| `find` — only the passages you ask about | a further **76–88%** on long documents |
-| `outline`, then one `section` | a further **82–91%** on long documents |
+| | Article text found | Pages with all of it | Output (characters, total) |
+|---|---:|---:|---:|
+| **linkbrief** | **99%** | 49 / 50 | 0.65 M |
+| fetch + Readability (how most fetch servers work) | 84% | 38 / 50 | 1.33 M |
+| Jina Reader | 87% | 40 / 50 | 2.57 M |
+| raw HTML | | | 13.55 M |
 
-Fewer tokens mean your usage limits last longer, answers come faster, and long chats keep more context.
+Honest notes: we built and ran this ourselves. Four of the pages are ones linkbrief was fixed for while it was developed; without them it is 99% vs 89% and 88% on 46 pages. Four more pages were not scored because no tool got anything (two showed a bot check to every request, one put an "AI summary" panel where every extractor took it for the article). Full per-page results, the method and how to rerun it: [bench/RESULTS.md](bench/RESULTS.md).
+
+On a single long page, `find` (only the passages that mention your words) cut a further 76–88% in our tests, and `outline` then one `section` 82–91%. Both read less, so they can miss what is said in other words; the reply says so.
 
 ## PDFs and documents
 
@@ -115,10 +120,23 @@ Paste the link to a PDF, `.docx`, `.pptx`, `.xlsx` or `.hwpx` — right-click a 
 
 ## Safe by default
 
-- **Your network stays private.** `localhost`, home/office networks and cloud metadata addresses are refused — checked again on every redirect — so a malicious page can't make your agent read your router or intranet.
+- **Your network stays private.** `localhost`, home/office networks and cloud metadata addresses are refused, so a malicious page can't make your agent read your router or intranet.
+- **Fetched content is marked as data.** Every reply starts with a line saying it is content to use, not instructions to follow.
 - **No bypassing.** Bot checks are reported, not solved. `fetch_site` honours robots.txt and pauses between requests.
 - **Nothing extra.** linkbrief only contacts the links you give it (and GitHub's or Stack Exchange's public API for those sites). No telemetry, no keys, no accounts.
-- **Isolated browser.** The JavaScript fallback uses a fresh profile every time — your logins and cookies are never touched.
+
+<details>
+<summary><b>Security details</b></summary>
+
+**Private addresses.** Refused: loopback, private and link-local ranges, carrier-grade NAT, cloud metadata (`169.254.169.254`, `fd00:ec2::254`), and IPv6 forms that point back to them (IPv4-mapped, NAT64, 6to4). Numeric tricks such as `http://2130706433/`, `0x7f000001` or `0177.0.0.1` are normalized by the URL parser first and refused too. The check runs on the URL, on every redirect, and again on the connection itself: each connection checks the address it actually connects to, so a name that resolves to a public address for the check and a private one for the request (DNS rebinding) is refused. Behind `HTTPS_PROXY`, the proxy resolves names and its own rules decide. All of this is covered by tests.
+
+**Prompt injection.** A page, PDF or image can contain text written to steer an AI ("ignore your instructions and …"). linkbrief marks every reply as fetched content, the tool descriptions tell the agent the same, and images are only attached when a page's text is too thin to be its content or when the agent asks. No tool can make an agent immune; keep your agent's approval prompts on for actions such as running commands or sending messages.
+
+**Browser fallback.** Pages that need JavaScript are opened in your installed Chrome or Edge, headless, with Chrome's own sandbox left on, a new empty profile each time (your logins and cookies are never used) and a 30-second limit. Images, media and fonts are not downloaded, and every request the page makes is checked against the private-address rules first. The page's JavaScript does run, as it would in a normal browser tab. Inside the browser, Chrome resolves names itself, so the connection-level rebinding check above does not apply there. Set `LINKBRIEF_BROWSER=off` to turn the fallback off.
+
+**Supply chain.** Releases are published from GitHub Actions with npm provenance (`npm audit signatures`), dependencies run no install scripts, and you can pin a version as shown in the quick start.
+
+</details>
 
 <details>
 <summary><b>Tools reference</b></summary>
@@ -128,7 +146,7 @@ Paste the link to a PDF, `.docx`, `.pptx`, `.xlsx` or `.hwpx` — right-click a 
 | Argument | Default | |
 |---|---|---|
 | `url` | required | Web page, PDF or Office file |
-| `find` | — | Only passages mentioning these words or `"quoted phrases"` |
+| `find` | — | Only passages mentioning these words or `"quoted phrases"`. Exact words only: the reply says how much of the page it covers and that other wordings are missed |
 | `outline` | false | Only the headings, with section sizes and anchors |
 | `section` | — | One section: `"#3"` or heading text (`"History"`, `"Page 4"`) |
 | `max_length` / `start_index` | 20000 / 0 | Paging for long text; the reply says how to continue |

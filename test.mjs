@@ -233,6 +233,7 @@ assert.ok(!isBlockedIp("2001:4860:4860::8888"), "ordinary public IPv6 stays allo
   ].join("\n\n") });
   const r = find(t, 'pricing "api key"');
   assert.match(r, /^# Doc\nURL: https:\/\/x\.example\/doc\n\nFound \d+ blocks mentioning "pricing" or "api key"\./);
+  assert.match(r, /These passages are \d+% of the page and only contain the exact words given: parts that say it differently/, "warns what exact-word matching can miss");
   assert.match(r, /--- in: Setup ---\nInstall it\.\n\nThen configure the API key here\./, "context before the hit");
   assert.match(r, /## Pricing\n\n### Plans\n\nFree and Pro plans\./, "a matching heading brings the text under it");
   assert.match(r, /```\npricing = 1  # inside code\n\nstill code\n```/, "a code block stays whole");

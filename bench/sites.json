@@ -1,0 +1,603 @@
+{
+  "built": "2026-11-30",
+  "sites": [
+    {
+      "category": "blog",
+      "name": "네이버 블로그",
+      "url": "https://m.blog.naver.com/naverofficial/224491681766",
+      "title": "[네이버 메이트 인터뷰] 경제 블로그 '은퇴연구소'를 만나다",
+      "facts": [
+        "투자, 신규 정부 정책 등에 관한 경",
+        "운데, 그저 웹에 떠도는 글을 정리하",
+        "가량의 순자산을 만들었고, 배당을 통"
+      ]
+    },
+    {
+      "category": "blog",
+      "name": "티스토리",
+      "url": "https://notice.tistory.com/2709",
+      "title": "[사전안내] 불법촬영물 유통 방지를 위한 파일 업로드 형식 변경 안내",
+      "facts": [
+        "가능한 파일 형식을 변경하고, 휴대폰",
+        "지 업로드, 블로그 설정, 포럼 글쓰",
+        "PG로 저장해 올려야 한다는 점 미리"
+      ]
+    },
+    {
+      "category": "blog",
+      "name": "벨로그",
+      "url": "https://velog.io/@velopert/veltrends-dev-review",
+      "title": "veltrends 개발 후기",
+      "facts": [
+        "데스크탑 우선 디자인(Desktop",
+        "x는 참 이상적인 선택인것이 확실하지",
+        "alProps, getServerSi"
+      ]
+    },
+    {
+      "category": "blog",
+      "name": "브런치",
+      "url": "https://brunch.co.kr/@brunch/434",
+      "title": "주고받은 제안, 이제 브런치에서 확인하세요",
+      "facts": [
+        "작가가 아닌 회원은 제안 보내기만",
+        "제안함 안에서 답장을 주고받는 기능은",
+        "전송 일로부터 2년 동안 확인할"
+      ]
+    },
+    {
+      "category": "news",
+      "name": "네이버 뉴스",
+      "url": "https://n.news.naver.com/article/022/0004178338",
+      "title": "[속보] 청년 생애 첫 연금보험료 지원에 사전신청 5만명 넘어",
+      "facts": [
+        "생애 첫 연금보험료 지원 제도’에 사",
+        "해당하는 연금보험료 1개월분(2027",
+        "중 10%가 신청했고, 거의 모든 신"
+      ]
+    },
+    {
+      "category": "news",
+      "name": "다음 뉴스",
+      "url": "https://v.daum.net/v/20261126154125458",
+      "title": "한은 '매파 점도표'에 추가 인상 무게…증권가 \"속도는 불확실\"(종합)",
+      "facts": [
+        "향했고 금통위원들의 6개월 후 조건부",
+        "분석과 금리가 오르면 채권 매수 기",
+        "무게를 두고 있다며 \"실물 지표를 강"
+      ]
+    },
+    {
+      "category": "news",
+      "name": "연합뉴스",
+      "url": "https://www.yna.co.kr/view/AKR20261129054900004",
+      "title": "'조희대 탄핵추진'에 공동 입장 나오나…오늘 전국법관대표회의 | 연합뉴스",
+      "facts": [
+        "현장 발의로 상정될 가능성이 높은 만",
+        "사퇴 압박, 청와대의 재제청 요구",
+        "시도를 즉시 중단할 것을 요구하며,"
+      ]
+    },
+    {
+      "category": "news",
+      "name": "한겨레",
+      "url": "https://www.hani.co.kr/arti/society/rights/1289665.html",
+      "title": "“화장실서 소변 주머니 갈면, 왜 안 나오냐고”…‘오줌권’을 주세요",
+      "facts": [
+        "정동현(가명·79)씨는 복부에 낸 구",
+        "있는 박미옥 장애인활동지원사는 자주",
+        "·유아 동반 부모가 성별 구분 없이"
+      ]
+    },
+    {
+      "category": "news",
+      "name": "경향신문",
+      "url": "https://www.khan.co.kr/article/202611300600071",
+      "title": "[12·3 내란 2년]‘내란 청산’에 뒤로 밀린 ‘광장 시민’…최우선 요구 중 80%는 ‘성과 없음’",
+      "facts": [
+        "임무종사 혐의 상고심에서 “(비상계엄",
+        "사회대개혁 과제는 시민들이 체감하는",
+        "광장을 통해 탄생한 정부가 정권을"
+      ]
+    },
+    {
+      "category": "news",
+      "name": "중앙일보",
+      "url": "https://www.joongang.co.kr/article/25483004",
+      "title": "‘수능 창시자’의 충격 제언 “자격고사 안 되면 폐지해야”  | 중앙일보",
+      "facts": [
+        "박도순(84) 한국교육과정평가원 초대",
+        "한 기초 역량을 판단하는 절대평가나",
+        "는 근본적으로 한계에 이르렀다”며 “"
+      ]
+    },
+    {
+      "category": "news",
+      "name": "동아일보",
+      "url": "https://www.donga.com/news/Society/article/all/20261130/135111676/2",
+      "title": "은행원·택시기사 ‘시민 영웅’ 덕에…보이스피싱 피해 58% 줄어",
+      "facts": [
+        "성에게 전화해 “전날 서류에 빠진 부",
+        "접촉할 때, 송금할 때, 돈을 직접",
+        "던 고객이 초조하게 휴대전화를 보며"
+      ]
+    },
+    {
+      "category": "news",
+      "name": "조선일보",
+      "url": "https://www.chosun.com/special/announcement/2026/04/21/ZB3FWAUEIFAD3L5HVL4MJDFQUA/",
+      "title": "조선멤버십 궁금증 10문10답... 무엇이든 물어보세요",
+      "facts": [
+        "도 있고, 네이버, 카카오, 구글,",
+        "00원으로 일반 회원(5900원에 비",
+        "AP, In-App-Purchase)"
+      ]
+    },
+    {
+      "category": "news",
+      "name": "KBS",
+      "url": "https://news.kbs.co.kr/news/pc/view/view.do?ncd=8725544",
+      "title": "증시안정펀드 가동 채비…규모 확대도 논의",
+      "facts": [
+        "금융권에선 증권시장안정펀드를 조기에",
+        "건 지난 22일, 이후에도 코스피는",
+        "있는데, 여기서 현재 10조 원 대인"
+      ]
+    },
+    {
+      "category": "news",
+      "name": "SBS",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008869351",
+      "title": "[단독] 한양대 논술고사장서 초소형카메라 부정행위…경찰, 리더기 등 압수",
+      "facts": [
+        "에 의한 업무방해 혐의로 20대 후반",
+        "논술고사장에서 몸에 초소형 카메라를",
+        "씨의 휴대전화, 초소형카메라와 함께"
+      ]
+    },
+    {
+      "category": "news",
+      "name": "YTN",
+      "url": "https://www.ytn.co.kr/_ln/0103_202611271247164055",
+      "title": "손연재 부부, 연세의료원에 30억원 기부...고위험산모 위한 센터 설립",
+      "facts": [
+        "재태아협진센터'(이하 센터) 설립과",
+        "의 상태를 종합적으로 평가하고, 출산",
+        "지대를 해소하고, 관련 연구·교육과"
+      ]
+    },
+    {
+      "category": "news",
+      "name": "매일경제",
+      "url": "https://www.mk.co.kr/news/realestate/11937136",
+      "title": "도시형생활주택 최대 700가구로 짓는다 - 매일경제",
+      "facts": [
+        "현행 300가구 미만인 건립 규모를",
+        "인허가가 빠르고 1~2년 내 입주 가능한",
+        "가구당 1대 이상 주차장 설치를 의무화"
+      ]
+    },
+    {
+      "category": "news",
+      "name": "전자신문",
+      "url": "https://www.etnews.com/20261127000284",
+      "title": "AI교육 외치는 정부, 에듀테크는 푸대접",
+      "facts": [
+        "테크 산업이 대폭 위축된 가운데 정부",
+        "듀테크 진흥방안은 현재 스스로 사고하",
+        "개발(R&D) 투자를 최소화하는 등"
+      ]
+    },
+    {
+      "category": "news",
+      "name": "ZDNet Korea",
+      "url": "https://zdnet.co.kr/view/?no=20261129143409",
+      "title": "[ZD브리핑] SK하이닉스·엔비디아 미래는?",
+      "facts": [
+        "사장단 인사에서는 곽노정 SK하이닉스",
+        "터 하이브리드차에 대한 세이프가드(긴",
+        "날 심사를 못 마치면 의장과 교섭단체"
+      ]
+    },
+    {
+      "category": "news",
+      "name": "블로터",
+      "url": "https://www.bloter.net/news/articleView.html?idxno=679963",
+      "title": "[박종면칼럼] 노소영, ‘화해 거부’ 다음에 답해야 할 것",
+      "facts": [
+        "권고 결정을 요청하며 파기환송심이 정",
+        "는 데 필요한 실무 기간이고 부제소",
+        "해 6월 파기환송심 변론 종결 때는"
+      ]
+    },
+    {
+      "category": "news",
+      "name": "뉴시스",
+      "url": "https://www.newsis.com/view/NISX20261129_0003887837",
+      "title": "한낮 포근…큰 일교차에 동해안 건조·강풍[오늘날씨]",
+      "facts": [
+        "대부분 지역에서 15도 안팎, 경상권",
+        "사이, 제주도 산지는 오전부터 오후",
+        "1도, 강릉 5도, 청주 2도, 대전"
+      ]
+    },
+    {
+      "category": "gov",
+      "name": "정책브리핑",
+      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148976706",
+      "title": "이 대통령 \"강원, AI 산업 선도하는 핵심 거점으로 도약할 것\"",
+      "facts": [
+        "\"정부는 이번 사례를 발판 삼아서 인",
+        "트이자, 아시아 최대 규모의 인공지능",
+        "에서 열린 GS AI 데이터 센터 착"
+      ]
+    },
+    {
+      "category": "wiki",
+      "name": "나무위키 김치",
+      "url": "https://namu.wiki/w/%EA%B9%80%EC%B9%98",
+      "title": "김치",
+      "facts": [
+        "으며, 김장 역시 김치의 어원과 같은",
+        "김치는 실온에 오래 두지 않는 것이",
+        "유사 의학자들이나 상업적 건강 기능"
+      ]
+    },
+    {
+      "category": "wiki",
+      "name": "나무위키 한글",
+      "url": "https://namu.wiki/w/%ED%95%9C%EA%B8%80",
+      "title": "한글",
+      "facts": [
+        "하였으며, 1446년에 훈민정음(訓民",
+        "이 퍼져 있다.Lee & Ramsey",
+        "적어 올리기까지 했다.#1 #2 마찬"
+      ]
+    },
+    {
+      "category": "wiki",
+      "name": "위키백과 김치",
+      "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%B9%98",
+      "title": "김치 - 위키백과, 우리 모두의 백과사전",
+      "facts": [
+        "것이 이후 \"짐ᄎᆡ\", \"짐츼\" 형태",
+        "산갓을 소금 없이 작은 단지에 넣고",
+        "결구배추가 육종되고 널리 보급된 2"
+      ]
+    },
+    {
+      "category": "wiki",
+      "name": "위키백과 서울",
+      "url": "https://ko.wikipedia.org/wiki/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C",
+      "title": "서울특별시 - 위키백과, 우리 모두의 백과사전",
+      "facts": [
+        "으로 정식으로 바꾸어 불렀다.[62]",
+        "개, 동남권 22개이다.[177] 권",
+        "종사자는 4만 7천 명이며, 정보"
+      ]
+    },
+    {
+      "category": "wiki",
+      "name": "위키백과 세종",
+      "url": "https://ko.wikipedia.org/wiki/%EC%84%B8%EC%A2%85",
+      "title": "세종 - 위키백과, 우리 모두의 백과사전",
+      "facts": [
+        "정무를 주관하였는데 이 통치 체제는",
+        "이 일대에 여연(閭延) · 자성(慈",
+        "圖)를 각 도에 반포하였고, 1448"
+      ]
+    },
+    {
+      "category": "docs",
+      "name": "MDN 한국어",
+      "url": "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Introduction",
+      "title": "소개 - JavaScript | MDN",
+      "facts": [
+        "릭 가능한 버튼, 팝업 메뉴 등)으로",
+        "애플리케이션의 한 호출에서 다른 애플",
+        "스로 형변환 하거나 Java 바이트코"
+      ]
+    },
+    {
+      "category": "docs",
+      "name": "위키독스",
+      "url": "https://wikidocs.net/4319",
+      "title": "00-1 머리말",
+      "facts": [
+        "에 포기하는 경우가 많은데, 파이썬은",
+        "idocs.net)'라는 온라인 사이",
+        "서는 독자들의 요구에 따라 파이썬 코"
+      ]
+    },
+    {
+      "category": "tech",
+      "name": "우아한형제들",
+      "url": "https://techblog.woowahan.com/21584/",
+      "title": "기술블로그를 책으로, “요즘 우아한 AI 개발” 출간! | 우아한형제들 기술블로그",
+      "facts": [
+        "은 기술 회사에 가장 큰 변화와 도전",
+        "서비스 곳곳에 AI 기술을 적용하며",
+        "에 적용된 사례와, 이를 효과적으로"
+      ]
+    },
+    {
+      "category": "tech",
+      "name": "카카오",
+      "url": "https://tech.kakao.com/posts/850",
+      "title": "행사 순간을 함께 나누는 한마디, if(kakao)26 네트워킹 스크린 제작기 - tech.kakao.com",
+      "facts": [
+        "획하면서 저는 참가자들이 자기 생각을",
+        "시선이 행사장의 풍경이 되고, 같은",
+        "받아 운영자가 최종적으로 내용을 확인"
+      ],
+      "tuned": true
+    },
+    {
+      "category": "tech",
+      "name": "컬리",
+      "url": "https://helloworld.kurly.com/blog/web-e2e-coverage-map",
+      "title": "코드에서 화면 지도를 그리고, AI와 함께 회귀 테스트의 빈 곳을 채우다 - 컬리 기술 블로그",
+      "facts": [
+        "치는 그물과 같아서, 촘촘할수록 고객",
+        "요”라고 하면, Claude Code",
+        "바뀌는 화면, 메일로 받은 인증 링크"
+      ]
+    },
+    {
+      "category": "community",
+      "name": "루리웹",
+      "url": "https://bbs.ruliweb.com/news/board/1001/read/2367257",
+      "title": "GTA 6 OST가 게임 사상 최초로 빌보드 200 차트 1위에 오르다",
+      "facts": [
+        "세밀한 부분까지 놓치지 않는 집요함",
+        "레오니다를 배경으로 펼쳐지는 이 모험",
+        "PS5판 메타크리틱 99점"
+      ]
+    },
+    {
+      "category": "news",
+      "name": "노컷뉴스",
+      "url": "https://www.nocutnews.co.kr/news/6613989",
+      "title": "로컬에도 '계층'이 있다…지방러들의 로컬 생존기[씨리얼]",
+      "facts": [
+        "사라진 바다숲을 복원하고, 작은 시",
+        "이로그'와 반대로, 지역에 정착한 청",
+        "는 대구에서 온 드링킹소년소녀합창단"
+      ]
+    },
+    {
+      "category": "news",
+      "name": "오마이뉴스",
+      "url": "https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003289017",
+      "title": "강금실은 '충성'하지 않는다, 얼굴마담은 더더욱 아니다",
+      "facts": [
+        "민주적 통제를 강화하고, 사이버 위",
+        "독립을 요구하고 대통령의 부당한 인사",
+        "관은 법무부 징계위원회를 직접 챙겨"
+      ]
+    },
+    {
+      "category": "docs",
+      "name": "파이썬 문서 2",
+      "url": "https://docs.python.org/ko/3/tutorial/controlflow.html",
+      "title": "4. 기타 제어 흐름 도구",
+      "facts": [
+        "0) 은 10개의 값을 만드는데, 길",
+        "대입될 수 없습니다 (전역 변수를",
+        "식 매개변수와 조합될 수 있는데, 형"
+      ]
+    },
+    {
+      "category": "shop",
+      "name": "쇼핑몰 카테고리",
+      "url": "https://andar.co.kr/product/list.html?cate_no=5704",
+      "title": "블랙프라이데이 - 블랙프라이데이",
+      "facts": [
+        "에어웜 기모 맥시 와이드 레깅스",
+        "에어리핏 약기모 롱슬리브",
+        "올데이핏 브라 & 팬티"
+      ],
+      "tuned": true
+    },
+    {
+      "category": "jobs",
+      "name": "채용 (목록 링크)",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55137080&view_type=list",
+      "title": "[바이오플러스(주)] 바이오플러스㈜ 2026년 하반기 각 부문별 채용(오늘 마감) - 사람인",
+      "facts": [
+        "에스테틱 해외영업",
+        "바이오플러스는 2003년 설립",
+        "의료기기 치료재료 해외영업 경력자"
+      ],
+      "tuned": true
+    },
+    {
+      "category": "jobs",
+      "name": "채용 (SPA)",
+      "url": "https://careers.lg.com/apply/detail?id=1002445",
+      "title": "LG Careers",
+      "facts": [
+        "적으로 운영하여 구성원들의 업무 몰입",
+        "신뢰를 높이고, 회사와 구성원이 함",
+        "협업하며, 재경·IT 등 유관 부서"
+      ],
+      "tuned": true
+    },
+    {
+      "category": "wiki",
+      "name": "위키백과 한글",
+      "url": "https://ko.wikipedia.org/wiki/%ED%95%9C%EA%B8%80",
+      "title": "한글 - 위키백과, 우리 모두의 백과사전",
+      "facts": [
+        "1949년에 '한글학회'로 개칭되면서",
+        "받을 수 있었던 것은 한글이 한문에",
+        "설과 당시에 '몽고전자(蒙古篆字)'로"
+      ]
+    },
+    {
+      "category": "news",
+      "name": "머니투데이",
+      "url": "https://www.mt.co.kr/finance/2026/11/30/2026112919430376788",
+      "title": "고위험 주담대 더 죈다… 은행권 규제 '겹겹' - 머니투데이",
+      "facts": [
+        "제수준이 올라가는 동시에 고위험 주택",
+        "주담대를 '고위험 주담대'로 분류하",
+        "대출은 고액·고DSR 주담대로 분류"
+      ]
+    },
+    {
+      "category": "news",
+      "name": "서울경제",
+      "url": "https://www.sedaily.com/article/20120353",
+      "title": "[단독] ‘택시난’ 서울, 법인 줄이고 개인 늘린다",
+      "facts": [
+        "운송사업 등 새로운 운송 서비스의",
+        ", 법인택시 2만 2567대 등 총",
+        "2015년 27만 9000명에서 2"
+      ]
+    },
+    {
+      "category": "news",
+      "name": "아시아경제",
+      "url": "https://www.asiae.co.kr/article/2026112515162403700",
+      "title": "[혁신 인증제의 역설]④\"R&D 유도책? 지속성 없으면 기업들 안 움직일 것\"",
+      "facts": [
+        "폭을 줄이도록 하는 반대급부의 논리가",
+        "달리 한국의 경우 이제 막 도약하려",
+        "시점이라는 점에서 약가개편이 다소 이"
+      ]
+    },
+    {
+      "category": "docs",
+      "name": "파이썬 문서",
+      "url": "https://docs.python.org/ko/3/tutorial/introduction.html",
+      "title": "3. 파이썬의 간략한 소개",
+      "facts": [
+        "// 연산자를 사용하면 됩니다; 나머",
+        "다면, 첫 따옴표 앞에 r 을 붙여서",
+        "하면 기본값 0 이 사용되고, 두 번"
+      ]
+    },
+    {
+      "category": "news",
+      "name": "세계일보",
+      "url": "https://www.segye.com/newsView/20261129510697",
+      "title": "李 “핵심지 집값 황당할 정도로 하락… 폭락 땐 공공 매입 검토” [李, 기자단과 산행 후 간담회]",
+      "facts": [
+        "고평가돼 있다”며 “위험한 ‘폭탄",
+        "지표를 보면 정부 입장에서는 문제가",
+        "과가 줄어든다며 “욕을 좀 먹더라도"
+      ]
+    },
+    {
+      "category": "news",
+      "name": "연합뉴스 경제",
+      "url": "https://www.yna.co.kr/view/AKR20261130034500063",
+      "title": "충남도, 기업 맞춤형 AI 인재 직접 키운다…채용까지 연계 | 연합뉴스",
+      "facts": [
+        "에 취업해 AI 기술 도입과 활용을",
+        "기업을 위해 기업 현장 과제 수행과",
+        "원체계를 마련해 청년과 재직자의 역량"
+      ]
+    },
+    {
+      "category": "wiki",
+      "name": "위키백과 대한민국",
+      "url": "https://ko.wikipedia.org/wiki/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD",
+      "title": "대한민국 - 위키백과, 우리 모두의 백과사전",
+      "facts": [
+        "개성 역사유적지구는 위원들의 만장일",
+        "을 펼치는 등, 진영논리에 따른 정부",
+        "속해서 대남 도발, 핵 실험, 미사일"
+      ]
+    },
+    {
+      "category": "wiki",
+      "name": "위키백과 이순신",
+      "url": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%88%9C%EC%8B%A0",
+      "title": "이순신 - 위키백과, 우리 모두의 백과사전",
+      "facts": [
+        "절의 대부분을 건천동에서 보냈고, 온",
+        "부임지에 부임하기도 전에 종3품 가리",
+        "총동원, 4만여 명(충무공 장계)을"
+      ]
+    },
+    {
+      "category": "docs",
+      "name": "파이썬 문서 3",
+      "url": "https://docs.python.org/ko/3/tutorial/datastructures.html",
+      "title": "5. 자료 구조",
+      "facts": [
+        "표기법처럼 해석되고, 검색을 리스트",
+        "(Sequence Types — l",
+        "플 패킹 의 예입니다: 값 12345"
+      ]
+    },
+    {
+      "category": "docs",
+      "name": "MDN 한국어 Array",
+      "url": "https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Array",
+      "title": "Array - JavaScript | MDN",
+      "facts": [
+        "인덱스 1, 마지막 요소는 배열의",
+        "건너뛰는 반면, 최신 메서드는 빈",
+        "isArg를 허용하지 않으며, 한 인"
+      ]
+    },
+    {
+      "category": "wiki",
+      "name": "위키백과 부산",
+      "url": "https://ko.wikipedia.org/wiki/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C",
+      "title": "부산광역시 - 위키백과, 우리 모두의 백과사전",
+      "facts": [
+        "현(오늘날 당감동 지역이 중심지였음)",
+        "안 게임이 열렸고, 2005년 11월",
+        ",842,259명에 달했고, 1978"
+      ]
+    },
+    {
+      "category": "wiki",
+      "name": "위키백과 훈민정음",
+      "url": "https://ko.wikipedia.org/wiki/%ED%9B%88%EB%AF%BC%EC%A0%95%EC%9D%8C",
+      "title": "훈민정음 - 위키백과, 우리 모두의 백과사전",
+      "facts": [
+        "(諺文), 언서(諺書), 반절(反切)",
+        "부분은 26장 51면 3행으로 면마",
+        "히 창제 당시의 자체(字體)를 그대로"
+      ]
+    },
+    {
+      "category": "wiki",
+      "name": "위키백과 조선",
+      "url": "https://ko.wikipedia.org/wiki/%EC%A1%B0%EC%84%A0",
+      "title": "조선 - 위키백과, 우리 모두의 백과사전",
+      "facts": [
+        "제였으나[33], 실제로는 양반, 중",
+        "좌절된 후 몇 차례의 사화를 겪으며",
+        "을 형성하였다.[101] 조선은 강력"
+      ]
+    },
+    {
+      "category": "docs",
+      "name": "파이썬 문서 모듈",
+      "url": "https://docs.python.org/ko/3/tutorial/modules.html",
+      "title": "6. 모듈",
+      "facts": [
+        "o.py 라는 이름의 파일을 현재 디",
+        "수 있음을 의미하는데, 오직 모듈이",
+        "도의 문서 파이썬 라이브러리 레퍼런스"
+      ]
+    },
+    {
+      "category": "docs",
+      "name": "MDN 한국어 Promise",
+      "url": "https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+      "title": "Promise - JavaScript | MDN",
+      "facts": [
+        "연결해도 호출되므로, 비동기 연산과",
+        "대한 콜백 함수이고, 두 번째 인수",
+        "ettled\" 상태로 전환하면 .th"
+      ]
+    }
+  ]
+}

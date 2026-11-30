@@ -1,0 +1,401 @@
+[
+  {
+    "category": "blog",
+    "name": "네이버 블로그",
+    "url": "https://m.blog.naver.com/naverofficial/224491681766"
+  },
+  {
+    "category": "blog",
+    "name": "티스토리",
+    "url": "https://notice.tistory.com/2709"
+  },
+  {
+    "category": "blog",
+    "name": "벨로그",
+    "url": "https://velog.io/@velopert/veltrends-dev-review"
+  },
+  {
+    "category": "blog",
+    "name": "브런치",
+    "facts": [
+      "작가가 아닌 회원은 제안 보내기만",
+      "제안함 안에서 답장을 주고받는 기능은",
+      "전송 일로부터 2년 동안 확인할"
+    ],
+    "url": "https://brunch.co.kr/@brunch/434"
+  },
+  {
+    "category": "news",
+    "name": "네이버 뉴스",
+    "url": "https://n.news.naver.com/article/022/0004178338"
+  },
+  {
+    "category": "news",
+    "name": "다음 뉴스",
+    "url": "https://v.daum.net/v/20261126154125458"
+  },
+  {
+    "category": "news",
+    "name": "연합뉴스",
+    "index": "https://www.yna.co.kr/",
+    "link": "https://www\\.yna\\.co\\.kr/view/AKR\\d+"
+  },
+  {
+    "category": "news",
+    "name": "한겨레",
+    "index": "https://www.hani.co.kr/",
+    "link": "https://www\\.hani\\.co\\.kr/arti/[a-z_/]+/\\d+\\.html"
+  },
+  {
+    "category": "news",
+    "name": "경향신문",
+    "index": "https://www.khan.co.kr/",
+    "link": "https://www\\.khan\\.co\\.kr/article/\\d+"
+  },
+  {
+    "category": "news",
+    "name": "중앙일보",
+    "index": "https://www.joongang.co.kr/",
+    "link": "https://www\\.joongang\\.co\\.kr/article/\\d+"
+  },
+  {
+    "category": "news",
+    "name": "동아일보",
+    "index": "https://www.donga.com/",
+    "link": "https://www\\.donga\\.com/news/[A-Za-z]+/article/all/\\d+/\\d+/\\d"
+  },
+  {
+    "category": "news",
+    "name": "조선일보",
+    "index": "https://www.chosun.com/",
+    "link": "https://www\\.chosun\\.com/[a-z_]+/(?:[a-z_]+/)?\\d{4}/\\d{2}/\\d{2}/[A-Z0-9]{20,}/"
+  },
+  {
+    "category": "news",
+    "name": "KBS",
+    "index": "https://news.kbs.co.kr/news/pc/main/main.html",
+    "link": "https://news\\.kbs\\.co\\.kr/news/pc/view/view\\.do\\?ncd=\\d+"
+  },
+  {
+    "category": "news",
+    "name": "SBS",
+    "index": "https://news.sbs.co.kr/news/newsMain.do",
+    "link": "https://news\\.sbs\\.co\\.kr/news/endPage\\.do\\?news_id=N\\d+"
+  },
+  {
+    "category": "news",
+    "name": "MBC",
+    "index": "https://imnews.imbc.com/",
+    "link": "https://imnews\\.imbc\\.com/news/\\d{4}/[a-z]+/article/\\d+_\\d+\\.html"
+  },
+  {
+    "category": "news",
+    "name": "YTN",
+    "index": "https://www.ytn.co.kr/",
+    "link": "https://www\\.ytn\\.co\\.kr/_ln/\\d+_\\d+"
+  },
+  {
+    "category": "news",
+    "name": "매일경제",
+    "facts": [
+      "현행 300가구 미만인 건립 규모를",
+      "인허가가 빠르고 1~2년 내 입주 가능한",
+      "가구당 1대 이상 주차장 설치를 의무화"
+    ],
+    "url": "https://www.mk.co.kr/news/realestate/11937136"
+  },
+  {
+    "category": "news",
+    "name": "한국경제",
+    "index": "https://www.hankyung.com/",
+    "link": "https://www\\.hankyung\\.com/article/\\d{10,}"
+  },
+  {
+    "category": "news",
+    "name": "전자신문",
+    "index": "https://www.etnews.com/",
+    "link": "https://www\\.etnews\\.com/\\d{14}"
+  },
+  {
+    "category": "news",
+    "name": "ZDNet Korea",
+    "index": "https://zdnet.co.kr/",
+    "link": "https://zdnet\\.co\\.kr/view/\\?no=\\d+"
+  },
+  {
+    "category": "news",
+    "name": "블로터",
+    "index": "https://www.bloter.net/",
+    "link": "https://www\\.bloter\\.net/news/articleView\\.html\\?idxno=\\d+"
+  },
+  {
+    "category": "news",
+    "name": "뉴시스",
+    "index": "https://www.newsis.com/",
+    "link": "https://www\\.newsis\\.com/view/NISX\\d+_\\d+"
+  },
+  {
+    "category": "gov",
+    "name": "정책브리핑",
+    "index": "https://www.korea.kr/news/policyNewsList.do",
+    "link": "https://www\\.korea\\.kr/news/policyNewsView\\.do\\?newsId=\\d+"
+  },
+  {
+    "category": "wiki",
+    "name": "나무위키 김치",
+    "url": "https://namu.wiki/w/%EA%B9%80%EC%B9%98"
+  },
+  {
+    "category": "wiki",
+    "name": "나무위키 한글",
+    "url": "https://namu.wiki/w/%ED%95%9C%EA%B8%80"
+  },
+  {
+    "category": "wiki",
+    "name": "위키백과 김치",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%B9%98"
+  },
+  {
+    "category": "wiki",
+    "name": "위키백과 서울",
+    "url": "https://ko.wikipedia.org/wiki/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C"
+  },
+  {
+    "category": "wiki",
+    "name": "위키백과 세종",
+    "url": "https://ko.wikipedia.org/wiki/%EC%84%B8%EC%A2%85"
+  },
+  {
+    "category": "docs",
+    "name": "MDN 한국어",
+    "url": "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Introduction"
+  },
+  {
+    "category": "docs",
+    "name": "위키독스",
+    "url": "https://wikidocs.net/4319"
+  },
+  {
+    "category": "tech",
+    "name": "우아한형제들",
+    "index": "https://techblog.woowahan.com/",
+    "link": "https://techblog\\.woowahan\\.com/\\d+/"
+  },
+  {
+    "category": "tech",
+    "name": "토스",
+    "index": "https://toss.tech/",
+    "link": "https://toss\\.tech/article/[a-z0-9-]+"
+  },
+  {
+    "category": "tech",
+    "name": "카카오",
+    "index": "https://tech.kakao.com/blog",
+    "link": "https://tech\\.kakao\\.com/posts/\\d+",
+    "tuned": true
+  },
+  {
+    "category": "tech",
+    "name": "네이버 D2",
+    "index": "https://d2.naver.com/home",
+    "link": "https://d2\\.naver\\.com/helloworld/\\d+"
+  },
+  {
+    "category": "tech",
+    "name": "컬리",
+    "index": "https://helloworld.kurly.com/",
+    "link": "https://helloworld\\.kurly\\.com/blog/[a-z0-9-]+"
+  },
+  {
+    "category": "community",
+    "name": "클리앙",
+    "index": "https://www.clien.net/service/board/park",
+    "link": "https://www\\.clien\\.net/service/board/park/\\d+"
+  },
+  {
+    "category": "community",
+    "name": "루리웹",
+    "facts": [
+      "세밀한 부분까지 놓치지 않는 집요함",
+      "레오니다를 배경으로 펼쳐지는 이 모험",
+      "PS5판 메타크리틱 99점"
+    ],
+    "url": "https://bbs.ruliweb.com/news/board/1001/read/2367257"
+  },
+  {
+    "category": "community",
+    "name": "뽐뿌",
+    "index": "https://www.ppomppu.co.kr/zboard/zboard.php?id=freeboard",
+    "link": "https://www\\.ppomppu\\.co\\.kr/zboard/view\\.php\\?id=freeboard&(?:amp;)?(?:page=1&(?:amp;)?)?(?:divpage=\\d+&(?:amp;)?)?no=\\d+"
+  },
+  {
+    "category": "community",
+    "name": "오늘의유머",
+    "index": "https://www.todayhumor.co.kr/board/list.php?table=bestofbest",
+    "link": "https://www\\.todayhumor\\.co\\.kr/board/view\\.php\\?table=bestofbest&no=\\d+"
+  },
+  {
+    "category": "news",
+    "name": "노컷뉴스",
+    "index": "https://www.nocutnews.co.kr/",
+    "link": "https://www\\.nocutnews\\.co\\.kr/news/\\d+"
+  },
+  {
+    "category": "news",
+    "name": "오마이뉴스",
+    "index": "https://www.ohmynews.com/",
+    "link": "https://www\\.ohmynews\\.com/NWS_Web/View/at_pg\\.aspx\\?CNTN_CD=A\\d+"
+  },
+  {
+    "category": "news",
+    "name": "국민일보",
+    "index": "https://www.kmib.co.kr/",
+    "link": "https://www\\.kmib\\.co\\.kr/article/view\\.asp\\?arcid=\\d+"
+  },
+  {
+    "category": "docs",
+    "name": "파이썬 문서 2",
+    "url": "https://docs.python.org/ko/3/tutorial/controlflow.html"
+  },
+  {
+    "category": "shop",
+    "name": "쇼핑몰 카테고리",
+    "url": "https://andar.co.kr/product/list.html?cate_no=5704",
+    "facts": [
+      "에어웜 기모 맥시 와이드 레깅스",
+      "에어리핏 약기모 롱슬리브",
+      "올데이핏 브라 & 팬티"
+    ],
+    "tuned": true
+  },
+  {
+    "category": "jobs",
+    "name": "채용 (목록 링크)",
+    "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55137080&view_type=list",
+    "facts": [
+      "에스테틱 해외영업",
+      "바이오플러스는 2003년 설립",
+      "의료기기 치료재료 해외영업 경력자"
+    ],
+    "tuned": true
+  },
+  {
+    "category": "jobs",
+    "name": "채용 (SPA)",
+    "url": "https://careers.lg.com/apply/detail?id=1002445",
+    "tuned": true
+  },
+  {
+    "category": "wiki",
+    "name": "나무위키 서울",
+    "url": "https://namu.wiki/w/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C"
+  },
+  {
+    "category": "wiki",
+    "name": "위키백과 한글",
+    "url": "https://ko.wikipedia.org/wiki/%ED%95%9C%EA%B8%80"
+  },
+  {
+    "category": "news",
+    "name": "머니투데이",
+    "index": "https://www.mt.co.kr/",
+    "link": "https://www\\.mt\\.co\\.kr/[a-z]+/\\d{4}/\\d{2}/\\d{2}/\\d{10,}"
+  },
+  {
+    "category": "news",
+    "name": "서울경제",
+    "index": "https://www.sedaily.com/",
+    "link": "https://www\\.sedaily\\.com/(?:NewsView|article)/[A-Za-z0-9]+"
+  },
+  {
+    "category": "news",
+    "name": "아시아경제",
+    "index": "https://www.asiae.co.kr/",
+    "link": "https://www\\.asiae\\.co\\.kr/article/\\d{4}\\d+"
+  },
+  {
+    "category": "tech",
+    "name": "라인야후",
+    "index": "https://techblog.lycorp.co.jp/ko",
+    "link": "https://techblog\\.lycorp\\.co\\.jp/ko/[a-z0-9-]+"
+  },
+  {
+    "category": "docs",
+    "name": "파이썬 문서",
+    "url": "https://docs.python.org/ko/3/tutorial/introduction.html"
+  },
+  {
+    "category": "news",
+    "name": "한국일보",
+    "index": "https://www.hankookilbo.com/",
+    "link": "https://www\\.hankookilbo\\.com/[Nn]ews/[Rr]ead/A\\d+"
+  },
+  {
+    "category": "news",
+    "name": "세계일보",
+    "index": "https://www.segye.com/",
+    "link": "https://www\\.segye\\.com/newsView/\\d+"
+  },
+  {
+    "category": "news",
+    "name": "연합뉴스 경제",
+    "index": "https://www.yna.co.kr/economy/all",
+    "link": "https://www\\.yna\\.co\\.kr/view/AKR\\d+"
+  },
+  {
+    "category": "wiki",
+    "name": "위키백과 대한민국",
+    "url": "https://ko.wikipedia.org/wiki/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD"
+  },
+  {
+    "category": "wiki",
+    "name": "위키백과 이순신",
+    "url": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%88%9C%EC%8B%A0"
+  },
+  {
+    "category": "wiki",
+    "name": "나무위키 이순신",
+    "url": "https://namu.wiki/w/%EC%9D%B4%EC%88%9C%EC%8B%A0"
+  },
+  {
+    "category": "docs",
+    "name": "파이썬 문서 3",
+    "url": "https://docs.python.org/ko/3/tutorial/datastructures.html"
+  },
+  {
+    "category": "docs",
+    "name": "MDN 한국어 Array",
+    "url": "https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Array"
+  },
+  {
+    "category": "gov",
+    "name": "정책브리핑 2",
+    "index": "https://www.korea.kr/briefing/pressReleaseList.do",
+    "link": "https://www\\.korea\\.kr/briefing/pressReleaseView\\.do\\?newsId=\\d+"
+  },
+  {
+    "category": "wiki",
+    "name": "위키백과 부산",
+    "url": "https://ko.wikipedia.org/wiki/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C"
+  },
+  {
+    "category": "wiki",
+    "name": "위키백과 훈민정음",
+    "url": "https://ko.wikipedia.org/wiki/%ED%9B%88%EB%AF%BC%EC%A0%95%EC%9D%8C"
+  },
+  {
+    "category": "wiki",
+    "name": "위키백과 조선",
+    "url": "https://ko.wikipedia.org/wiki/%EC%A1%B0%EC%84%A0"
+  },
+  {
+    "category": "docs",
+    "name": "파이썬 문서 모듈",
+    "url": "https://docs.python.org/ko/3/tutorial/modules.html"
+  },
+  {
+    "category": "docs",
+    "name": "MDN 한국어 Promise",
+    "url": "https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Promise"
+  }
+]

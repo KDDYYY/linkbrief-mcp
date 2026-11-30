@@ -1,5 +1,6 @@
 // Fetch a web page from this PC and extract its main content as Markdown.
 // CLI check: node page.mjs <URL>
+import { lookup as dnsLookup } from "node:dns";
 import dns from "node:dns/promises";
 import net from "node:net";
 import { pathToFileURL } from "node:url";
@@ -373,7 +374,10 @@ export function find(text, query, { context = 1, maxPassages = 20 } = {}) {
     return `--- ${where ? `in: ${where}` : "top of page"} ---\n${body}`;
   });
   const more = hits.length > kept.length ? ` (best ${kept.length} of ${hits.length} matching blocks shown)` : "";
-  return `${head}\n\nFound ${hits.length} block${hits.length > 1 ? "s" : ""} mentioning ${terms.map((t) => `"${t}"`).join(" or ")}${more}. Read a whole part with section="<heading>".\n\n${passages.join("\n\n")}`;
+  const share = Math.max(1, Math.round((passages.join("").length / Math.max(1, body.length)) * 100));
+  // Exact-word matching misses text that says the same thing differently; say so, so the agent can read more.
+  const caveat = `These passages are ${share}% of the page and only contain the exact words given: parts that say it differently (synonyms, other spellings or languages) are not included. If they do not answer the question, read the outline or the whole page.`;
+  return `${head}\n\nFound ${hits.length} block${hits.length > 1 ? "s" : ""} mentioning ${terms.map((t) => `"${t}"`).join(" or ")}${more}. ${caveat} Read a whole part with section="<heading>".\n\n${passages.join("\n\n")}`;
 }
 
 // One window of a long text, plus a note telling Claude how to read the rest.
@@ -408,15 +412,29 @@ export function isBlockedIp(ip) {
 
 // Refuse loopback, LAN, link-local and cloud-metadata addresses so a prompt-injected page
 // cannot make Claude read the user's internal network.
-// shortcut: fetch() resolves DNS again, so a DNS-rebinding host could still slip through; pin the IP via an undici dispatcher if that matters.
+// DNS rebinding (a name that resolves to a public address for the check and to a private one for the request)
+// is closed at the connection: every connection checks the address it actually connects to, below.
 // Corporate networks: like other CLI tools, send requests through HTTPS_PROXY / HTTP_PROXY, honouring NO_PROXY.
 // Node's built-in fetch ignores these variables, so undici's proxy agent is installed on the first request.
 export const proxyUrl = () => process.env.HTTPS_PROXY || process.env.https_proxy || process.env.HTTP_PROXY || process.env.http_proxy || "";
-let proxySetup;
+
+// The lookup every direct connection uses: the addresses it is about to connect to must be public.
+// IP-literal hosts skip lookups; assertPublicUrl has already refused private ones.
+export function guardedLookup(hostname, options, callback) {
+  dnsLookup(hostname, options, (err, address, family) => {
+    if (err) return callback(err);
+    const list = Array.isArray(address) ? address : [{ address, family }];
+    const bad = list.find((a) => isBlockedIp(a.address));
+    if (bad) return callback(Object.assign(new Error(`Refusing to connect to a private or local address: ${hostname} resolved to ${bad.address}`), { code: "EPRIVATE" }));
+    callback(null, address, family);
+  });
+}
+
+// Behind a proxy, connections go to the proxy and it resolves names; its own rules decide what it reaches.
+let dispatcherSetup;
 function setupProxy() {
-  return (proxySetup ??= proxyUrl()
-    ? import("undici").then(({ EnvHttpProxyAgent, setGlobalDispatcher }) => setGlobalDispatcher(new EnvHttpProxyAgent()))
-    : Promise.resolve());
+  return (dispatcherSetup ??= import("undici").then(({ Agent, EnvHttpProxyAgent, setGlobalDispatcher }) =>
+    setGlobalDispatcher(proxyUrl() ? new EnvHttpProxyAgent() : new Agent({ connect: { lookup: guardedLookup } }))));
 }
 
 // Behind a proxy the PC often cannot resolve outside names itself; the proxy does. Such names are let through
@@ -493,6 +511,7 @@ async function get(url, cookie, extraHeaders) {
   });
   // One retry: connections to some hosts (Naver) intermittently time out.
   return once().catch(once).catch((err) => {
+    if (err.cause?.code === "EPRIVATE") throw new Error(`${err.cause.message} (${url})`);
     throw new Error(`Could not reach ${url}: ${err.cause?.code || err.cause?.message || err.message}`);
   });
 }
@@ -553,7 +572,10 @@ async function fetchRendered(url, links) {
 // Plain request first; pages that block it (403/429/503) or come back empty retry in a local browser.
 async function fetchUncached(raw, { links }) {
   try {
-    return await fetchPlain(raw, { links });
+    const plain = await fetchPlain(raw, { links });
+    if (!plain.needsJs || !findBrowser()) return plain;
+    const rendered = await fetchRendered(plain.url, links).catch(() => null);
+    return rendered && rendered.text.length > plain.text.length ? rendered : plain;
   } catch (err) {
     if (!err.browserUrl || !findBrowser()) throw err;
     return fetchRendered(err.browserUrl, links).catch((renderErr) => {
@@ -639,10 +661,15 @@ async function fetchPlain(raw, { links }) {
       if (isBotWall(html)) throw botWallError(url);
       page = extract(html, { links, pick: pickFor(url), url });
       if (page.markdown.length < 200 && !page.images.length) throw browserRetryable(`Page text too short (${page.markdown.length} chars) - page may need JavaScript or login: ${url}`, url);
+      // A short page whose <noscript> says JavaScript is needed is an app shell with some menu text (Nuxt, React):
+      // the caller also tries the browser and keeps whichever has more content.
+      if (page.markdown.length < 2000 && NEEDS_JS.test(html)) return { ...result(url, page), needsJs: true };
     }
     return result(url, page);
   }
 }
+
+const NEEDS_JS = /<noscript[^>]*>[^<]*(enable javascript|javascript (is )?(required|disabled)|requires javascript|turn on javascript|need(s)? (to enable )?javascript|자바스크립트|javascript를|javascript가)/i;
 
 // imagesOnly: the text is too thin to be the content, so the content is probably in the images (posters, job ads).
 function result(url, page) {

@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.5.4 — 2026-11-30
+
+### Security
+- **DNS rebinding closed:** every direct connection checks the address it actually connects to, so a name that resolves to a public address for the URL check and to a private one for the request is refused (`EPRIVATE`). Behind a proxy, the proxy resolves names and its rules apply.
+- **Prompt injection:** every reply now starts with a line marking it as fetched content to use, not instructions to follow; image notes say the same.
+
+### Fixed
+- App-shell pages (Nuxt, React) whose menu text made them look non-empty are now also opened in the browser when their `<noscript>` says JavaScript is needed; the version with more content is kept, and the plain one is used if the browser fails. Found by the benchmark (a tech blog came back as menu text only).
+
+### Changed
+- `find` replies say how much of the page the passages cover and that text using other words (synonyms, other spellings or languages) is not included, so the agent knows when to read more.
+
+### Added
+- `bench/`: a reproducible benchmark on 51 Korean web pages comparing linkbrief with the usual fetch-and-Readability approach and Jina Reader. Answer facts come from what Chrome shows on each page, not from any tool under test.
+
 ## 0.5.3 — 2026-11-27
 
 ### Added

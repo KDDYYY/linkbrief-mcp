@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.KDDYYY/linkbrief-mcp",
-  "description": "Read any link (web, PDF, Office, JS pages) as clean Markdown from your PC, ~95% fewer tokens.",
+  "description": "Read any link (web, PDF, Office, JS pages) as clean Markdown: the article, not the page.",
   "icons": [
     {
       "src": "https://raw.githubusercontent.com/KDDYYY/linkbrief-mcp/main/icon.png",
@@ -15,12 +15,12 @@
     "url": "https://github.com/KDDYYY/linkbrief-mcp",
     "source": "github"
   },
-  "version": "0.5.3",
+  "version": "0.5.4",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "linkbrief-mcp",
-      "version": "0.5.3",
+      "version": "0.5.4",
       "transport": {
         "type": "stdio"
       }

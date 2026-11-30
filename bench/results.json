@@ -1,0 +1,1621 @@
+{
+  "built": "2026-11-30",
+  "run": "2026-11-30T00:40:23.905Z",
+  "summary": [
+    {
+      "name": "linkbrief",
+      "recall": 0.9933333333333333,
+      "complete": 49,
+      "failed": 0,
+      "medianChars": 4261,
+      "totalChars": 649015,
+      "medianMs": 273
+    },
+    {
+      "name": "readability",
+      "recall": 0.84,
+      "complete": 38,
+      "failed": 3,
+      "medianChars": 5142,
+      "totalChars": 1325065,
+      "medianMs": 184
+    },
+    {
+      "name": "jina",
+      "recall": 0.8666666666666667,
+      "complete": 40,
+      "failed": 1,
+      "medianChars": 28100,
+      "totalChars": 2574406,
+      "medianMs": 686
+    }
+  ],
+  "unreachable": [
+    "매일경제",
+    "나무위키 김치",
+    "나무위키 한글",
+    "위키독스"
+  ],
+  "rows": [
+    {
+      "name": "네이버 블로그",
+      "category": "blog",
+      "url": "https://m.blog.naver.com/naverofficial/224491681766",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 5256,
+          "ms": 484
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 6452,
+          "ms": 280
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 6797,
+          "ms": 597
+        }
+      },
+      "rawChars": 117065
+    },
+    {
+      "name": "티스토리",
+      "category": "blog",
+      "url": "https://notice.tistory.com/2709",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 1770,
+          "ms": 99
+        },
+        "readability": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 1721,
+          "ms": 96
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 18605,
+          "ms": 783
+        }
+      },
+      "rawChars": 41998
+    },
+    {
+      "name": "벨로그",
+      "category": "blog",
+      "url": "https://velog.io/@velopert/veltrends-dev-review",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 16314,
+          "ms": 128
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 18242,
+          "ms": 78
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 18084,
+          "ms": 16176
+        }
+      },
+      "rawChars": 146671
+    },
+    {
+      "name": "브런치",
+      "category": "blog",
+      "url": "https://brunch.co.kr/@brunch/434",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 1387,
+          "ms": 299
+        },
+        "readability": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": 0,
+          "ms": 221,
+          "error": "fetch failed"
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2047,
+          "ms": 11213
+        }
+      },
+      "rawChars": null
+    },
+    {
+      "name": "네이버 뉴스",
+      "category": "news",
+      "url": "https://n.news.naver.com/article/022/0004178338",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 575,
+          "ms": 685
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 494,
+          "ms": 601
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 42094,
+          "ms": 519
+        }
+      },
+      "rawChars": 266973
+    },
+    {
+      "name": "다음 뉴스",
+      "category": "news",
+      "url": "https://v.daum.net/v/20261126154125458",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 3759,
+          "ms": 405
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 4647,
+          "ms": 295
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 4810,
+          "ms": 674
+        }
+      },
+      "rawChars": 88414
+    },
+    {
+      "name": "연합뉴스",
+      "category": "news",
+      "url": "https://www.yna.co.kr/view/AKR20261129054900004",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2862,
+          "ms": 175
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 3329,
+          "ms": 102
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 66232,
+          "ms": 595
+        }
+      },
+      "rawChars": 157261
+    },
+    {
+      "name": "한겨레",
+      "category": "news",
+      "url": "https://www.hani.co.kr/arti/society/rights/1289665.html",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 3932,
+          "ms": 39
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 4235,
+          "ms": 27
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 31440,
+          "ms": 590
+        }
+      },
+      "rawChars": 83068
+    },
+    {
+      "name": "경향신문",
+      "category": "news",
+      "url": "https://www.khan.co.kr/article/202611300600071",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 5666,
+          "ms": 150
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 6707,
+          "ms": 294
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 41903,
+          "ms": 730
+        }
+      },
+      "rawChars": 433193
+    },
+    {
+      "name": "중앙일보",
+      "category": "news",
+      "url": "https://www.joongang.co.kr/article/25483004",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2848,
+          "ms": 163
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 3091,
+          "ms": 102
+        },
+        "jina": {
+          "ok": true,
+          "found": 0,
+          "of": 3,
+          "chars": 412,
+          "ms": 310
+        }
+      },
+      "rawChars": 433345
+    },
+    {
+      "name": "동아일보",
+      "category": "news",
+      "url": "https://www.donga.com/news/Society/article/all/20261130/135111676/2",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 3176,
+          "ms": 221
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 3257,
+          "ms": 161
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 38001,
+          "ms": 10099
+        }
+      },
+      "rawChars": 234148
+    },
+    {
+      "name": "조선일보",
+      "category": "news",
+      "url": "https://www.chosun.com/special/announcement/2026/04/21/ZB3FWAUEIFAD3L5HVL4MJDFQUA/",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2176,
+          "ms": 5345
+        },
+        "readability": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": 0,
+          "ms": 107,
+          "error": "no article found"
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 28100,
+          "ms": 601
+        }
+      },
+      "rawChars": 104643
+    },
+    {
+      "name": "KBS",
+      "category": "news",
+      "url": "https://news.kbs.co.kr/news/pc/view/view.do?ncd=8725544",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 3074,
+          "ms": 102
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 999,
+          "ms": 75
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 30840,
+          "ms": 508
+        }
+      },
+      "rawChars": 270583
+    },
+    {
+      "name": "SBS",
+      "category": "news",
+      "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008869351",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 603,
+          "ms": 318
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 484,
+          "ms": 184
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 26932,
+          "ms": 3415
+        }
+      },
+      "rawChars": 108463
+    },
+    {
+      "name": "YTN",
+      "category": "news",
+      "url": "https://www.ytn.co.kr/_ln/0103_202611271247164055",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 1041,
+          "ms": 62
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 934,
+          "ms": 54
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 24468,
+          "ms": 6872
+        }
+      },
+      "rawChars": 43377
+    },
+    {
+      "name": "매일경제",
+      "category": "news",
+      "url": "https://www.mk.co.kr/news/realestate/11937136",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 0,
+          "of": 3,
+          "chars": 8319,
+          "ms": 200
+        },
+        "readability": {
+          "ok": true,
+          "found": 0,
+          "of": 3,
+          "chars": 9517,
+          "ms": 120
+        },
+        "jina": {
+          "ok": true,
+          "found": 0,
+          "of": 3,
+          "chars": 9590,
+          "ms": 471
+        }
+      },
+      "rawChars": 219745
+    },
+    {
+      "name": "전자신문",
+      "category": "news",
+      "url": "https://www.etnews.com/20261127000284",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 1858,
+          "ms": 56
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2253,
+          "ms": 57
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 24559,
+          "ms": 463
+        }
+      },
+      "rawChars": 49485
+    },
+    {
+      "name": "ZDNet Korea",
+      "category": "news",
+      "url": "https://zdnet.co.kr/view/?no=20261129143409",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 5698,
+          "ms": 119
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 5874,
+          "ms": 132
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 6078,
+          "ms": 608
+        }
+      },
+      "rawChars": 72510
+    },
+    {
+      "name": "블로터",
+      "category": "news",
+      "url": "https://www.bloter.net/news/articleView.html?idxno=679963",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 4217,
+          "ms": 36
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 4168,
+          "ms": 22
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 4313,
+          "ms": 567
+        }
+      },
+      "rawChars": 150268
+    },
+    {
+      "name": "뉴시스",
+      "category": "news",
+      "url": "https://www.newsis.com/view/NISX20261129_0003887837",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 1206,
+          "ms": 319
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 1369,
+          "ms": 217
+        },
+        "jina": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": 0,
+          "ms": 215,
+          "error": "HTTP 403: AbuseAlleviationError: Anonymous access to domain www.newsis.com blocked until S"
+        }
+      },
+      "rawChars": 144386
+    },
+    {
+      "name": "정책브리핑",
+      "category": "gov",
+      "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148976706",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 3502,
+          "ms": 602
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 4070,
+          "ms": 628
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 4291,
+          "ms": 282
+        }
+      },
+      "rawChars": 154717
+    },
+    {
+      "name": "나무위키 김치",
+      "category": "wiki",
+      "url": "https://namu.wiki/w/%EA%B9%80%EC%B9%98",
+      "results": {
+        "linkbrief": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": 0,
+          "ms": 1915,
+          "error": "This site shows a bot check (e.g. Cloudflare) instead of the page; linkbrief does not bypass it: https://namu.wiki/w/%EA"
+        },
+        "readability": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": 0,
+          "ms": 42,
+          "error": "HTTP 403"
+        },
+        "jina": {
+          "ok": true,
+          "found": 0,
+          "of": 3,
+          "chars": 452,
+          "ms": 2656
+        }
+      },
+      "rawChars": 5660
+    },
+    {
+      "name": "나무위키 한글",
+      "category": "wiki",
+      "url": "https://namu.wiki/w/%ED%95%9C%EA%B8%80",
+      "results": {
+        "linkbrief": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": 0,
+          "ms": 1933,
+          "error": "This site shows a bot check (e.g. Cloudflare) instead of the page; linkbrief does not bypass it: https://namu.wiki/w/%ED"
+        },
+        "readability": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": 0,
+          "ms": 41,
+          "error": "HTTP 403"
+        },
+        "jina": {
+          "ok": true,
+          "found": 0,
+          "of": 3,
+          "chars": 452,
+          "ms": 2774
+        }
+      },
+      "rawChars": 5660
+    },
+    {
+      "name": "위키백과 김치",
+      "category": "wiki",
+      "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%B9%98",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 11449,
+          "ms": 292
+        },
+        "readability": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 41427,
+          "ms": 197
+        },
+        "jina": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 54397,
+          "ms": 654
+        }
+      },
+      "rawChars": 294224
+    },
+    {
+      "name": "위키백과 서울",
+      "category": "wiki",
+      "url": "https://ko.wikipedia.org/wiki/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 121390,
+          "ms": 1786
+        },
+        "readability": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 271187,
+          "ms": 1054
+        },
+        "jina": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 509337,
+          "ms": 4007
+        }
+      },
+      "rawChars": 2326519
+    },
+    {
+      "name": "위키백과 세종",
+      "category": "wiki",
+      "url": "https://ko.wikipedia.org/wiki/%EC%84%B8%EC%A2%85",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 35510,
+          "ms": 1055
+        },
+        "readability": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 77286,
+          "ms": 629
+        },
+        "jina": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 106052,
+          "ms": 728
+        }
+      },
+      "rawChars": 568371
+    },
+    {
+      "name": "MDN 한국어",
+      "category": "docs",
+      "url": "https://developer.mozilla.org/ko/docs/Web/JavaScript/Guide/Introduction",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 6123,
+          "ms": 213
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 7657,
+          "ms": 156
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 75201,
+          "ms": 391
+        }
+      },
+      "rawChars": 223742
+    },
+    {
+      "name": "위키독스",
+      "category": "docs",
+      "url": "https://wikidocs.net/4319",
+      "results": {
+        "linkbrief": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": 0,
+          "ms": 4687,
+          "error": "This site shows a bot check (e.g. Cloudflare) instead of the page; linkbrief does not bypass it: https://wikidocs.net/43"
+        },
+        "readability": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": 0,
+          "ms": 79,
+          "error": "HTTP 403"
+        },
+        "jina": {
+          "ok": true,
+          "found": 0,
+          "of": 3,
+          "chars": 448,
+          "ms": 1911
+        }
+      },
+      "rawChars": 5681
+    },
+    {
+      "name": "우아한형제들",
+      "category": "tech",
+      "url": "https://techblog.woowahan.com/21584/",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2495,
+          "ms": 749
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2971,
+          "ms": 694
+        },
+        "jina": {
+          "ok": true,
+          "found": 0,
+          "of": 3,
+          "chars": 182,
+          "ms": 4221
+        }
+      },
+      "rawChars": 71406
+    },
+    {
+      "name": "카카오",
+      "category": "tech",
+      "url": "https://tech.kakao.com/posts/850",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2142,
+          "ms": 2961
+        },
+        "readability": {
+          "ok": true,
+          "found": 0,
+          "of": 3,
+          "chars": 163,
+          "ms": 90
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2429,
+          "ms": 819
+        }
+      },
+      "rawChars": 48192,
+      "tuned": true
+    },
+    {
+      "name": "컬리",
+      "category": "tech",
+      "url": "https://helloworld.kurly.com/blog/web-e2e-coverage-map",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 12413,
+          "ms": 95
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 12659,
+          "ms": 38
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 13178,
+          "ms": 332
+        }
+      },
+      "rawChars": 38409
+    },
+    {
+      "name": "루리웹",
+      "category": "community",
+      "url": "https://bbs.ruliweb.com/news/board/1001/read/2367257",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 1003,
+          "ms": 273
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 1457,
+          "ms": 174
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 31945,
+          "ms": 7568
+        }
+      },
+      "rawChars": 253396
+    },
+    {
+      "name": "노컷뉴스",
+      "category": "news",
+      "url": "https://www.nocutnews.co.kr/news/6613989",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 3084,
+          "ms": 50
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 3591,
+          "ms": 66
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 36287,
+          "ms": 659
+        }
+      },
+      "rawChars": 68421
+    },
+    {
+      "name": "오마이뉴스",
+      "category": "news",
+      "url": "https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003289017",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 6794,
+          "ms": 191
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 7638,
+          "ms": 194
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 7934,
+          "ms": 641
+        }
+      },
+      "rawChars": 126300
+    },
+    {
+      "name": "파이썬 문서 2",
+      "category": "docs",
+      "url": "https://docs.python.org/ko/3/tutorial/controlflow.html",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 27496,
+          "ms": 573
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 31909,
+          "ms": 392
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 34391,
+          "ms": 381
+        }
+      },
+      "rawChars": 134145
+    },
+    {
+      "name": "쇼핑몰 카테고리",
+      "category": "shop",
+      "url": "https://andar.co.kr/product/list.html?cate_no=5704",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 4261,
+          "ms": 312
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 35271,
+          "ms": 572
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 75140,
+          "ms": 694
+        }
+      },
+      "rawChars": 598000,
+      "tuned": true
+    },
+    {
+      "name": "채용 (목록 링크)",
+      "category": "jobs",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55137080&view_type=list",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 14226,
+          "ms": 1234
+        },
+        "readability": {
+          "ok": true,
+          "found": 0,
+          "of": 3,
+          "chars": 482,
+          "ms": 463
+        },
+        "jina": {
+          "ok": true,
+          "found": 0,
+          "of": 3,
+          "chars": 14253,
+          "ms": 686
+        }
+      },
+      "rawChars": 456293,
+      "tuned": true
+    },
+    {
+      "name": "채용 (SPA)",
+      "category": "jobs",
+      "url": "https://careers.lg.com/apply/detail?id=1002445",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 3841,
+          "ms": 2886
+        },
+        "readability": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": 0,
+          "ms": 22,
+          "error": "no article found"
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 4973,
+          "ms": 422
+        }
+      },
+      "rawChars": 2043,
+      "tuned": true
+    },
+    {
+      "name": "위키백과 한글",
+      "category": "wiki",
+      "url": "https://ko.wikipedia.org/wiki/%ED%95%9C%EA%B8%80",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 39437,
+          "ms": 1200
+        },
+        "readability": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 69302,
+          "ms": 531
+        },
+        "jina": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 92181,
+          "ms": 858
+        }
+      },
+      "rawChars": 467359
+    },
+    {
+      "name": "머니투데이",
+      "category": "news",
+      "url": "https://www.mt.co.kr/finance/2026/11/30/2026112919430376788",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2013,
+          "ms": 117
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2162,
+          "ms": 90
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 20920,
+          "ms": 342
+        }
+      },
+      "rawChars": 76574
+    },
+    {
+      "name": "서울경제",
+      "category": "news",
+      "url": "https://www.sedaily.com/article/20120353",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2469,
+          "ms": 187
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2770,
+          "ms": 221
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 34019,
+          "ms": 752
+        }
+      },
+      "rawChars": 127325
+    },
+    {
+      "name": "아시아경제",
+      "category": "news",
+      "url": "https://www.asiae.co.kr/article/2026112515162403700",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 4355,
+          "ms": 331
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 5142,
+          "ms": 164
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 46029,
+          "ms": 17849
+        }
+      },
+      "rawChars": 156550
+    },
+    {
+      "name": "파이썬 문서",
+      "category": "docs",
+      "url": "https://docs.python.org/ko/3/tutorial/introduction.html",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 12230,
+          "ms": 238
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 13553,
+          "ms": 148
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 14093,
+          "ms": 313
+        }
+      },
+      "rawChars": 68587
+    },
+    {
+      "name": "세계일보",
+      "category": "news",
+      "url": "https://www.segye.com/newsView/20261129510697",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2902,
+          "ms": 95
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 3214,
+          "ms": 92
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 24656,
+          "ms": 417
+        }
+      },
+      "rawChars": 101688
+    },
+    {
+      "name": "연합뉴스 경제",
+      "category": "news",
+      "url": "https://www.yna.co.kr/view/AKR20261130034500063",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 1011,
+          "ms": 216
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 1186,
+          "ms": 174
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 61745,
+          "ms": 13690
+        }
+      },
+      "rawChars": 149209
+    },
+    {
+      "name": "위키백과 대한민국",
+      "category": "wiki",
+      "url": "https://ko.wikipedia.org/wiki/%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 68607,
+          "ms": 2017
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 187783,
+          "ms": 870
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 274679,
+          "ms": 1801
+        }
+      },
+      "rawChars": 1275984
+    },
+    {
+      "name": "위키백과 이순신",
+      "category": "wiki",
+      "url": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%88%9C%EC%8B%A0",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 34318,
+          "ms": 537
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 87051,
+          "ms": 350
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 115706,
+          "ms": 779
+        }
+      },
+      "rawChars": 385999
+    },
+    {
+      "name": "파이썬 문서 3",
+      "category": "docs",
+      "url": "https://docs.python.org/ko/3/tutorial/datastructures.html",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 20046,
+          "ms": 250
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 22558,
+          "ms": 213
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 24073,
+          "ms": 362
+        }
+      },
+      "rawChars": 107153
+    },
+    {
+      "name": "MDN 한국어 Array",
+      "category": "docs",
+      "url": "https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Array",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 21488,
+          "ms": 217
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 37402,
+          "ms": 188
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 43222,
+          "ms": 419
+        }
+      },
+      "rawChars": 238533
+    },
+    {
+      "name": "위키백과 부산",
+      "category": "wiki",
+      "url": "https://ko.wikipedia.org/wiki/%EB%B6%80%EC%82%B0%EA%B4%91%EC%97%AD%EC%8B%9C",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 36987,
+          "ms": 1970
+        },
+        "readability": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 167308,
+          "ms": 901
+        },
+        "jina": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 225130,
+          "ms": 1572
+        }
+      },
+      "rawChars": 919744
+    },
+    {
+      "name": "위키백과 훈민정음",
+      "category": "wiki",
+      "url": "https://ko.wikipedia.org/wiki/%ED%9B%88%EB%AF%BC%EC%A0%95%EC%9D%8C",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 14129,
+          "ms": 392
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 27096,
+          "ms": 274
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 37687,
+          "ms": 2181
+        }
+      },
+      "rawChars": 287267
+    },
+    {
+      "name": "위키백과 조선",
+      "category": "wiki",
+      "url": "https://ko.wikipedia.org/wiki/%EC%A1%B0%EC%84%A0",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 35327,
+          "ms": 1079
+        },
+        "readability": {
+          "ok": true,
+          "found": 0,
+          "of": 3,
+          "chars": 94437,
+          "ms": 693
+        },
+        "jina": {
+          "ok": true,
+          "found": 0,
+          "of": 3,
+          "chars": 139139,
+          "ms": 2509
+        }
+      },
+      "rawChars": 611514
+    },
+    {
+      "name": "파이썬 문서 모듈",
+      "category": "docs",
+      "url": "https://docs.python.org/ko/3/tutorial/modules.html",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 16148,
+          "ms": 176
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 18682,
+          "ms": 124
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 19834,
+          "ms": 2848
+        }
+      },
+      "rawChars": 66628
+    },
+    {
+      "name": "MDN 한국어 Promise",
+      "category": "docs",
+      "url": "https://developer.mozilla.org/ko/docs/Web/JavaScript/Reference/Global_Objects/Promise",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 14401,
+          "ms": 151
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 19395,
+          "ms": 141
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 15588,
+          "ms": 3199
+        }
+      },
+      "rawChars": 202918
+    }
+  ]
+}
