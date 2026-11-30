@@ -269,6 +269,14 @@ delete process.env.LINKBRIEF_ROBOTS;
     return { err: !!r.isError, text: r.content[0].text };
   };
   assert.deepEqual((await client.listTools()).tools.map((t) => t.name), ["fetch_page", "fetch_pages", "fetch_site"]);
+  for (const t of (await client.listTools()).tools) {
+    assert.ok(t.title, `${t.name} has a display title`);
+    assert.deepEqual(t.annotations, { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true }, `${t.name} is marked read-only`);
+  }
+  // Slash commands (MCP prompts) that turn into ready-made requests using the tools.
+  assert.deepEqual((await client.listPrompts()).prompts.map((p) => p.name), ["summarize", "read-notice", "compare", "ask-page"]);
+  const notice = await client.getPrompt({ name: "read-notice", arguments: { url: "https://gov.example/notice/1" } });
+  assert.match(notice.messages[0].content.text, /^Read https:\/\/gov\.example\/notice\/1 with linkbrief's fetch_page and attachments=true\./);
   assert.match(client.getServerVersion().icons[0].src, /^data:image\/png;base64,iVBORw0KGgo/);
 
   let r = await call("fetch_page", { url: `${base}/long`, outline: true });
