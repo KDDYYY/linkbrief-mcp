@@ -546,6 +546,19 @@ const makeHwp = (paragraphs, { flags = 1 } = {}) => {
   assert.equal(sizes(1000, 9000, 4, { maxTiles: 2 }).length, 2);
 }
 
+// News "AI summary" panels are not the article, by name or by their heading; editors' summaries stay
+{
+  const story = "정부가 도심 주택 공급난을 해소하기 위해 규제 완화 카드를 꺼내들었다. ".repeat(6);
+  const ai = "AI가 정리한 내용입니다. 이 정책은 주택 공급을 늘리기 위한 것으로 보여요. ".repeat(12);
+  const page = (panel) => `<html><body><article><h1>기사</h1><div class="news_cnt"><p>${story}</p></div>${panel}<div class="summary"><p>에디터 요약: 규제 완화.</p></div></article></body></html>`;
+  for (const panel of [`<div id="panelAi"><p>${ai}</p></div>`, `<section class="ai_explain_body"><p>${ai}</p></section>`, `<div class="box-x"><div class="ttl">AI 요약</div><p>${ai}</p></div>`]) {
+    const md = extract(page(panel)).markdown;
+    assert.match(md, /도심 주택 공급난/, panel);
+    assert.doesNotMatch(md, /AI가 정리한/, panel);
+    assert.match(md, /에디터 요약/, "a plain summary is kept");
+  }
+}
+
 // Related links: series previous/next from labels, rel=next, script links, see-also lists; no false "다음"
 {
   const page = `<html><body><a href="https://www.daum.net/">다음</a><nav><a href="/list?page=2">다음 ▶</a></nav><article><h1>불사조 기사단</h1>

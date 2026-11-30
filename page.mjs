@@ -104,7 +104,27 @@ function labelLinks(document) {
 // news front pages hide real headlines that way in tab panels a reader can open.
 function dropHidden(document) {
   for (const el of document.querySelectorAll("[hidden], .displaynone")) el.remove();
+  dropAiPanels(document);
   return document;
+}
+
+// News sites add machine-written "AI summary / AI commentary" panels beside the article. They are longer and more
+// paragraph-like than the story, so extractors take them for it (every tool tested did). Removed by name (id or
+// class naming an AI panel) or by heading (a label reading just "AI 요약" / "AI summary"): the nearest container
+// around that label goes. A plain "summary" is not enough: editors write summaries too.
+const AI_PANEL_NAME = /(^|[\s_-])ai[-_]?(summary|summ|explain|explanation|commentary|brief|tabs?|panel|digest|answer)([\s_-]|$)|(panel|tab|box|area|wrap)[-_]?ai([\s_-]|$)/i;
+const AI_PANEL_LABEL = /^(ai ?(요약|해설|정리|브리핑)|ai[- ]?(summary|generated summary|overview|commentary))$/i;
+const PANEL_CONTAINER = /panel|tab|box|wrap|area|summary|section|layer|cont/i;
+function dropAiPanels(document) {
+  for (const el of document.querySelectorAll("[id], [class]")) {
+    if (el.isConnected !== false && AI_PANEL_NAME.test(`${el.id} ${el.getAttribute("class") || ""}`)) el.remove();
+  }
+  for (const el of [...document.querySelectorAll("h2, h3, h4, strong, span, div, p")]) {
+    if (el.children.length || !AI_PANEL_LABEL.test(el.textContent.trim())) continue;
+    let box = el.parentElement;
+    for (let i = 0; box && i < 4 && !PANEL_CONTAINER.test(`${box.id} ${box.getAttribute("class") || ""}`); i++) box = box.parentElement;
+    if (box && box !== document.body && box.tagName !== "MAIN" && box.tagName !== "ARTICLE") box.remove();
+  }
 }
 
 const prepare = (html) => dropHidden(labelLinks(inlineFrames(unwrapMediaWikiHeadings(parseHTML(html).document))));
