@@ -15,6 +15,22 @@
 - **AI opt-out respected (default):** a page whose site asks the assistant in use not to read it for users (robots.txt naming `Claude-User`, `ChatGPT-User` or `Perplexity-User`; `noai` in the robots meta tag or `X-Robots-Tag`) is refused with the reason. The assistant comes from the MCP client's name (Claude, Codex, Perplexity; unknown clients: all three). Generic `*` crawler rules are not applied to a link a person opens. `LINKBRIEF_AI_OPT_OUT=note` reads and says so, `ignore` skips the check.
 - **Install buttons:** one-click install for Cursor and VS Code in the README, and a Korean demo image made from real output.
 
+- **Tables in Hangul documents:** .hwp and .hwpx tables (schedules, fee tables, eligibility grids) become Markdown tables, merged cells included; one-column layout boxes stay paragraphs. The .hwp and .hwpx copies of the same document give the same text.
+- **Comments:** `comments=true` (CLI `--comments`) adds the comments under a post or article, rendered in the local browser when they load with JavaScript. Up to 30 / 4,000 characters, marked as users' opinions, deleted and blocked placeholders left out. Pages with comments mention them in one line.
+- **Changes since last read:** `changes=true` (CLI `--changes`) returns only the lines added and removed since the last such read; lines where only numbers moved (view counts, times, prices) are grouped apart. The page text is kept in the user's cache folder only when asked (at most 200 pages; `LINKBRIEF_SNAPSHOT_DIR` to move it or `off`).
+- **Naver search:** a `search_naver` tool for blogs, news, cafe posts, 지식iN, web and documents through Naver's official Open API, offered only when `NAVER_CLIENT_ID` and `NAVER_CLIENT_SECRET` are set.
+- **Slash commands:** MCP prompts `summarize`, `read-notice`, `compare` and `ask-page` show up in clients such as Claude Code.
+- **Read-only hints:** every tool has a title and is marked read-only, non-destructive and idempotent.
+- **Weekly live check:** `.github/workflows/live.yml` reads the live-check sites every Monday, writes a table to the job summary and fails below 80%. Sites that opt out of AI are counted apart.
+
+### Changed
+- **Faster start:** the reading code loads on the first call, so the server answers the client's handshake in about 0.5 s instead of 1.5–1.8 s.
+- **Faster JavaScript pages:** one headless browser is kept for a minute after use, with a new isolated browsing context for each page; pages after the first take about 1 s instead of 3.5–5 s.
+- **Polite to sites:** at most two requests to one site at a time, however many links are sent at once.
+- **News "AI summary" panels** placed above the article are dropped before the article is chosen, so the article is read instead of the summary.
+- Compressed parts of .docx/.xlsx/.pptx/.hwpx/.hwp files are decompressed with a real 60 MB cap while streaming, so a file that lies about its sizes cannot use up memory.
+- YouTube transcripts stay unsupported: YouTube's terms do not allow automated access to the service.
+
 ### Fixed
 - A short page with attachments is no longer rejected as "page text too short".
 - Page furniture inside the extracted area is dropped: navigation and breadcrumbs, share buttons, short screen-reader-only labels and tooltips, and list items left empty by icon-only buttons.

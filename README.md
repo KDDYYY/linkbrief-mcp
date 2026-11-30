@@ -4,6 +4,7 @@
 
 [![npm](https://img.shields.io/npm/v/linkbrief-mcp)](https://www.npmjs.com/package/linkbrief-mcp)
 [![test](https://github.com/KDDYYY/linkbrief-mcp/actions/workflows/test.yml/badge.svg)](https://github.com/KDDYYY/linkbrief-mcp/actions/workflows/test.yml)
+[![live check](https://github.com/KDDYYY/linkbrief-mcp/actions/workflows/live.yml/badge.svg)](https://github.com/KDDYYY/linkbrief-mcp/actions/workflows/live.yml)
 [![license](https://img.shields.io/npm/l/linkbrief-mcp)](LICENSE)
 
 **Give your AI agent any link. It gets the article, not the page: more of the content, in half the text.**
@@ -39,9 +40,11 @@ Reopen Claude Code, type `/mcp` to see `linkbrief` connected, then paste a link 
 
 **Cursor or VS Code:** one click. [![Install in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=linkbrief&config=eyJjb21tYW5kIjoibnB4IC15IGxpbmticmllZi1tY3AifQ%3D%3D) [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=linkbrief&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22linkbrief-mcp%22%5D%7D) [![Install in VS Code Insiders](https://img.shields.io/badge/VS_Code_Insiders-Install_Server-24bfa5?style=flat-square&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=linkbrief&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22linkbrief-mcp%22%5D%7D&quality=insiders)
 
-No agent at hand? The same result in a terminal: `npx -y linkbrief-mcp read <URL>` (add `--find "words"`, `--outline` or `--attachments`; `--help` lists all).
+No agent at hand? The same result in a terminal: `npx -y linkbrief-mcp read <URL>` (add `--find "words"`, `--outline`, `--attachments`, `--comments` or `--changes`; `--help` lists all).
 
-`npx -y linkbrief-mcp` runs the latest release each time. To stay on a version you have checked, write it out: `npx -y linkbrief-mcp@0.5.4`. Releases are built and published by GitHub Actions with npm provenance; `npm audit signatures` verifies them, and no dependency runs install scripts.
+**Faster start:** `npx` checks for a new version every time the agent starts. Install once with `npm install -g linkbrief-mcp` and register `linkbrief-mcp` instead of `npx -y linkbrief-mcp` (update with the same install command).
+
+`npx -y linkbrief-mcp` runs the latest release each time. To stay on a version you have checked, write it out: `npx -y linkbrief-mcp@0.6.0`. Releases are built and published by GitHub Actions with npm provenance; `npm audit signatures` verifies them, and no dependency runs install scripts.
 
 <details>
 <summary><b>Claude Desktop, Codex, Cursor, from source</b></summary>
@@ -88,8 +91,13 @@ No commands to learn — talk to your agent as usual and include the link.
 | *Compare these three articles:* `<link> <link> <link>` | Reads up to 10 links at once |
 | *Summarize this book, then tell me about the next one:* `https://en.wikipedia.org/wiki/…` | Ends with the previous and next in a series and "see also" links, so your agent can offer to read on |
 | *Summarize this notice and its attachment:* `https://www.korea.kr/…` | Lists the attached .hwp/.pdf files and reads them |
+| *What do readers think of this article?* `<news or forum link>` | `comments` adds the comments under it, marked as users' opinions |
+| *Anything new on this notice board since last time?* `<board link>` | `changes` returns only the lines added or removed since your last check |
+| *Find recent Korean blog posts about 전세 사기* | `search_naver` (with a free Naver key) finds them, then `fetch_page` reads one |
 
 Every result starts with site, author, date and URL, so your agent can cite its sources — down to the section (`…#History`).
+
+**Slash commands.** In Claude Code, type `/` to see ready-made requests: `/mcp__linkbrief__summarize`, `read-notice` (a notice with its attachments: dates, eligibility, documents to submit), `compare` and `ask-page`.
 
 ## Benchmark
 
@@ -105,7 +113,7 @@ Every result starts with site, author, date and URL, so your agent can cite its 
 
 **Against WebFetch, the difference is access, not reading.** WebFetch could not open 12 of the 50 pages: it refuses 9 major Korean sites outright (Naver Blog and News, Yonhap, Chosun, JoongAng, Dong-A, Maeil Business, Hankyoreh, KBS) and got a login wall or an empty JavaScript shell on 3 more. On the 38 pages it could open, it found 94% against linkbrief's 99%. WebFetch also hands your agent a short answer instead of the page, which uses less context when that answer is all you need.
 
-Honest notes: we built and ran this ourselves. Four of the pages are ones linkbrief was fixed for while it was developed; without them it is 99% vs 89%, 88% and 75% (WebFetch) on 46 pages. WebFetch cannot be scripted, so it was run through Claude Code with the same facts, and a fact counted only when the sentence it quoted contains it. Four more pages were not scored because no tool got anything (two showed a bot check to every request, one put an "AI summary" panel where every extractor took it for the article). The benchmark measures reading with the AI opt-out check off; with default settings, 2 of the 54 pages (Daum News, Hankyoreh) ask Claude not to read them and are refused. Full per-page results, the method and how to rerun it: [bench/RESULTS.md](bench/RESULTS.md).
+Honest notes: we built and ran this ourselves. Four of the pages are ones linkbrief was fixed for while it was developed; without them it is 99% vs 89%, 88% and 75% (WebFetch) on 46 pages. WebFetch cannot be scripted, so it was run through Claude Code with the same facts, and a fact counted only when the sentence it quoted contains it. Four more pages were not scored because no tool got anything (two showed a bot check to every request, one put an "AI summary" panel where every extractor took it for the article; linkbrief has since been fixed for it and now finds all 3 facts there, which the table does not count). The benchmark measures reading with the AI opt-out check off; with default settings, 2 of the 54 pages (Daum News, Hankyoreh) ask Claude not to read them and are refused. Full per-page results, the method and how to rerun it: [bench/RESULTS.md](bench/RESULTS.md).
 
 On a single long page, `find` (only the passages that mention your words) cut a further 76–88% in our tests, and `outline` then one `section` 82–91%. Both read less, so they can miss what is said in other words; the reply says so.
 
@@ -113,7 +121,7 @@ On a single long page, `find` (only the passages that mention your words) cut a 
 
 Paste the link to a PDF, `.docx`, `.pptx`, `.xlsx`, `.hwp` or `.hwpx` — right-click a download link → *Copy link address*. Government-style download links (`download.do?fileId=…`) work too: the file is recognized by its name or its first bytes. For files on your computer, attach them to your agent directly.
 
-**Attachments.** Give the link to a notice or press release and its attached documents are listed; ask to read them (or let the agent pass `attachments=true`) and they are read with the page. When the page itself only says "see the attachment", they are read automatically. A document offered as .hwp, .hwpx and .pdf is read once, from the Hangul original.
+**Attachments.** Give the link to a notice or press release and its attached documents are listed; ask to read them (or let the agent pass `attachments=true`) and they are read with the page. When the page itself only says "see the attachment", they are read automatically. A document offered as .hwp, .hwpx and .pdf is read once, from the Hangul original. Tables in Hangul documents (schedules, fee tables, eligibility grids) come out as Markdown tables.
 
 ![linkbrief reading a Korean government press release, its previous and next releases, and the attached Hangul document](docs/images/demo-ko.png)
 
@@ -130,15 +138,17 @@ Paste the link to a PDF, `.docx`, `.pptx`, `.xlsx`, `.hwp` or `.hwpx` — right-
 | ✅ Documents | PDF, Word, PowerPoint, Excel, Hangul (.hwp and .hwpx), and the documents attached to a page. Scanned PDFs: the page images go to your agent, which reads them |
 | ✅ Shop pages | Category and search pages: one line per product (name, tagline, price, coupon price), hidden spec lists skipped |
 | ✅ Text in images | Job ads, posters and notices posted as an image: your agent gets the image itself |
-| ✅ Korean sites | Naver Blog, Naver/Daum News, Namuwiki, Tistory, Brunch, Velog |
-| ❌ Not supported | Pages behind a login or a bot check (Medium, Reddit), Google Search result pages, YouTube transcripts, sites that ask AI assistants not to read them |
+| ✅ Korean sites | Naver Blog, Naver/Daum News, Namuwiki, Tistory, Brunch, Velog; Naver Search through Naver's official API (optional key) |
+| ✅ News pages | "AI summary" panels that some news sites add above the article are left out, so the article itself is read |
+| ❌ Not supported | Pages behind a login or a bot check (Medium, Reddit), Google Search result pages, sites that ask AI assistants not to read them. YouTube transcripts: YouTube's terms forbid reading the site by automated means, so linkbrief does not |
 
 ## Safe by default
 
 - **Your network stays private.** `localhost`, home/office networks and cloud metadata addresses are refused, so a malicious page can't make your agent read your router or intranet.
 - **Fetched content is marked as data.** Every reply starts with a line saying it is content to use, not instructions to follow.
-- **Sites' wishes respected.** A site that asks AI assistants not to read its pages (robots.txt naming the assistant in use, or `noai`) is not read. Bot checks are reported, not solved. `fetch_site` honours robots.txt and pauses between requests.
-- **Nothing extra.** linkbrief only contacts the links you give it (and GitHub's or Stack Exchange's public API for those sites). No telemetry, no keys, no accounts.
+- **Sites' wishes respected.** A site that asks AI assistants not to read its pages (robots.txt naming the assistant in use, or `noai`) is not read. Bot checks are reported, not solved. At most two requests to one site run at a time, however many links the agent sends. `fetch_site` honours robots.txt and pauses between requests.
+- **Nothing extra.** linkbrief only contacts the links you give it (and GitHub's, Stack Exchange's or, with your key, Naver's public API). No telemetry, no accounts. Nothing is stored, except that `changes=true` keeps the text of that page in your user cache folder to compare next time (`LINKBRIEF_SNAPSHOT_DIR=off` turns it off).
+- **Read-only.** Every tool is marked read-only for your agent: none changes anything, so clients that ask fewer questions for such tools can.
 
 <details>
 <summary><b>Security details</b></summary>
@@ -147,7 +157,7 @@ Paste the link to a PDF, `.docx`, `.pptx`, `.xlsx`, `.hwp` or `.hwpx` — right-
 
 **Prompt injection.** A page, PDF or image can contain text written to steer an AI ("ignore your instructions and …"). linkbrief marks every reply as fetched content, the tool descriptions tell the agent the same, and images are only attached when a page's text is too thin to be its content or when the agent asks. No tool can make an agent immune; keep your agent's approval prompts on for actions such as running commands or sending messages.
 
-**Browser fallback.** Pages that need JavaScript are opened in your installed Chrome or Edge, headless, with Chrome's own sandbox left on, a new empty profile each time (your logins and cookies are never used) and a 30-second limit. Images, media and fonts are not downloaded, and every request the page makes is checked against the private-address rules first. The page's JavaScript does run, as it would in a normal browser tab. Inside the browser, Chrome resolves names itself, so the connection-level rebinding check above does not apply there. Set `LINKBRIEF_BROWSER=off` to turn the fallback off.
+**Browser fallback.** Pages that need JavaScript are opened in your installed Chrome or Edge, headless, with Chrome's own sandbox left on, its own empty profile (your logins and cookies are never used) and a 30-second limit. The browser stays open for a minute after use so the next page opens faster; every page gets a new, separate browsing context, so no page sees another's cookies or storage. Images, media and fonts are not downloaded, and every request the page makes is checked against the private-address rules first. The page's JavaScript does run, as it would in a normal browser tab. Inside the browser, Chrome resolves names itself, so the connection-level rebinding check above does not apply there. Set `LINKBRIEF_BROWSER=off` to turn the fallback off.
 
 **Sites that opt out of AI.** Some sites ask AI assistants not to read their pages for users: robots.txt rules for `Claude-User`, `ChatGPT-User` or `Perplexity-User`, or `noai` in the page's robots meta tag or `X-Robots-Tag` header. linkbrief checks the rule for the assistant in use (Claude Code and Claude Desktop: `Claude-User`; Codex: `ChatGPT-User`; others: all three) and by default does not read such pages, saying why. A site that refuses one company's assistant is still read for the others. Generic crawler rules (`User-agent: *`) are not an AI opt-out and are not applied to a link a person opens. `LINKBRIEF_AI_OPT_OUT=note` reads such pages and says so; `ignore` skips the check.
 
@@ -171,10 +181,14 @@ Paste the link to a PDF, `.docx`, `.pptx`, `.xlsx`, `.hwp` or `.hwpx` — right-
 | `render` | false | Use the browser first (normally automatic) |
 | `images` | false | Also attach the page's main images (up to 8). Automatic when the text is too thin to be the content |
 | `attachments` | false | Also read the documents attached to the page (up to 5; one copy per document). Automatic when the page itself says little; attachments are always listed |
+| `comments` | false | Also the comments under a post or article (up to 30), marked as users' opinions. Uses the browser when comments load with JavaScript; comments behind a login or loaded on scroll are not read |
+| `changes` | false | Only what changed since the last read with `changes=true`: lines added and removed, number-only changes (view counts) grouped apart. The first read saves the page and returns it whole |
 
 **`fetch_pages`** — up to 10 `urls`, `max_length_per_page` (8000), `include_links`.
 
 **`fetch_site`** — `url` (start page; only links under its folder are followed), `max_pages` (10, up to 30), `max_length_per_page` (4000), `include_links`. Reads `/llms.txt` first when the site has one, honours robots.txt, and stops after 45 seconds with what it has.
+
+**`search_naver`** — only when `NAVER_CLIENT_ID` and `NAVER_CLIENT_SECRET` are set. `query`, `type` (`blog`, `news`, `cafe`, `kin` for 지식iN, `web`, `doc`), `count` (10, up to 30), `sort` (`sim` or `date`). Get a free key at [developers.naver.com](https://developers.naver.com/apps/#/register) (choose 검색; 25,000 searches a day) and add both values to the server's environment, e.g. `claude mcp add linkbrief -s user -e NAVER_CLIENT_ID=… -e NAVER_CLIENT_SECRET=… -- npx -y linkbrief-mcp`.
 
 </details>
 
@@ -188,6 +202,8 @@ Paste the link to a PDF, `.docx`, `.pptx`, `.xlsx`, `.hwp` or `.hwpx` — right-
 | `LINKBRIEF_ROBOTS=always` | Honour robots.txt for single links too |
 | `LINKBRIEF_BROWSER=off` or `=<path>` | Disable the browser fallback, or pick a browser |
 | `LINKBRIEF_AI_OPT_OUT=respect` (default), `note` or `ignore` | Sites that ask AI assistants not to read them: refuse, read and say so, or don't check |
+| `NAVER_CLIENT_ID`, `NAVER_CLIENT_SECRET` | Turn on `search_naver` |
+| `LINKBRIEF_SNAPSHOT_DIR=<folder>` or `=off` | Where `changes=true` keeps pages (default: your user cache folder, at most 200 pages), or turn it off |
 
 </details>
 
@@ -211,7 +227,7 @@ Paste the link to a PDF, `.docx`, `.pptx`, `.xlsx`, `.hwp` or `.hwpx` — right-
 <details>
 <summary><b>Live check against 38 real sites</b></summary>
 
-`npm run check:live` (2026-11-27). Medium, Reddit and Google Search are refused on purpose.
+`npm run check:live` (2026-11-27). Medium, Reddit and Google Search are refused on purpose. The same check now runs every week on GitHub Actions ([latest run](https://github.com/KDDYYY/linkbrief-mcp/actions/workflows/live.yml)), from a US server, so a few Korean sites may refuse it there.
 
 ![Live check results for 38 sites](docs/images/live.png)
 
@@ -227,7 +243,7 @@ npm run check:live          # real sites
 node page.mjs <URL>         # see what linkbrief extracts from one page
 ```
 
-Code: `tools.mjs` (MCP tools), `page.mjs` (fetching, safety, extraction, PDFs), `sites.mjs` (per-site rules), `office.mjs`, `browser.mjs`, `robots.mjs`.
+Code: `tools.mjs` (MCP tools), `page.mjs` (fetching, safety, extraction, PDFs), `sites.mjs` (per-site rules), `office.mjs`, `browser.mjs`, `robots.mjs`, `search.mjs` (Naver), `changes.mjs`, `cli.mjs`.
 
 To support a new site, add a rule to `sites.mjs` (`rewrite`, `pick`, `load` or `refuse`) with a test in `test.mjs`. Test HTML in `fixtures/` must be written by you, not copied from a real article.
 
