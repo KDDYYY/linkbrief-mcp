@@ -16,6 +16,7 @@
     "robots.mjs",
     "sites.mjs",
     "cli.mjs",
+    "search.mjs",
     "icon.png"
   ],
   "engines": {

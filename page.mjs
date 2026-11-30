@@ -246,6 +246,42 @@ function relatedLinks(document, base) {
   return out;
 }
 
+// Comments under a post or article (shown only when asked for): the innermost items whose class names a comment
+// (comment_element, u_cbox_comment, comment-item, ...) with both an author part (nick/author/writer/name) and a text
+// part (text/txt/contents/body/...). The innermost text part is the comment itself; its wrappers also hold
+// counters, buttons and notices ("내가 차단한 이용자의 댓글입니다."). Reply boxes have neither and drop out.
+const COMMENT_ITEM = /^(.*[_-])?(comment|cmt|reply)([_-](element|item|row|li|entry|wrap))?$/i;
+const COMMENT_TEXT = /(^|[\s_-])(contents?|text|txt|body|desc|memo|message|msg)([\s_-]|$)/i;
+const COMMENT_NOT_TEXT = /delete|blind|block|cnt|count|total|btn|button|reply_txt|label|date|time/i;
+const COMMENT_AUTHOR = /(nick|author|writer|user_?name|(^|[\s_-])name)([\s_-]|$)/i;
+const DELETED = /^(작성자에 의해 |관리자에 의해 )?삭제된 댓글입니다\.?$|^(this comment (has been|was) (deleted|removed)|\[deleted\]|\[removed\])$/i;
+const squash = (el) => el.textContent.replace(/\s+/g, " ").trim();
+const isText = (el) => COMMENT_TEXT.test(el.getAttribute("class")) && !COMMENT_NOT_TEXT.test(el.getAttribute("class"));
+function commentParts(item) {
+  if (!(item.getAttribute("class") || "").split(/\s+/).some((t) => COMMENT_ITEM.test(t))) return null;
+  const parts = [...item.querySelectorAll("[class]")];
+  const text = parts.filter(isText).find((el) => ![...el.querySelectorAll("[class]")].some(isText));
+  const author = parts.find((el) => COMMENT_AUTHOR.test(el.getAttribute("class")) && squash(el).length > 0 && squash(el).length <= 30);
+  return text && author ? { author: squash(author), text: squash(text) } : null;
+}
+export function commentsOf(document, { max = 30 } = {}) {
+  const items = [];
+  for (const el of document.querySelectorAll("[class]")) {
+    const parts = commentParts(el);
+    if (parts) items.push({ el, ...parts });
+  }
+  const out = [];
+  const seen = new Set();
+  for (const { el, author, text } of items) {
+    if (out.length >= max) break;
+    if (items.some((other) => other.el !== el && el.contains(other.el))) continue; // a wrapper of comments
+    if (text.length < 2 || DELETED.test(text) || seen.has(text)) continue;
+    seen.add(text);
+    out.push({ author, text: text.slice(0, 400) });
+  }
+  return out;
+}
+
 // Category and search pages: the content is a grid of cards (products, listings), which the extractor
 // skips because each card is one big link. A grid is a list of at least 8 items, mostly cards; menus and
 // listicles are not. shortcut: lists (ul/ol) only; grids built from bare <div>s are not found.
@@ -307,7 +343,7 @@ export function extract(html, { links = true, pick, url } = {}) {
     if (id && key && !(key in anchors)) anchors[key] = id;
   }
   const content = dropFurniture(useArticle ? article.content : document.body?.innerHTML || html);
-  return { title, byline, siteName, published, hrefs, anchors, attachments: attachmentsOf(document, url), related: relatedLinks(document, url), images: contentImages(content, url), markdown: toMarkdown(compactCards(content), { links }) };
+  return { title, byline, siteName, published, hrefs, anchors, attachments: attachmentsOf(document, url), related: relatedLinks(document, url), comments: commentsOf(document), images: contentImages(content, url), markdown: toMarkdown(compactCards(content), { links }) };
 }
 
 // HTML fragment -> tidy Markdown (also used for API bodies, which need no Readability).
@@ -931,7 +967,7 @@ function result(url, page) {
   const thin = page.markdown.length < 500;
   // imageBlocks: images already made (scanned PDF pages), attached as they are instead of downloaded.
   const imageBlocks = page.imageBlocks || [];
-  return { url, text: formatPage({ url, ...page }), hrefs: page.hrefs, anchors: page.anchors, images, imageBlocks, imagesOnly: (images.length > 0 || imageBlocks.length > 0) && thin, attachments: page.attachments || [], related: page.related || [], thin, noai: !!page.noai };
+  return { url, text: formatPage({ url, ...page }), hrefs: page.hrefs, anchors: page.anchors, images, imageBlocks, imagesOnly: (images.length > 0 || imageBlocks.length > 0) && thin, attachments: page.attachments || [], related: page.related || [], comments: page.comments || [], thin, noai: !!page.noai };
 }
 
 const IMAGE_TYPE = /^image\/(png|jpeg|gif|webp)$/;
