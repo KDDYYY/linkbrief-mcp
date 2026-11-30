@@ -1,7 +1,8 @@
 // Office documents from links: .docx, .pptx, .xlsx and .hwpx (Hangul). All are ZIP files of XML;
 // only the XML parts that hold text are unpacked. Binary .hwp (HWP 5.0) is read from its OLE container.
 import CFB from "cfb";
-import { inflateSync, strFromU8, unzipSync } from "fflate";
+import { Inflate, strFromU8, Unzip, UnzipInflate, unzipSync } from "fflate";
+import { DOMParser } from "linkedom";
 
 const TYPES = {
   "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "docx",
@@ -47,18 +48,25 @@ const MAX_UNPACKED = 60 * 1024 * 1024;
 const WANTED = /^(word\/document\.xml|ppt\/slides\/slide\d+\.xml|xl\/(workbook\.xml|sharedStrings\.xml|styles\.xml|worksheets\/sheet\d+\.xml|_rels\/workbook\.xml\.rels)|docProps\/core\.xml|Contents\/section\d+\.xml)$/;
 
 // Unpacks only the XML parts we read, refusing archives that declare more than MAX_UNPACKED.
-// shortcut: trusts the sizes declared in the ZIP headers; switch to streaming inflate with a running cap if hostile files become a concern.
 function unpack(bytes) {
+  // Counts what is actually inflated, not the sizes the archive declares (a hostile file can understate them).
   let total = 0;
-  const files = unzipSync(new Uint8Array(bytes), {
-    filter: (f) => {
-      if (!WANTED.test(f.name)) return false;
-      total += f.originalSize;
+  const files = {};
+  const unzip = new Unzip((file) => {
+    if (!WANTED.test(file.name)) return;
+    const parts = [];
+    file.ondata = (err, chunk, final) => {
+      if (err) throw err;
+      total += chunk.length;
       if (total > MAX_UNPACKED) throw new Error("Document unpacks to more than 60 MB; not read");
-      return true;
-    },
+      parts.push(chunk);
+      if (final) files[file.name] = strFromU8(Buffer.concat(parts));
+    };
+    file.start();
   });
-  return Object.fromEntries(Object.entries(files).map(([k, v]) => [k, strFromU8(v)]));
+  unzip.register(UnzipInflate);
+  unzip.push(new Uint8Array(bytes), true);
+  return files;
 }
 
 const unxml = (s) => s
@@ -156,17 +164,124 @@ function xlsx(files) {
   }).join("\n\n");
 }
 
+// HWPX: section XML with paragraphs (hp:p > hp:run > hp:t). A table (hp:tbl) sits inside a paragraph's run;
+// each cell (hp:tc) has its address (hp:cellAddr) and span (hp:cellSpan) and holds paragraphs of its own.
+// Tables are rendered like .hwp tables (renderHwpTable).
+const children = (el, tag) => [...el.childNodes].filter((n) => n.nodeType === 1 && n.tagName === tag);
+function hwpxParagraph(p) {
+  const out = [];
+  let text = "";
+  const flush = () => { if (text.replace(/\s+/g, " ").trim()) out.push(text.replace(/[ \t]+/g, " ").trim()); text = ""; };
+  const walk = (el) => {
+    for (const node of el.childNodes) {
+      if (node.nodeType !== 1) continue;
+      if (node.tagName === "hp:t") text += node.textContent;
+      else if (node.tagName === "hp:tbl") { flush(); out.push(hwpxTable(node)); }
+      else walk(node);
+    }
+  };
+  walk(p);
+  flush();
+  return out;
+}
+function hwpxTable(tbl) {
+  const cells = new Map();
+  for (const tr of children(tbl, "hp:tr")) {
+    for (const tc of children(tr, "hp:tc")) {
+      const addr = children(tc, "hp:cellAddr")[0], span = children(tc, "hp:cellSpan")[0];
+      const cell = { c: Number(addr?.getAttribute("colAddr") || 0), r: Number(addr?.getAttribute("rowAddr") || 0), text: [] };
+      for (const list of children(tc, "hp:subList")) for (const p of children(list, "hp:p")) cell.text.push(...hwpxParagraph(p).map((b) => b.replace(/\n+/g, " / ")));
+      cells.set(`${cell.r},${cell.c}`, cell);
+    }
+  }
+  return renderHwpTable({ rows: Number(tbl.getAttribute("rowCnt") || 0), cols: Number(tbl.getAttribute("colCnt") || 0), cells });
+}
 function hwpx(files) {
-  return byNumber("Contents/section", files).map((name) =>
-    [...files[name].matchAll(/<hp:p[ >][\s\S]*?<\/hp:p>/g)].map(([p]) => texts(p, "hp:t").trim()).filter(Boolean).join("\n\n"),
-  ).join("\n\n");
+  const blocks = [];
+  for (const name of byNumber("Contents/section", files)) {
+    const sec = new DOMParser().parseFromString(files[name], "text/xml").documentElement;
+    if (!sec) continue; // not well-formed XML: nothing readable in this section
+    for (const p of children(sec, "hp:p")) blocks.push(...hwpxParagraph(p));
+  }
+  return blocks.filter(Boolean).join("\n\n");
 }
 
 // Binary Hangul (.hwp, HWP 5.0): an OLE compound file whose BodyText/SectionN streams hold records; paragraph text
 // is in PARA_TEXT records as UTF-16LE, with control characters for tables, fields and objects in between.
 // Distribution-protected (배포용) and password-protected documents are encrypted and refused with a reason.
-// shortcut: table cells come out as consecutive paragraphs, not as a Markdown table.
+// Tables (schedules, budgets, quotas: the heart of many public documents) become Markdown tables.
 const HWPTAG_PARA_TEXT = 67;
+const HWPTAG_CTRL_HEADER = 71;
+const HWPTAG_LIST_HEADER = 72;
+const HWPTAG_TABLE = 77;
+
+// Raw deflate with a running cap: stops as soon as the output passes `cap`, before a hostile file fills memory.
+function inflateCapped(data, cap) {
+  const parts = [];
+  let total = 0;
+  const inflater = new Inflate((chunk) => {
+    total += chunk.length;
+    if (total > cap) throw new Error("Document unpacks to more than 60 MB; not read");
+    parts.push(chunk);
+  });
+  inflater.push(new Uint8Array(data), true);
+  return Buffer.concat(parts);
+}
+
+// Records of one section -> Markdown blocks. A table is a "tbl " control at level L, its TABLE record (rows, columns)
+// and one LIST_HEADER per cell at L+1 (column, row, spans at bytes 8-15), and the cell's paragraphs at L+2.
+// Any record back at level L or above ends the table. A table inside a cell is folded into that cell's text.
+function hwpBlocks(data) {
+  const blocks = [];
+  const stack = []; // open tables: { level, rows, cols, cells: Map("r,c" -> { r, c, cs, rs, text[] }), cell }
+  const closeTable = () => {
+    const t = stack.pop();
+    const rendered = renderHwpTable(t);
+    if (stack.length) stack[stack.length - 1].cell?.text.push(rendered.replace(/\n+/g, " / "));
+    else blocks.push(rendered);
+  };
+  for (let at = 0; at + 4 <= data.length; ) {
+    const head = data.readUInt32LE(at);
+    let size = head >>> 20;
+    at += 4;
+    if (size === 0xfff) { size = data.readUInt32LE(at); at += 4; }
+    const tag = head & 0x3ff, level = (head >>> 10) & 0x3ff, body = data.subarray(at, at + size);
+    at += size;
+    while (stack.length && level <= stack[stack.length - 1].level) closeTable();
+    const table = stack[stack.length - 1];
+    if (tag === HWPTAG_CTRL_HEADER && body.length >= 4 && Buffer.from(body.subarray(0, 4)).reverse().toString("latin1") === "tbl ") {
+      stack.push({ level, rows: 0, cols: 0, cells: new Map(), cell: null });
+    } else if (tag === HWPTAG_TABLE && table && level === table.level + 1 && body.length >= 8) {
+      table.rows = body.readUInt16LE(4);
+      table.cols = body.readUInt16LE(6);
+    } else if (tag === HWPTAG_LIST_HEADER && table && level === table.level + 1 && body.length >= 16) {
+      const cell = { c: body.readUInt16LE(8), r: body.readUInt16LE(10), cs: body.readUInt16LE(12) || 1, rs: body.readUInt16LE(14) || 1, text: [] };
+      table.cells.set(`${cell.r},${cell.c}`, cell);
+      table.cell = cell;
+    } else if (tag === HWPTAG_PARA_TEXT) {
+      const text = paraText(body).replace(/[ \t]+/g, " ").trim();
+      if (!text) continue;
+      if (table?.cell) table.cell.text.push(text);
+      else if (!table) blocks.push(text);
+    }
+  }
+  while (stack.length) closeTable();
+  return blocks;
+}
+
+// Layout boxes (one column, or a single cell) stay paragraphs, as HTML tables do; other tables become Markdown,
+// the first row as header. A merged cell's text sits at its top-left position.
+function renderHwpTable({ rows, cols, cells }) {
+  const text = (cell) => cell.text.join(" ").replace(/\s+/g, " ").trim();
+  const filled = [...cells.values()].filter((c) => text(c));
+  if (!filled.length) return "";
+  if (cols <= 1 || filled.length === 1) return filled.sort((a, b) => a.r - b.r || a.c - b.c).map(text).join("\n\n");
+  const grid = Array.from({ length: rows }, (_, r) => Array.from({ length: cols }, (_, c) => (cells.get(`${r},${c}`) ? text(cells.get(`${r},${c}`)) : "")));
+  const nonEmpty = grid.filter((row) => row.some(Boolean));
+  const line = (row) => `| ${row.map((v) => v.replace(/\|/g, "\\|")).join(" | ")} |`;
+  return [line(nonEmpty[0]), line(Array(cols).fill("---")), ...nonEmpty.slice(1).map(line)].join("\n");
+}
+
 function hwp(bytes) {
   let doc;
   try { doc = CFB.read(Buffer.from(bytes), { type: "buffer" }); } catch { throw new Error("Not a readable .hwp file"); }
@@ -177,25 +292,16 @@ function hwp(bytes) {
   if (flags & 2) throw new Error("This .hwp document is password-protected; it cannot be read");
   if (flags & 4) throw new Error("This .hwp document is distribution-protected (배포용 문서); it cannot be read. Save it as PDF or attach it to your agent directly");
   const compressed = flags & 1;
-  const paragraphs = [];
+  const blocks = [];
+  let unpacked = 0;
   for (let n = 0; ; n++) {
     const raw = stream(`/BodyText/Section${n}`);
     if (!raw) break;
-    let data = Buffer.from(raw);
-    if (compressed) {
-      data = Buffer.from(inflateSync(new Uint8Array(data)));
-      if (data.length > MAX_UNPACKED) throw new Error("Document unpacks to more than 60 MB; not read");
-    }
-    for (let at = 0; at + 4 <= data.length; ) {
-      const head = data.readUInt32LE(at);
-      let size = head >>> 20;
-      at += 4;
-      if (size === 0xfff) { size = data.readUInt32LE(at); at += 4; }
-      if ((head & 0x3ff) === HWPTAG_PARA_TEXT) paragraphs.push(paraText(data.subarray(at, at + size)));
-      at += size;
-    }
+    const data = compressed ? inflateCapped(raw, MAX_UNPACKED - unpacked) : Buffer.from(raw);
+    unpacked += data.length;
+    blocks.push(...hwpBlocks(data));
   }
-  return paragraphs.map((p) => p.replace(/[ \t]+/g, " ").trim()).filter(Boolean).join("\n\n");
+  return blocks.filter(Boolean).join("\n\n");
 }
 
 // UTF-16LE text with control codes below 32: 10 is a line break, 13 ends the paragraph, 9 is a tab; codes 1-23

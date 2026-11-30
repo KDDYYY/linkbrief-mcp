@@ -453,6 +453,36 @@ const makeHwp = (paragraphs, { flags = 1 } = {}) => {
 
 // Binary .hwp, document kinds by type, name and content, and download file names
 {
+  // Tables in .hwp: CTRL_HEADER "tbl " (level 0), TABLE rows/cols and one LIST_HEADER per cell (level 1), cell text (level 2).
+  {
+    const rec = (tag, level, payload) => { const h = Buffer.alloc(4); h.writeUInt32LE((tag | (level << 10) | (payload.length << 20)) >>> 0); return Buffer.concat([h, payload]); };
+    const text = (t, level) => rec(67, level, Buffer.concat([Buffer.from(t, "utf16le"), Buffer.from([13, 0])]));
+    const cell = (c, r, t) => { const b = Buffer.alloc(16); b.writeUInt16LE(c, 8); b.writeUInt16LE(r, 10); b.writeUInt16LE(1, 12); b.writeUInt16LE(1, 14); return [rec(72, 1, b), text(t, 2)]; };
+    const table = (rows, cols, entries) => { const t = Buffer.alloc(8); t.writeUInt16LE(rows, 4); t.writeUInt16LE(cols, 6); return [rec(71, 0, Buffer.from(" lbt", "latin1")), rec(77, 1, t), ...entries.flatMap(([c, r, s]) => cell(c, r, s))]; };
+    const body = Buffer.concat([text("모집 개요", 0), ...table(2, 2, [[0, 0, "구분"], [1, 0, "인원"], [0, 1, "사무 보조"], [1, 1, "25명"]]), ...table(1, 1, [[0, 0, "※ 상자 안 안내문"]]), text("끝", 0)]);
+    const header = Buffer.alloc(256); header.write("HWP Document File", 0, "latin1");
+    const file = CFB.utils.cfb_new(); CFB.utils.cfb_add(file, "/FileHeader", header); CFB.utils.cfb_add(file, "/BodyText/Section0", body);
+    assert.equal(officeToMarkdown(Buffer.from(CFB.write(file, { type: "buffer" })), "hwp").markdown,
+      "모집 개요\n\n| 구분 | 인원 |\n| --- | --- |\n| 사무 보조 | 25명 |\n\n※ 상자 안 안내문\n\n끝", "a real table becomes Markdown; a one-cell box stays a paragraph");
+  }
+  // Tables in .hwpx: hp:tbl inside a paragraph's run, cells with addresses
+  {
+    const tc = (c, r, t) => `<hp:tc><hp:subList><hp:p><hp:run><hp:t>${t}</hp:t></hp:run></hp:p></hp:subList><hp:cellAddr colAddr="${c}" rowAddr="${r}"/><hp:cellSpan colSpan="1" rowSpan="1"/></hp:tc>`;
+    const sec = `<hs:sec xmlns:hs="h" xmlns:hp="p"><hp:p><hp:run><hp:t>일정</hp:t></hp:run></hp:p><hp:p><hp:run><hp:tbl rowCnt="2" colCnt="2"><hp:tr>${tc(0, 0, "단계")}${tc(1, 0, "날짜")}</hp:tr><hp:tr>${tc(0, 1, "접수")}${tc(1, 1, "12월 1일")}</hp:tr></hp:tbl></hp:run></hp:p></hs:sec>`;
+    const file = Buffer.from(zipSync({ "Contents/section0.xml": strToU8(sec) }));
+    assert.equal(officeToMarkdown(file, "hwpx").markdown, "일정\n\n| 단계 | 날짜 |\n| --- | --- |\n| 접수 | 12월 1일 |");
+  }
+  // A ZIP that understates its unpacked size is still stopped at the real size
+  {
+    const lie = Buffer.from(zipSync({ "word/document.xml": new Uint8Array(61 * 1024 * 1024).fill(32) }));
+    for (let i = 0; i < lie.length - 4; i++) {
+      const sig = lie.readUInt32LE(i);
+      if (sig === 0x04034b50) lie.writeUInt32LE(10, i + 22);
+      if (sig === 0x02014b50) lie.writeUInt32LE(10, i + 24);
+    }
+    assert.throws(() => officeToMarkdown(lie, "docx"), /more than 60 MB/);
+  }
+
   const doc = officeToMarkdown(makeHwp(["농촌 기본소득 점검", "둘째 문단\n줄바꿈"]), "hwp");
   assert.equal(doc.markdown, "농촌 기본소득 점검\n\n둘째 문단\n줄바꿈", "control codes skipped, paragraphs kept");
   assert.equal(officeToMarkdown(makeHwp(["압축 안 함"], { flags: 0 }), "hwp").markdown, "압축 안 함");
