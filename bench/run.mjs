@@ -154,6 +154,14 @@ const summary = toolNames.map((name) => {
   };
 });
 const pct = (x) => `${Math.round(x * 100)}%`;
+// 95% ranges by resampling whole pages (facts on one page are not independent), fixed seed so reruns agree.
+let seed = 42;
+const rand = () => (seed = (seed * 1103515245 + 12345) % 2 ** 31) / 2 ** 31;
+const factShare = (pages, name) => pages.reduce((a, r) => a + r.results[name].found, 0) / pages.reduce((a, r) => a + r.results[name].of, 0);
+const samples = Array.from({ length: 10000 }, () => scored.map(() => scored[Math.floor(rand() * scored.length)]));
+const range = (f) => { const xs = samples.map(f).sort((a, b) => a - b); return `${Math.round(xs[250] * 100)}–${Math.round(xs[9750] * 100)}%`; };
+for (const s of summary) s.range = range((p) => factShare(p, s.name));
+const lead = toolNames.filter((k) => k !== "linkbrief" && !k.startsWith("linkbrief")).map((k) => `${k} ${Math.round((factShare(scored, "linkbrief") - factShare(scored, k)) * 100)} points (95% range ${range((p) => factShare(p, "linkbrief") - factShare(p, k)).replace("%", "")})`);
 // The same facts score without the pages linkbrief was fixed for while it was developed (marked "tuned").
 const tunedNames = sites.filter((x) => x.tuned).map((x) => x.name);
 const untuned = scored.filter((r) => !tunedNames.includes(r.name));
@@ -166,12 +174,14 @@ const md = [
   "Each page has 3 facts: short pieces of its main text, spread over the article (a few were picked by hand where the automatic pick landed in comments or a preview of another article). A tool scores a fact when the piece is in its output, ignoring spaces and Markdown formatting.",
   ...(unreachable.length ? ["", `Not scored (no tool found any fact): ${unreachable.map((r) => `${r.name} (${Object.entries(r.results).map(([k, x]) => `${k} ${x.ok ? `${x.chars} chars` : "failed"}`).join(", ")})`).join("; ")}. Usually the site showed a bot check to every request from the test machine, or all extractors took the same wrong block.`] : []),
   "",
-  "| Tool | Facts found | Pages with every fact | Paragraph coverage | Precision | Failed pages | Median output (chars) | Total output (chars) | Median time |",
-  "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
-  ...summary.map((s) => `| ${s.name} | **${pct(s.recall)}** | ${s.complete} / ${scored.length} | ${s.coverage == null ? "—" : pct(s.coverage)} | ${s.precision == null ? "—" : pct(s.precision)} | ${s.failed} | ${size(s.medianChars)} | ${size(s.totalChars)} | ${s.medianMs == null ? "—" : `${(s.medianMs / 1000).toFixed(1)} s`} |`),
-  `| raw HTML | — | — | — | — | — | ${median(scored.map((r) => r.rawChars).filter(Boolean)).toLocaleString("en")} | ${scored.reduce((a, r) => a + (r.rawChars || 0), 0).toLocaleString("en")} | — |`,
+  "| Tool | Facts found | 95% range | Pages with every fact | Paragraph coverage | Precision | Failed pages | Median output (chars) | Total output (chars) | Median time |",
+  "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+  ...summary.map((s) => `| ${s.name} | **${pct(s.recall)}** | ${s.range} | ${s.complete} / ${scored.length} | ${s.coverage == null ? "—" : pct(s.coverage)} | ${s.precision == null ? "—" : pct(s.precision)} | ${s.failed} | ${size(s.medianChars)} | ${size(s.totalChars)} | ${s.medianMs == null ? "—" : `${(s.medianMs / 1000).toFixed(1)} s`} |`),
+  `| raw HTML | — | — | — | — | — | — | ${median(scored.map((r) => r.rawChars).filter(Boolean)).toLocaleString("en")} | ${scored.reduce((a, r) => a + (r.rawChars || 0), 0).toLocaleString("en")} | — |`,
   "",
   "Paragraph coverage: share of the page's visible article paragraphs (the front 60% of paragraphs of 60+ characters, outside menus, headers, footers and sidebars) whose middle 20 characters are in the output; a failed page counts as 0. Precision: share of the output, in 30-character pieces, that Chrome shows on the page outside menus, headers, footers and sidebars; link addresses, image addresses and a tool's own notes count against it. Both use Chrome's view of the page on the day of the run.",
+  "",
+  `95% range: the facts-found share when the scored pages are resampled 10,000 times (bootstrap over pages; fixed seed). linkbrief's lead over the others, in percentage points: ${lead.join("; ")}. A range that includes 0 means this many pages cannot tell the two apart.`,
   "",
   ...(tunedNames.length ? [`Without the ${tunedNames.length} pages linkbrief was fixed for during its development (${tunedNames.join(", ")}), facts found over ${untuned.length} pages: ${toolNames.map((k) => `${k} ${pct(untunedScore(k))}`).join(", ")}.`, ""] : []),
   "Characters, not tokens: Korean text costs roughly one token per 1–2 characters depending on the model's tokenizer.",

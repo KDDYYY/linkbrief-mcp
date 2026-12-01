@@ -7,15 +7,17 @@ Each page has 3 facts: short pieces of its main text, spread over the article (a
 
 Not scored (no tool found any fact): 요즘IT (linkbrief 608 chars, linkbrief, no site rules 608 chars, readability 1359 chars, jina 436 chars). Usually the site showed a bot check to every request from the test machine, or all extractors took the same wrong block.
 
-| Tool | Facts found | Pages with every fact | Paragraph coverage | Precision | Failed pages | Median output (chars) | Total output (chars) | Median time |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| linkbrief | **88%** | 23 / 31 | 85% | 77% | 1 | 2,472 | 132,676 | 0.2 s |
-| linkbrief, no site rules | **91%** | 24 / 31 | 89% | 75% | 0 | 2,472 | 138,797 | 0.1 s |
-| readability | **85%** | 22 / 31 | 82% | 67% | 0 | 2,465 | 151,348 | 0.1 s |
-| jina | **99%** | 30 / 31 | 98% | 26% | 0 | 17,862 | 858,036 | 6.7 s |
-| raw HTML | — | — | — | — | — | 118,905 | 4,983,255 | — |
+| Tool | Facts found | 95% range | Pages with every fact | Paragraph coverage | Precision | Failed pages | Median output (chars) | Total output (chars) | Median time |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| linkbrief | **88%** | 80–96% | 23 / 31 | 85% | 77% | 1 | 2,472 | 132,676 | 0.2 s |
+| linkbrief, no site rules | **91%** | 86–97% | 24 / 31 | 89% | 75% | 0 | 2,472 | 138,797 | 0.1 s |
+| readability | **85%** | 75–94% | 22 / 31 | 82% | 67% | 0 | 2,465 | 151,348 | 0.1 s |
+| jina | **99%** | 97–100% | 30 / 31 | 98% | 26% | 0 | 17,862 | 858,036 | 6.7 s |
+| raw HTML | — | — | — | — | — | — | 118,905 | 4,983,255 | — |
 
 Paragraph coverage: share of the page's visible article paragraphs (the front 60% of paragraphs of 60+ characters, outside menus, headers, footers and sidebars) whose middle 20 characters are in the output; a failed page counts as 0. Precision: share of the output, in 30-character pieces, that Chrome shows on the page outside menus, headers, footers and sidebars; link addresses, image addresses and a tool's own notes count against it. Both use Chrome's view of the page on the day of the run.
+
+95% range: the facts-found share when the scored pages are resampled 10,000 times (bootstrap over pages; fixed seed). linkbrief's lead over the others, in percentage points: readability 3 points (95% range -3–11); jina -11 points (95% range -19–-3). A range that includes 0 means this many pages cannot tell the two apart.
 
 Characters, not tokens: Korean text costs roughly one token per 1–2 characters depending on the model's tokenizer.
 

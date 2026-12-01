@@ -11,7 +11,8 @@
       "totalChars": 132676,
       "medianMs": 152,
       "coverage": 0.8538920800790405,
-      "precision": 0.7745606234166689
+      "precision": 0.7745606234166689,
+      "range": "80–96%"
     },
     {
       "name": "linkbrief, no site rules",
@@ -22,7 +23,8 @@
       "totalChars": 138797,
       "medianMs": 145,
       "coverage": 0.8861501445951695,
-      "precision": 0.7517110925181606
+      "precision": 0.7517110925181606,
+      "range": "86–97%"
     },
     {
       "name": "readability",
@@ -33,7 +35,8 @@
       "totalChars": 151348,
       "medianMs": 106,
       "coverage": 0.8157332886206126,
-      "precision": 0.6671105418799329
+      "precision": 0.6671105418799329,
+      "range": "75–94%"
     },
     {
       "name": "jina",
@@ -44,7 +47,8 @@
       "totalChars": 858036,
       "medianMs": 6707,
       "coverage": 0.9774396378269617,
-      "precision": 0.25981769266977406
+      "precision": 0.25981769266977406,
+      "range": "97–100%"
     }
   ],
   "unreachable": [

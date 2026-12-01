@@ -5,16 +5,18 @@ Each page has 3 facts: short pieces of its main text, spread over the article (a
 
 Not scored (no tool found any fact): 나무위키 김치 (linkbrief failed, linkbrief, no site rules failed, readability failed, jina 452 chars, webfetch failed); 나무위키 한글 (linkbrief failed, linkbrief, no site rules failed, readability failed, jina 452 chars, webfetch failed); 위키독스 (linkbrief failed, linkbrief, no site rules failed, readability failed, jina 448 chars, webfetch failed). Usually the site showed a bot check to every request from the test machine, or all extractors took the same wrong block.
 
-| Tool | Facts found | Pages with every fact | Paragraph coverage | Precision | Failed pages | Median output (chars) | Total output (chars) | Median time |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| linkbrief | **99%** | 50 / 51 | 92% | 76% | 0 | 4,217 | 652,527 | 0.3 s |
-| linkbrief, no site rules | **97%** | 49 / 51 | 92% | 76% | 0 | 3,934 | 638,995 | 0.3 s |
-| readability | **82%** | 38 / 51 | 79% | 61% | 3 | 5,874 | 1,334,996 | 0.2 s |
-| jina | **84%** | 40 / 51 | 81% | 35% | 3 | 25,234 | 2,103,114 | 4.8 s |
-| webfetch | **70%** | 33 / 51 | — | — | 13 | — | — | — |
-| raw HTML | — | — | — | — | — | 150,263 | 13,784,729 | — |
+| Tool | Facts found | 95% range | Pages with every fact | Paragraph coverage | Precision | Failed pages | Median output (chars) | Total output (chars) | Median time |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| linkbrief | **99%** | 97–100% | 50 / 51 | 92% | 76% | 0 | 4,217 | 652,527 | 0.3 s |
+| linkbrief, no site rules | **97%** | 93–100% | 49 / 51 | 92% | 76% | 0 | 3,934 | 638,995 | 0.3 s |
+| readability | **82%** | 73–91% | 38 / 51 | 79% | 61% | 3 | 5,874 | 1,334,996 | 0.2 s |
+| jina | **84%** | 74–93% | 40 / 51 | 81% | 35% | 3 | 25,234 | 2,103,114 | 4.8 s |
+| webfetch | **70%** | 58–80% | 33 / 51 | — | — | 13 | — | — | — |
+| raw HTML | — | — | — | — | — | — | 150,263 | 13,784,729 | — |
 
 Paragraph coverage: share of the page's visible article paragraphs (the front 60% of paragraphs of 60+ characters, outside menus, headers, footers and sidebars) whose middle 20 characters are in the output; a failed page counts as 0. Precision: share of the output, in 30-character pieces, that Chrome shows on the page outside menus, headers, footers and sidebars; link addresses, image addresses and a tool's own notes count against it. Both use Chrome's view of the page on the day of the run.
+
+95% range: the facts-found share when the scored pages are resampled 10,000 times (bootstrap over pages; fixed seed). linkbrief's lead over the others, in percentage points: readability 17 points (95% range 8–27); jina 16 points (95% range 6–25); webfetch 29 points (95% range 19–42). A range that includes 0 means this many pages cannot tell the two apart.
 
 Without the 4 pages linkbrief was fixed for during its development (카카오, 쇼핑몰 카테고리, 채용 (목록 링크), 채용 (SPA)), facts found over 47 pages: linkbrief 99%, linkbrief, no site rules 99%, readability 87%, jina 84%, webfetch 74%.
 

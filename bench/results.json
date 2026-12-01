@@ -11,7 +11,8 @@
       "totalChars": 652527,
       "medianMs": 312,
       "coverage": 0.9170452224592318,
-      "precision": 0.7614303636593244
+      "precision": 0.7614303636593244,
+      "range": "97–100%"
     },
     {
       "name": "linkbrief, no site rules",
@@ -22,7 +23,8 @@
       "totalChars": 638995,
       "medianMs": 318,
       "coverage": 0.9170452224592318,
-      "precision": 0.7617052890709125
+      "precision": 0.7617052890709125,
+      "range": "93–100%"
     },
     {
       "name": "readability",
@@ -33,7 +35,8 @@
       "totalChars": 1334996,
       "medianMs": 170,
       "coverage": 0.7886781494955779,
-      "precision": 0.6065379136681796
+      "precision": 0.6065379136681796,
+      "range": "73–91%"
     },
     {
       "name": "jina",
@@ -44,7 +47,8 @@
       "totalChars": 2103114,
       "medianMs": 4784,
       "coverage": 0.807337921096526,
-      "precision": 0.3522162136684915
+      "precision": 0.3522162136684915,
+      "range": "74–93%"
     },
     {
       "name": "webfetch",
@@ -55,7 +59,8 @@
       "totalChars": null,
       "medianMs": null,
       "coverage": null,
-      "precision": null
+      "precision": null,
+      "range": "58–80%"
     }
   ],
   "unreachable": [

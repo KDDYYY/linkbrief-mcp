@@ -9,6 +9,14 @@
 
 ### Fixed
 - A page whose scripts keep the browser busy after loading no longer hangs the request: dialogs are dismissed, and the render has a 45-second limit overall.
+- Short screen-reader labels and tooltips ("사이트 이동경로", "인쇄하기") are removed before the article is chosen, so pages too short for Readability (press releases that are mostly attachments) no longer show them; the banner every Korean government site carries is dropped too.
+- Sphinx documentation headings lose their "¶" permalink sign.
+- `find`: the share shown never passes 100% and is of the text searched (the section, with `section`); a passage with matches in several sections names each. Outline previews keep escaped characters (`HTTPS_PROXY`).
+
+### Docs
+- The Korean README is now `README.md` (English in `README.en.md`).
+- New guides in Korean: real examples (`docs/examples.ko.md`), tools with real input and output (`docs/tools.ko.md`), deploying in a company (`docs/deploy.ko.md`), security and data flow with a diagram (`docs/security.ko.md`); `SECURITY.md`.
+- Benchmark results carry 95% ranges (bootstrap over pages): on unseen sites linkbrief's lead over Readability is within the noise, and Jina Reader finds more.
 
 ### Benchmark
 - A second set of 31 pages on sites linkbrief was never developed on, listed and committed before the first run (`bench/sources-holdout.json`): linkbrief 88%, Readability 85%, Jina Reader 99% of the article text checked. New measures on both sets: paragraph coverage and precision (linkbrief 77%, Readability 67%, Jina 26% of the output being the page's content). A column with linkbrief's per-site rules turned off (97% against 99% on the development set). WebFetch is now compared on access only.

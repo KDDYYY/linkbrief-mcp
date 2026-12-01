@@ -68,7 +68,8 @@ const MD_LINK = /(?<!\\)\[((?:\\.|[^[\]\\])*)\]\((?:\\.|[^()\\]|\([^)]*\))*\)/g;
 // MediaWiki (Wikipedia, Fandom, …) wraps each heading in div.mw-heading beside an "[edit]" link;
 // Readability drops those link-heavy divs and the headings with them (15 of 18 h2 on a Wikipedia page).
 function unwrapMediaWikiHeadings(document) {
-  document.querySelectorAll(".mw-editsection").forEach((e) => e.remove());
+  // Edit links (MediaWiki) and permalink signs after headings (Sphinx docs: "5.1. Lists¶").
+  document.querySelectorAll(".mw-editsection, a.headerlink").forEach((e) => e.remove());
   document.querySelectorAll("div.mw-heading").forEach((div) => {
     const h = div.querySelector("h1, h2, h3, h4, h5, h6");
     if (h) div.replaceWith(h);
@@ -105,6 +106,9 @@ function labelLinks(document) {
 // news front pages hide real headlines that way in tab panels a reader can open.
 function dropHidden(document) {
   for (const el of document.querySelectorAll("[hidden], .displaynone")) el.remove();
+  // Short screen-reader labels and tooltips ("사이트 이동경로", "인쇄하기") go before Readability, which strips the
+  // classes that mark them; when a page is too short for Readability they would otherwise reach the output.
+  for (const el of document.querySelectorAll(SR_ONLY)) if (el.textContent.trim().length <= 40) el.remove();
   dropConcealed(document);
   dropAiPanels(document);
   return document;
@@ -197,6 +201,8 @@ function dropFurniture(html) {
   const { document } = parseHTML(`<html><body>${html}</body></html>`);
   document.querySelectorAll(FURNITURE).forEach((el) => el.remove());
   for (const el of document.querySelectorAll(SR_ONLY)) if (el.textContent.trim().length <= 40) el.remove();
+  // The banner every Korean government site must show above its pages.
+  for (const el of document.querySelectorAll("p, div")) if (/^이 누리집은 대한민국 공식 전자정부 누리집입니다\.?$/.test(el.textContent.trim())) el.remove();
   return document.body.innerHTML;
 }
 

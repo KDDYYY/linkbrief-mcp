@@ -852,10 +852,12 @@ assert.match(extract("<html><body><div>짧은 페이지</div></body></html>").ma
   const mw = `<html><body><main><div id="content">${para("Intro.")}
     <div class="mw-heading mw-heading2"><h2 id="History">History</h2><span class="mw-editsection">[<a href="/w/index.php?action=edit&section=1">edit</a>]</span></div>${para("History text.")}
     <div class="mw-heading mw-heading2"><h2 id="Uses">Uses</h2><span class="mw-editsection">[<a href="/w/index.php?action=edit&section=2">edit</a>]</span></div>${para("Uses text.")}
+    <h2 id="lists">Lists<a class="headerlink" href="#lists" title="Link to this heading">¶</a></h2>${para("Sphinx text.")}
   </div></main></body></html>`;
   const md = extract(mw, { links: false }).markdown;
   assert.match(md, /## History\n\nHistory text\./);
   assert.match(md, /## Uses\n\nUses text\./);
+  assert.match(md, /## Lists\n\nSphinx text\./, "no permalink sign after a Sphinx heading");
   assert.ok(!/\bedit\b/.test(md), md.slice(0, 200));
 }
 // PDFs: "## Page N" headings work as sections
