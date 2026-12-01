@@ -1,54 +1,78 @@
 {
   "built": "2026-11-30",
-  "run": "2026-11-30T07:00:14.817Z",
+  "run": "2026-12-01T00:54:13.679Z",
   "summary": [
     {
       "name": "linkbrief",
-      "recall": 0.9934640522875817,
-      "complete": 50,
-      "failed": 0,
-      "medianChars": 4217,
-      "totalChars": 652527,
-      "medianMs": 312,
-      "coverage": 0.9170452224592318,
-      "precision": 0.7614303636593244,
-      "range": "97–100%"
+      "recall": 0.9673202614379085,
+      "complete": 48,
+      "failed": 1,
+      "medianChars": 3910,
+      "totalChars": 634829,
+      "medianMs": 353,
+      "coverage": 0.8950408651607568,
+      "precision": 0.7554623607316177,
+      "range": "91–100%"
     },
     {
       "name": "linkbrief, no site rules",
-      "recall": 0.9738562091503268,
-      "complete": 49,
-      "failed": 0,
-      "medianChars": 3934,
-      "totalChars": 638995,
-      "medianMs": 318,
-      "coverage": 0.9170452224592318,
-      "precision": 0.7617052890709125,
-      "range": "93–100%"
+      "recall": 0.9477124183006536,
+      "complete": 47,
+      "failed": 1,
+      "medianChars": 3841,
+      "totalChars": 621475,
+      "medianMs": 352,
+      "coverage": 0.8950408651607568,
+      "precision": 0.7558024684933767,
+      "range": "88–99%"
     },
     {
       "name": "readability",
-      "recall": 0.8235294117647058,
-      "complete": 38,
-      "failed": 3,
-      "medianChars": 5874,
-      "totalChars": 1334996,
-      "medianMs": 170,
-      "coverage": 0.7886781494955779,
-      "precision": 0.6065379136681796,
-      "range": "73–91%"
+      "recall": 0.7973856209150327,
+      "complete": 36,
+      "failed": 4,
+      "medianChars": 5143,
+      "totalChars": 1317436,
+      "medianMs": 174,
+      "coverage": 0.7677631168158394,
+      "precision": 0.6005106138699694,
+      "range": "68–90%"
     },
     {
       "name": "jina",
-      "recall": 0.8366013071895425,
+      "recall": 0.8627450980392157,
       "complete": 40,
-      "failed": 3,
-      "medianChars": 25234,
-      "totalChars": 2103114,
-      "medianMs": 4784,
-      "coverage": 0.807337921096526,
-      "precision": 0.3522162136684915,
-      "range": "74–93%"
+      "failed": 1,
+      "medianChars": 32683,
+      "totalChars": 2391576,
+      "medianMs": 6241,
+      "coverage": 0.8458242684963077,
+      "precision": 0.3127041862566245,
+      "range": "78–94%"
+    },
+    {
+      "name": "readability, links removed",
+      "recall": 0.8300653594771242,
+      "complete": 40,
+      "failed": 4,
+      "medianChars": 4263,
+      "totalChars": 674378,
+      "medianMs": 0,
+      "coverage": 0.8272836099620644,
+      "precision": 0.8139869717048163,
+      "range": "72–92%"
+    },
+    {
+      "name": "jina, links removed",
+      "recall": 0.9150326797385621,
+      "complete": 46,
+      "failed": 1,
+      "medianChars": 11553,
+      "totalChars": 812566,
+      "medianMs": 0,
+      "coverage": 0.9118164642892971,
+      "precision": 0.6356797947741128,
+      "range": "84–98%"
     },
     {
       "name": "webfetch",
@@ -79,7 +103,7 @@
           "found": 3,
           "of": 3,
           "chars": 5256,
-          "ms": 400,
+          "ms": 519,
           "coverage": 1,
           "precision": 0.5079365079365079
         },
@@ -88,7 +112,7 @@
           "found": 3,
           "of": 3,
           "chars": 5228,
-          "ms": 269,
+          "ms": 221,
           "coverage": 1,
           "precision": 0.528
         },
@@ -97,7 +121,7 @@
           "found": 3,
           "of": 3,
           "chars": 6452,
-          "ms": 232,
+          "ms": 148,
           "coverage": 1,
           "precision": 0.7756410256410257
         },
@@ -105,10 +129,28 @@
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 6797,
-          "ms": 4784,
+          "chars": 6802,
+          "ms": 3655,
           "coverage": 1,
           "precision": 0.7142857142857143
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 5457,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.992
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 5486,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.9841269841269841
         },
         "webfetch": {
           "ok": false,
@@ -119,7 +161,7 @@
           "error": "Claude Code is unable to fetch from m.blog.naver.com"
         }
       },
-      "rawChars": 117298
+      "rawChars": 117263
     },
     {
       "name": "티스토리",
@@ -131,7 +173,7 @@
           "found": 2,
           "of": 3,
           "chars": 1770,
-          "ms": 170,
+          "ms": 122,
           "coverage": 1,
           "precision": 0.6904761904761905
         },
@@ -140,7 +182,7 @@
           "found": 2,
           "of": 3,
           "chars": 1770,
-          "ms": 184,
+          "ms": 122,
           "coverage": 1,
           "precision": 0.6904761904761905
         },
@@ -149,7 +191,7 @@
           "found": 2,
           "of": 3,
           "chars": 1721,
-          "ms": 90,
+          "ms": 106,
           "coverage": 1,
           "precision": 0.9743589743589743
         },
@@ -158,9 +200,27 @@
           "found": 3,
           "of": 3,
           "chars": 18633,
-          "ms": 6101,
+          "ms": 18571,
           "coverage": 1,
           "precision": 0.08151093439363817
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 1721,
+          "ms": 1,
+          "coverage": 1,
+          "precision": 0.9743589743589743
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 7031,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.3142857142857143
         },
         "webfetch": {
           "ok": true,
@@ -170,7 +230,7 @@
           "ms": null
         }
       },
-      "rawChars": 41998
+      "rawChars": 42014
     },
     {
       "name": "벨로그",
@@ -178,40 +238,54 @@
       "url": "https://velog.io/@velopert/veltrends-dev-review",
       "results": {
         "linkbrief": {
-          "ok": true,
-          "found": 3,
+          "ok": false,
+          "found": 0,
           "of": 3,
-          "chars": 16314,
-          "ms": 181,
-          "coverage": 1,
-          "precision": 0.9551886792452831
+          "chars": 0,
+          "ms": 1340,
+          "error": "Could not resolve host: velog.io"
         },
         "linkbrief, no site rules": {
-          "ok": true,
-          "found": 3,
+          "ok": false,
+          "found": 0,
           "of": 3,
-          "chars": 16314,
-          "ms": 134,
-          "coverage": 1,
-          "precision": 0.9551886792452831
+          "chars": 0,
+          "ms": 12048,
+          "error": "Could not resolve host: velog.io"
         },
         "readability": {
-          "ok": true,
-          "found": 3,
+          "ok": false,
+          "found": 0,
           "of": 3,
-          "chars": 18242,
-          "ms": 65,
-          "coverage": 1,
-          "precision": 0.8276595744680851
+          "chars": 0,
+          "ms": 10566,
+          "error": "fetch failed"
         },
         "jina": {
           "ok": true,
           "found": 3,
           "of": 3,
           "chars": 18084,
-          "ms": 5564,
+          "ms": 6455,
           "coverage": 1,
           "precision": 0.8248945147679325
+        },
+        "readability, links removed": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": 0,
+          "ms": 0,
+          "error": "fetch failed"
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 16417,
+          "ms": 7,
+          "coverage": 1,
+          "precision": 0.9549763033175356
         },
         "webfetch": {
           "ok": true,
@@ -221,7 +295,7 @@
           "ms": null
         }
       },
-      "rawChars": 146671
+      "rawChars": null
     },
     {
       "name": "브런치",
@@ -233,7 +307,7 @@
           "found": 3,
           "of": 3,
           "chars": 1387,
-          "ms": 261,
+          "ms": 377,
           "coverage": 0.42857142857142855,
           "precision": 0.8787878787878788
         },
@@ -242,7 +316,7 @@
           "found": 3,
           "of": 3,
           "chars": 1387,
-          "ms": 230,
+          "ms": 338,
           "coverage": 0.42857142857142855,
           "precision": 0.8787878787878788
         },
@@ -251,7 +325,7 @@
           "found": 0,
           "of": 3,
           "chars": 0,
-          "ms": 204,
+          "ms": 223,
           "error": "fetch failed"
         },
         "jina": {
@@ -259,9 +333,26 @@
           "found": 3,
           "of": 3,
           "chars": 2047,
-          "ms": 13031,
+          "ms": 13295,
           "coverage": 0.42857142857142855,
           "precision": 0.5
+        },
+        "readability, links removed": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": 0,
+          "ms": 0,
+          "error": "fetch failed"
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 1377,
+          "ms": 0,
+          "coverage": 0.42857142857142855,
+          "precision": 0.9090909090909091
         },
         "webfetch": {
           "ok": true,
@@ -283,7 +374,7 @@
           "found": 3,
           "of": 3,
           "chars": 575,
-          "ms": 811,
+          "ms": 859,
           "coverage": 1,
           "precision": 0.7142857142857143
         },
@@ -292,7 +383,7 @@
           "found": 3,
           "of": 3,
           "chars": 575,
-          "ms": 731,
+          "ms": 645,
           "coverage": 1,
           "precision": 0.7142857142857143
         },
@@ -301,7 +392,7 @@
           "found": 3,
           "of": 3,
           "chars": 494,
-          "ms": 609,
+          "ms": 562,
           "coverage": 1,
           "precision": 0.9166666666666666
         },
@@ -309,10 +400,28 @@
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 41424,
-          "ms": 22775,
+          "chars": 40489,
+          "ms": 4492,
           "coverage": 1,
-          "precision": 0.017691659646166806
+          "precision": 0.011226252158894647
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 494,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.9166666666666666
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 9572,
+          "ms": 1,
+          "coverage": 1,
+          "precision": 0.09223300970873786
         },
         "webfetch": {
           "ok": false,
@@ -323,7 +432,7 @@
           "error": "Claude Code is unable to fetch from n.news.naver.com"
         }
       },
-      "rawChars": 266449
+      "rawChars": 266605
     },
     {
       "name": "다음 뉴스",
@@ -334,37 +443,55 @@
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 3779,
-          "ms": 361,
+          "chars": 3773,
+          "ms": 489,
           "coverage": 1,
-          "precision": 0.723404255319149
+          "precision": 0.7127659574468085
         },
         "linkbrief, no site rules": {
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 3779,
-          "ms": 167,
+          "chars": 3773,
+          "ms": 306,
           "coverage": 1,
-          "precision": 0.723404255319149
+          "precision": 0.7127659574468085
         },
         "readability": {
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 4667,
-          "ms": 327,
+          "chars": 4661,
+          "ms": 373,
           "coverage": 1,
-          "precision": 0.5833333333333334
+          "precision": 0.5714285714285714
         },
         "jina": {
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 4810,
-          "ms": 18673,
+          "chars": 4818,
+          "ms": 9046,
           "coverage": 1,
-          "precision": 0.5691056910569106
+          "precision": 0.5645161290322581
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 3884,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.723404255319149
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 4003,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.7142857142857143
         },
         "webfetch": {
           "ok": true,
@@ -374,7 +501,7 @@
           "ms": null
         }
       },
-      "rawChars": 88434
+      "rawChars": 88418
     },
     {
       "name": "연합뉴스",
@@ -386,7 +513,7 @@
           "found": 3,
           "of": 3,
           "chars": 2862,
-          "ms": 214,
+          "ms": 286,
           "coverage": 1,
           "precision": 0.8732394366197183
         },
@@ -395,7 +522,7 @@
           "found": 3,
           "of": 3,
           "chars": 2862,
-          "ms": 174,
+          "ms": 213,
           "coverage": 1,
           "precision": 0.8732394366197183
         },
@@ -404,7 +531,7 @@
           "found": 3,
           "of": 3,
           "chars": 3329,
-          "ms": 114,
+          "ms": 81,
           "coverage": 1,
           "precision": 0.7411764705882353
         },
@@ -412,10 +539,28 @@
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 65992,
-          "ms": 8909,
+          "chars": 63821,
+          "ms": 11486,
           "coverage": 1,
-          "precision": 0.03783783783783784
+          "precision": 0.03923766816143498
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2772,
+          "ms": 1,
+          "coverage": 1,
+          "precision": 0.9264705882352942
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 13975,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.4594594594594595
         },
         "webfetch": {
           "ok": false,
@@ -426,7 +571,7 @@
           "error": "Claude Code is unable to fetch from www.yna.co.kr"
         }
       },
-      "rawChars": 157336
+      "rawChars": 155743
     },
     {
       "name": "한겨레",
@@ -437,26 +582,26 @@
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 3934,
-          "ms": 55,
+          "chars": 3910,
+          "ms": 77,
           "coverage": 1,
-          "precision": 0.96
+          "precision": 0.9090909090909091
         },
         "linkbrief, no site rules": {
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 3934,
-          "ms": 46,
+          "chars": 3910,
+          "ms": 54,
           "coverage": 1,
-          "precision": 0.96
+          "precision": 0.9090909090909091
         },
         "readability": {
           "ok": true,
           "found": 3,
           "of": 3,
           "chars": 4237,
-          "ms": 26,
+          "ms": 32,
           "coverage": 1,
           "precision": 0.8715596330275229
         },
@@ -464,10 +609,28 @@
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 25234,
-          "ms": 4826,
+          "chars": 30664,
+          "ms": 9238,
           "coverage": 1,
-          "precision": 0.1396957123098202
+          "precision": 0.11060948081264109
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 3866,
+          "ms": 1,
+          "coverage": 1,
+          "precision": 0.9795918367346939
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 9078,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.45982142857142855
         },
         "webfetch": {
           "ok": false,
@@ -478,7 +641,7 @@
           "error": "Claude Code is unable to fetch from www.hani.co.kr"
         }
       },
-      "rawChars": 83021
+      "rawChars": 83038
     },
     {
       "name": "경향신문",
@@ -490,7 +653,7 @@
           "found": 3,
           "of": 3,
           "chars": 5666,
-          "ms": 176,
+          "ms": 259,
           "coverage": 1,
           "precision": 0.9583333333333334
         },
@@ -499,7 +662,7 @@
           "found": 3,
           "of": 3,
           "chars": 5666,
-          "ms": 158,
+          "ms": 226,
           "coverage": 1,
           "precision": 0.9583333333333334
         },
@@ -508,7 +671,7 @@
           "found": 3,
           "of": 3,
           "chars": 6707,
-          "ms": 65,
+          "ms": 137,
           "coverage": 1,
           "precision": 0.8103448275862069
         },
@@ -516,10 +679,28 @@
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 6845,
-          "ms": 6381,
+          "chars": 42011,
+          "ms": 10437,
           "coverage": 1,
-          "precision": 0.7932960893854749
+          "precision": 0.1433628318584071
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 5667,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.965034965034965
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 16574,
+          "ms": 1,
+          "coverage": 1,
+          "precision": 0.44751381215469616
         },
         "webfetch": {
           "ok": true,
@@ -529,7 +710,7 @@
           "ms": null
         }
       },
-      "rawChars": 439647
+      "rawChars": 440423
     },
     {
       "name": "중앙일보",
@@ -541,7 +722,7 @@
           "found": 3,
           "of": 3,
           "chars": 2848,
-          "ms": 168,
+          "ms": 240,
           "coverage": 1,
           "precision": 0.8904109589041096
         },
@@ -550,7 +731,7 @@
           "found": 3,
           "of": 3,
           "chars": 2848,
-          "ms": 168,
+          "ms": 236,
           "coverage": 1,
           "precision": 0.8904109589041096
         },
@@ -559,17 +740,36 @@
           "found": 3,
           "of": 3,
           "chars": 3091,
-          "ms": 82,
+          "ms": 107,
           "coverage": 1,
           "precision": 0.825
         },
         "jina": {
-          "ok": false,
-          "found": 0,
+          "ok": true,
+          "found": 3,
           "of": 3,
-          "chars": 0,
-          "ms": 10891,
-          "error": "HTTP 503: upstream connect error or disconnect/reset before headers. reset reason: connect"
+          "chars": 48444,
+          "ms": 10450,
+          "coverage": 1,
+          "precision": 0.06482861400894188
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2746,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.9420289855072463
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 14307,
+          "ms": 1,
+          "coverage": 1,
+          "precision": 0.30618892508143325
         },
         "webfetch": {
           "ok": false,
@@ -580,7 +780,7 @@
           "error": "Claude Code is unable to fetch from www.joongang.co.kr"
         }
       },
-      "rawChars": 436364
+      "rawChars": 433282
     },
     {
       "name": "동아일보",
@@ -592,7 +792,7 @@
           "found": 3,
           "of": 3,
           "chars": 3176,
-          "ms": 242,
+          "ms": 315,
           "coverage": 1,
           "precision": 0.9
         },
@@ -601,7 +801,7 @@
           "found": 3,
           "of": 3,
           "chars": 3176,
-          "ms": 220,
+          "ms": 274,
           "coverage": 1,
           "precision": 0.9
         },
@@ -618,10 +818,28 @@
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 38346,
-          "ms": 29248,
+          "chars": 40868,
+          "ms": 10358,
           "coverage": 1,
-          "precision": 0.07319391634980989
+          "precision": 0.07238605898123325
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 3119,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.9342105263157895
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 13424,
+          "ms": 1,
+          "coverage": 1,
+          "precision": 0.31851851851851853
         },
         "webfetch": {
           "ok": false,
@@ -632,7 +850,7 @@
           "error": "Claude Code is unable to fetch from www.donga.com"
         }
       },
-      "rawChars": 232865
+      "rawChars": 238638
     },
     {
       "name": "조선일보",
@@ -644,7 +862,7 @@
           "found": 3,
           "of": 3,
           "chars": 2292,
-          "ms": 5157,
+          "ms": 5440,
           "coverage": 1,
           "precision": 0.4107142857142857
         },
@@ -653,7 +871,7 @@
           "found": 3,
           "of": 3,
           "chars": 2292,
-          "ms": 4633,
+          "ms": 5187,
           "coverage": 1,
           "precision": 0.4107142857142857
         },
@@ -662,17 +880,34 @@
           "found": 0,
           "of": 3,
           "chars": 0,
-          "ms": 93,
+          "ms": 104,
           "error": "no article found"
         },
         "jina": {
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 27623,
-          "ms": 9556,
+          "chars": 26792,
+          "ms": 9389,
           "coverage": 1,
-          "precision": 0.05583126550868486
+          "precision": 0.05505761843790013
+        },
+        "readability, links removed": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": 0,
+          "ms": 0,
+          "error": "no article found"
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 5258,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.5
         },
         "webfetch": {
           "ok": false,
@@ -683,7 +918,7 @@
           "error": "Claude Code is unable to fetch from www.chosun.com"
         }
       },
-      "rawChars": 104916
+      "rawChars": 104886
     },
     {
       "name": "KBS",
@@ -694,36 +929,55 @@
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 3086,
-          "ms": 169,
+          "chars": 3101,
+          "ms": 158,
           "coverage": 1,
-          "precision": 0.7105263157894737
+          "precision": 0.6973684210526315
         },
         "linkbrief, no site rules": {
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 3086,
-          "ms": 145,
+          "chars": 3101,
+          "ms": 182,
           "coverage": 1,
-          "precision": 0.7105263157894737
+          "precision": 0.6973684210526315
         },
         "readability": {
           "ok": true,
           "found": 3,
           "of": 3,
           "chars": 999,
-          "ms": 63,
+          "ms": 50,
           "coverage": 1,
           "precision": 0.9583333333333334
         },
         "jina": {
-          "ok": false,
-          "found": 0,
+          "ok": true,
+          "found": 3,
           "of": 3,
-          "chars": 0,
-          "ms": 651,
-          "error": "HTTP 422: AssertionFailureError: Unexpected empty file: https://news.kbs.co.kr\n"
+          "chars": 32683,
+          "ms": 5317,
+          "coverage": 1,
+          "precision": 0.056291390728476824
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 999,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.9583333333333334
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 11183,
+          "ms": 1,
+          "coverage": 1,
+          "precision": 0.2288135593220339
         },
         "webfetch": {
           "ok": false,
@@ -734,7 +988,7 @@
           "error": "Claude Code is unable to fetch from news.kbs.co.kr"
         }
       },
-      "rawChars": 270539
+      "rawChars": 270477
     },
     {
       "name": "SBS",
@@ -746,7 +1000,7 @@
           "found": 3,
           "of": 3,
           "chars": 731,
-          "ms": 155,
+          "ms": 320,
           "coverage": 1,
           "precision": 0.7222222222222222
         },
@@ -755,7 +1009,7 @@
           "found": 3,
           "of": 3,
           "chars": 731,
-          "ms": 122,
+          "ms": 217,
           "coverage": 1,
           "precision": 0.7222222222222222
         },
@@ -764,7 +1018,7 @@
           "found": 3,
           "of": 3,
           "chars": 612,
-          "ms": 68,
+          "ms": 94,
           "coverage": 1,
           "precision": 0.8666666666666667
         },
@@ -772,10 +1026,28 @@
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 38249,
-          "ms": 7169,
+          "chars": 39243,
+          "ms": 6445,
           "coverage": 1,
-          "precision": 0.023875114784205693
+          "precision": 0.024193548387096774
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 612,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.8666666666666667
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 9355,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.2849462365591398
         },
         "webfetch": {
           "ok": true,
@@ -785,7 +1057,7 @@
           "ms": null
         }
       },
-      "rawChars": 108941
+      "rawChars": 109550
     },
     {
       "name": "YTN",
@@ -797,7 +1069,7 @@
           "found": 3,
           "of": 3,
           "chars": 1041,
-          "ms": 67,
+          "ms": 88,
           "coverage": 1,
           "precision": 0.8461538461538461
         },
@@ -806,7 +1078,7 @@
           "found": 3,
           "of": 3,
           "chars": 1041,
-          "ms": 62,
+          "ms": 64,
           "coverage": 1,
           "precision": 0.8461538461538461
         },
@@ -815,7 +1087,7 @@
           "found": 3,
           "of": 3,
           "chars": 934,
-          "ms": 69,
+          "ms": 53,
           "coverage": 1,
           "precision": 0.9565217391304348
         },
@@ -823,10 +1095,28 @@
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 24416,
-          "ms": 5999,
+          "chars": 24578,
+          "ms": 6104,
           "coverage": 1,
-          "precision": 0.05128205128205128
+          "precision": 0.0481203007518797
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 934,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.9565217391304348
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 8576,
+          "ms": 1,
+          "coverage": 1,
+          "precision": 0.25
         },
         "webfetch": {
           "ok": true,
@@ -836,7 +1126,7 @@
           "ms": null
         }
       },
-      "rawChars": 43369
+      "rawChars": 43380
     },
     {
       "name": "매일경제",
@@ -847,26 +1137,26 @@
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 3450,
-          "ms": 449,
-          "coverage": 0.2037037037037037,
-          "precision": 0.5764705882352941
+          "chars": 3467,
+          "ms": 474,
+          "coverage": 0.14814814814814814,
+          "precision": 0.3764705882352941
         },
         "linkbrief, no site rules": {
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 3450,
-          "ms": 548,
-          "coverage": 0.2037037037037037,
-          "precision": 0.5764705882352941
+          "chars": 3467,
+          "ms": 447,
+          "coverage": 0.14814814814814814,
+          "precision": 0.3764705882352941
         },
         "readability": {
           "ok": true,
           "found": 0,
           "of": 3,
           "chars": 9517,
-          "ms": 170,
+          "ms": 195,
           "coverage": 0.8703703703703703,
           "precision": 0.8425531914893617
         },
@@ -875,9 +1165,27 @@
           "found": 0,
           "of": 3,
           "chars": 9590,
-          "ms": 4195,
+          "ms": 20693,
           "coverage": 0.8703703703703703,
           "precision": 0.8140495867768595
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 0,
+          "of": 3,
+          "chars": 8449,
+          "ms": 0,
+          "coverage": 0.8703703703703703,
+          "precision": 0.9802955665024631
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 0,
+          "of": 3,
+          "chars": 8361,
+          "ms": 0,
+          "coverage": 0.8703703703703703,
+          "precision": 0.9658536585365853
         },
         "webfetch": {
           "ok": false,
@@ -888,7 +1196,7 @@
           "error": "Claude Code is unable to fetch from www.mk.co.kr"
         }
       },
-      "rawChars": 220054
+      "rawChars": 220015
     },
     {
       "name": "전자신문",
@@ -899,37 +1207,55 @@
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 1858,
-          "ms": 100,
+          "chars": 1855,
+          "ms": 109,
           "coverage": 1,
-          "precision": 0.8936170212765957
+          "precision": 0.8723404255319149
         },
         "linkbrief, no site rules": {
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 1858,
-          "ms": 114,
+          "chars": 1855,
+          "ms": 121,
           "coverage": 1,
-          "precision": 0.8936170212765957
+          "precision": 0.8723404255319149
         },
         "readability": {
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 2253,
-          "ms": 64,
+          "chars": 2250,
+          "ms": 59,
           "coverage": 1,
-          "precision": 0.7
+          "precision": 0.6833333333333333
         },
         "jina": {
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 24647,
-          "ms": 9393,
+          "chars": 25072,
+          "ms": 517,
           "coverage": 1,
-          "precision": 0.0625
+          "precision": 0.06303724928366762
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 1761,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.9318181818181818
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 7598,
+          "ms": 1,
+          "coverage": 1,
+          "precision": 0.3048780487804878
         },
         "webfetch": {
           "ok": true,
@@ -939,7 +1265,7 @@
           "ms": null
         }
       },
-      "rawChars": 49538
+      "rawChars": 49620
     },
     {
       "name": "ZDNet Korea",
@@ -951,7 +1277,7 @@
           "found": 3,
           "of": 3,
           "chars": 5698,
-          "ms": 132,
+          "ms": 153,
           "coverage": 1,
           "precision": 0.9444444444444444
         },
@@ -960,7 +1286,7 @@
           "found": 3,
           "of": 3,
           "chars": 5698,
-          "ms": 131,
+          "ms": 147,
           "coverage": 1,
           "precision": 0.9444444444444444
         },
@@ -969,7 +1295,7 @@
           "found": 3,
           "of": 3,
           "chars": 5874,
-          "ms": 88,
+          "ms": 127,
           "coverage": 1,
           "precision": 0.8993288590604027
         },
@@ -978,9 +1304,27 @@
           "found": 3,
           "of": 3,
           "chars": 6078,
-          "ms": 16923,
+          "ms": 17230,
           "coverage": 1,
           "precision": 0.8709677419354839
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 5718,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.9375
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 5693,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.972027972027972
         },
         "webfetch": {
           "ok": true,
@@ -990,7 +1334,7 @@
           "ms": null
         }
       },
-      "rawChars": 72600
+      "rawChars": 72606
     },
     {
       "name": "블로터",
@@ -1002,7 +1346,7 @@
           "found": 3,
           "of": 3,
           "chars": 4217,
-          "ms": 90,
+          "ms": 94,
           "coverage": 1,
           "precision": 0.9532710280373832
         },
@@ -1011,7 +1355,7 @@
           "found": 3,
           "of": 3,
           "chars": 4217,
-          "ms": 114,
+          "ms": 79,
           "coverage": 1,
           "precision": 0.9532710280373832
         },
@@ -1020,7 +1364,7 @@
           "found": 3,
           "of": 3,
           "chars": 4168,
-          "ms": 59,
+          "ms": 44,
           "coverage": 1,
           "precision": 0.9622641509433962
         },
@@ -1029,9 +1373,27 @@
           "found": 3,
           "of": 3,
           "chars": 4313,
-          "ms": 1486,
+          "ms": 16583,
           "coverage": 1,
           "precision": 0.9272727272727272
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 4100,
+          "ms": 1,
+          "coverage": 1,
+          "precision": 0.9902912621359223
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 4181,
+          "ms": 1,
+          "coverage": 1,
+          "precision": 0.9622641509433962
         },
         "webfetch": {
           "ok": true,
@@ -1041,7 +1403,7 @@
           "ms": null
         }
       },
-      "rawChars": 150263
+      "rawChars": 150192
     },
     {
       "name": "뉴시스",
@@ -1053,7 +1415,7 @@
           "found": 3,
           "of": 3,
           "chars": 1206,
-          "ms": 404,
+          "ms": 327,
           "coverage": 0.8,
           "precision": 0.7
         },
@@ -1062,7 +1424,7 @@
           "found": 3,
           "of": 3,
           "chars": 1206,
-          "ms": 354,
+          "ms": 408,
           "coverage": 0.8,
           "precision": 0.7
         },
@@ -1071,7 +1433,7 @@
           "found": 3,
           "of": 3,
           "chars": 1369,
-          "ms": 218,
+          "ms": 215,
           "coverage": 0.8,
           "precision": 0.7058823529411765
         },
@@ -1080,8 +1442,25 @@
           "found": 0,
           "of": 3,
           "chars": 0,
-          "ms": 219,
-          "error": "HTTP 403: AbuseAlleviationError: Anonymous access to domain www.newsis.com blocked until S"
+          "ms": 281,
+          "error": "HTTP 403: AbuseAlleviationError: Anonymous access to domain www.newsis.com blocked until M"
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 1284,
+          "ms": 1,
+          "coverage": 0.8,
+          "precision": 0.7419354838709677
+        },
+        "jina, links removed": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": 0,
+          "ms": 0,
+          "error": "HTTP 403: AbuseAlleviationError: Anonymous access to domain www.newsis.com blocked until M"
         },
         "webfetch": {
           "ok": true,
@@ -1091,7 +1470,7 @@
           "ms": null
         }
       },
-      "rawChars": 146574
+      "rawChars": 145395
     },
     {
       "name": "정책브리핑",
@@ -1102,8 +1481,8 @@
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 3502,
-          "ms": 620,
+          "chars": 3494,
+          "ms": 590,
           "coverage": 1,
           "precision": 0.9204545454545454
         },
@@ -1111,8 +1490,8 @@
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 3502,
-          "ms": 607,
+          "chars": 3494,
+          "ms": 680,
           "coverage": 1,
           "precision": 0.9204545454545454
         },
@@ -1121,7 +1500,7 @@
           "found": 3,
           "of": 3,
           "chars": 4070,
-          "ms": 740,
+          "ms": 677,
           "coverage": 1,
           "precision": 0.8252427184466019
         },
@@ -1130,9 +1509,27 @@
           "found": 3,
           "of": 3,
           "chars": 4291,
-          "ms": 18371,
+          "ms": 18588,
           "coverage": 1,
           "precision": 0.7727272727272727
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 3387,
+          "ms": 1,
+          "coverage": 1,
+          "precision": 0.9761904761904762
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 3469,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.9302325581395349
         },
         "webfetch": {
           "ok": true,
@@ -1142,7 +1539,7 @@
           "ms": null
         }
       },
-      "rawChars": 154734
+      "rawChars": 154730
     },
     {
       "name": "나무위키 김치",
@@ -1154,7 +1551,7 @@
           "found": 0,
           "of": 3,
           "chars": 0,
-          "ms": 1680,
+          "ms": 1661,
           "error": "This site shows a bot check (e.g. Cloudflare) instead of the page; linkbrief does not bypass it: https://namu.wiki/w/%EA"
         },
         "linkbrief, no site rules": {
@@ -1162,7 +1559,7 @@
           "found": 0,
           "of": 3,
           "chars": 0,
-          "ms": 1007,
+          "ms": 1013,
           "error": "This site shows a bot check (e.g. Cloudflare) instead of the page; linkbrief does not bypass it: https://namu.wiki/w/%EA"
         },
         "readability": {
@@ -1170,7 +1567,7 @@
           "found": 0,
           "of": 3,
           "chars": 0,
-          "ms": 36,
+          "ms": 39,
           "error": "HTTP 403"
         },
         "jina": {
@@ -1178,7 +1575,24 @@
           "found": 0,
           "of": 3,
           "chars": 452,
-          "ms": 2157,
+          "ms": 3329,
+          "coverage": 0,
+          "precision": 0
+        },
+        "readability, links removed": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": 0,
+          "ms": 0,
+          "error": "HTTP 403"
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 0,
+          "of": 3,
+          "chars": 353,
+          "ms": 1,
           "coverage": 0,
           "precision": 0
         },
@@ -1191,7 +1605,7 @@
           "error": "HTTP 403"
         }
       },
-      "rawChars": 5660
+      "rawChars": 5188
     },
     {
       "name": "나무위키 한글",
@@ -1203,7 +1617,7 @@
           "found": 0,
           "of": 3,
           "chars": 0,
-          "ms": 1176,
+          "ms": 1064,
           "error": "This site shows a bot check (e.g. Cloudflare) instead of the page; linkbrief does not bypass it: https://namu.wiki/w/%ED"
         },
         "linkbrief, no site rules": {
@@ -1211,7 +1625,7 @@
           "found": 0,
           "of": 3,
           "chars": 0,
-          "ms": 1169,
+          "ms": 1034,
           "error": "This site shows a bot check (e.g. Cloudflare) instead of the page; linkbrief does not bypass it: https://namu.wiki/w/%ED"
         },
         "readability": {
@@ -1219,7 +1633,7 @@
           "found": 0,
           "of": 3,
           "chars": 0,
-          "ms": 38,
+          "ms": 37,
           "error": "HTTP 403"
         },
         "jina": {
@@ -1227,7 +1641,24 @@
           "found": 0,
           "of": 3,
           "chars": 452,
-          "ms": 4213,
+          "ms": 2894,
+          "coverage": null,
+          "precision": 0
+        },
+        "readability, links removed": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": 0,
+          "ms": 0,
+          "error": "HTTP 403"
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 0,
+          "of": 3,
+          "chars": 353,
+          "ms": 0,
           "coverage": null,
           "precision": 0
         },
@@ -1240,7 +1671,7 @@
           "error": "HTTP 403"
         }
       },
-      "rawChars": 5660
+      "rawChars": 5188
     },
     {
       "name": "위키백과 김치",
@@ -1252,7 +1683,7 @@
           "found": 3,
           "of": 3,
           "chars": 11371,
-          "ms": 498,
+          "ms": 605,
           "coverage": 1,
           "precision": 0.5884476534296029
         },
@@ -1261,7 +1692,7 @@
           "found": 3,
           "of": 3,
           "chars": 11371,
-          "ms": 446,
+          "ms": 689,
           "coverage": 1,
           "precision": 0.5884476534296029
         },
@@ -1270,7 +1701,7 @@
           "found": 2,
           "of": 3,
           "chars": 41427,
-          "ms": 270,
+          "ms": 344,
           "coverage": 0.6666666666666666,
           "precision": 0.06379310344827586
         },
@@ -1279,9 +1710,27 @@
           "found": 2,
           "of": 3,
           "chars": 54397,
-          "ms": 2261,
+          "ms": 1117,
           "coverage": 0.6666666666666666,
           "precision": 0.0458830923947203
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 12038,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.8357142857142857
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 11815,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.9010989010989011
         },
         "webfetch": {
           "ok": true,
@@ -1303,7 +1752,7 @@
           "found": 3,
           "of": 3,
           "chars": 121261,
-          "ms": 4755,
+          "ms": 5506,
           "coverage": 1,
           "precision": 0.761528326745718
         },
@@ -1312,7 +1761,7 @@
           "found": 3,
           "of": 3,
           "chars": 121261,
-          "ms": 4736,
+          "ms": 5182,
           "coverage": 1,
           "precision": 0.761528326745718
         },
@@ -1321,18 +1770,36 @@
           "found": 2,
           "of": 3,
           "chars": 271187,
-          "ms": 2102,
+          "ms": 2669,
           "coverage": 0.6102564102564103,
           "precision": 0.13520130576713818
         },
         "jina": {
           "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 509337,
+          "ms": 5275,
+          "coverage": 0.6102564102564103,
+          "precision": 0.06611031425218412
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 142595,
+          "ms": 6,
+          "coverage": 0.8153846153846154,
+          "precision": 0.4972206781545303
+        },
+        "jina, links removed": {
+          "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 122018,
-          "ms": 4781,
+          "chars": 122217,
+          "ms": 7,
           "coverage": 1,
-          "precision": 0.9167984814931983
+          "precision": 0.7743538767395626
         },
         "webfetch": {
           "ok": true,
@@ -1354,7 +1821,7 @@
           "found": 3,
           "of": 3,
           "chars": 35498,
-          "ms": 1298,
+          "ms": 1502,
           "coverage": 0.9873417721518988,
           "precision": 0.7836477987421384
         },
@@ -1363,7 +1830,7 @@
           "found": 3,
           "of": 3,
           "chars": 35498,
-          "ms": 1207,
+          "ms": 1496,
           "coverage": 0.9873417721518988,
           "precision": 0.7836477987421384
         },
@@ -1372,7 +1839,7 @@
           "found": 2,
           "of": 3,
           "chars": 77286,
-          "ms": 640,
+          "ms": 1862,
           "coverage": 0.5063291139240507,
           "precision": 0.16632962588473205
         },
@@ -1381,9 +1848,27 @@
           "found": 2,
           "of": 3,
           "chars": 105839,
-          "ms": 1972,
+          "ms": 2640,
           "coverage": 0.5063291139240507,
           "precision": 0.10950621430970776
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 36565,
+          "ms": 1,
+          "coverage": 0.9113924050632911,
+          "precision": 0.7382133995037221
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 34395,
+          "ms": 2,
+          "coverage": 0.9873417721518988,
+          "precision": 0.8258642765685019
         },
         "webfetch": {
           "ok": true,
@@ -1405,7 +1890,7 @@
           "found": 3,
           "of": 3,
           "chars": 6123,
-          "ms": 208,
+          "ms": 312,
           "coverage": 1,
           "precision": 0.8589743589743589
         },
@@ -1414,7 +1899,7 @@
           "found": 3,
           "of": 3,
           "chars": 6123,
-          "ms": 167,
+          "ms": 221,
           "coverage": 1,
           "precision": 0.8589743589743589
         },
@@ -1423,7 +1908,7 @@
           "found": 3,
           "of": 3,
           "chars": 7657,
-          "ms": 122,
+          "ms": 134,
           "coverage": 0.9473684210526315,
           "precision": 0.5867346938775511
         },
@@ -1431,10 +1916,28 @@
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 76602,
-          "ms": 888,
+          "chars": 75360,
+          "ms": 3156,
           "coverage": 0.9473684210526315,
-          "precision": 0.05439709882139619
+          "precision": 0.054838709677419356
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 6074,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.9342105263157895
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 24235,
+          "ms": 2,
+          "coverage": 1,
+          "precision": 0.2600349040139616
         },
         "webfetch": {
           "ok": true,
@@ -1456,7 +1959,7 @@
           "found": 0,
           "of": 3,
           "chars": 0,
-          "ms": 4937,
+          "ms": 4795,
           "error": "This site shows a bot check (e.g. Cloudflare) instead of the page; linkbrief does not bypass it: https://wikidocs.net/43"
         },
         "linkbrief, no site rules": {
@@ -1464,7 +1967,7 @@
           "found": 0,
           "of": 3,
           "chars": 0,
-          "ms": 3067,
+          "ms": 2826,
           "error": "This site shows a bot check (e.g. Cloudflare) instead of the page; linkbrief does not bypass it: https://wikidocs.net/43"
         },
         "readability": {
@@ -1472,7 +1975,7 @@
           "found": 0,
           "of": 3,
           "chars": 0,
-          "ms": 31,
+          "ms": 39,
           "error": "HTTP 403"
         },
         "jina": {
@@ -1480,7 +1983,24 @@
           "found": 0,
           "of": 3,
           "chars": 448,
-          "ms": 2164,
+          "ms": 2439,
+          "coverage": 0,
+          "precision": 0
+        },
+        "readability, links removed": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": 0,
+          "ms": 0,
+          "error": "HTTP 403"
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 0,
+          "of": 3,
+          "chars": 356,
+          "ms": 0,
           "coverage": 0,
           "precision": 0
         },
@@ -1505,7 +2025,7 @@
           "found": 3,
           "of": 3,
           "chars": 2495,
-          "ms": 733,
+          "ms": 718,
           "coverage": 1,
           "precision": 0.38333333333333336
         },
@@ -1514,7 +2034,7 @@
           "found": 3,
           "of": 3,
           "chars": 2495,
-          "ms": 700,
+          "ms": 724,
           "coverage": 1,
           "precision": 0.38333333333333336
         },
@@ -1523,7 +2043,7 @@
           "found": 3,
           "of": 3,
           "chars": 2971,
-          "ms": 758,
+          "ms": 734,
           "coverage": 1,
           "precision": 0.3055555555555556
         },
@@ -1532,7 +2052,25 @@
           "found": 0,
           "of": 3,
           "chars": 182,
-          "ms": 1225,
+          "ms": 1180,
+          "coverage": 0,
+          "precision": 0
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2439,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.44642857142857145
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 0,
+          "of": 3,
+          "chars": 146,
+          "ms": 0,
           "coverage": 0,
           "precision": 0
         },
@@ -1555,26 +2093,26 @@
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 2367,
-          "ms": 2935,
+          "chars": 2142,
+          "ms": 2308,
           "coverage": 1,
-          "precision": 0.8135593220338984
+          "precision": 0.9433962264150944
         },
         "linkbrief, no site rules": {
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 2367,
-          "ms": 2273,
+          "chars": 2142,
+          "ms": 2105,
           "coverage": 1,
-          "precision": 0.8135593220338984
+          "precision": 0.9433962264150944
         },
         "readability": {
           "ok": true,
           "found": 0,
           "of": 3,
           "chars": 163,
-          "ms": 93,
+          "ms": 85,
           "coverage": 0,
           "precision": 0.6666666666666666
         },
@@ -1583,9 +2121,27 @@
           "found": 3,
           "of": 3,
           "chars": 2429,
-          "ms": 5871,
+          "ms": 14573,
           "coverage": 1,
           "precision": 0.7419354838709677
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 0,
+          "of": 3,
+          "chars": 149,
+          "ms": 0,
+          "coverage": 0,
+          "precision": 0.6666666666666666
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2131,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.9245283018867925
         },
         "webfetch": {
           "ok": false,
@@ -1608,7 +2164,7 @@
           "found": 3,
           "of": 3,
           "chars": 12413,
-          "ms": 53,
+          "ms": 61,
           "coverage": 1,
           "precision": 0.9108910891089109
         },
@@ -1617,7 +2173,7 @@
           "found": 3,
           "of": 3,
           "chars": 12413,
-          "ms": 66,
+          "ms": 61,
           "coverage": 1,
           "precision": 0.9108910891089109
         },
@@ -1626,7 +2182,7 @@
           "found": 3,
           "of": 3,
           "chars": 12659,
-          "ms": 55,
+          "ms": 40,
           "coverage": 1,
           "precision": 0.9230769230769231
         },
@@ -1635,9 +2191,27 @@
           "found": 3,
           "of": 3,
           "chars": 13178,
-          "ms": 938,
+          "ms": 3630,
           "coverage": 1,
           "precision": 0.8699690402476781
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 12191,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.9832214765100671
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 12434,
+          "ms": 1,
+          "coverage": 1,
+          "precision": 0.9667774086378738
         },
         "webfetch": {
           "ok": true,
@@ -1659,7 +2233,7 @@
           "found": 3,
           "of": 3,
           "chars": 1003,
-          "ms": 283,
+          "ms": 353,
           "coverage": 0.4,
           "precision": 0.5217391304347826
         },
@@ -1668,7 +2242,7 @@
           "found": 3,
           "of": 3,
           "chars": 1003,
-          "ms": 367,
+          "ms": 352,
           "coverage": 0.4,
           "precision": 0.5217391304347826
         },
@@ -1677,7 +2251,7 @@
           "found": 3,
           "of": 3,
           "chars": 1457,
-          "ms": 171,
+          "ms": 160,
           "coverage": 0.4,
           "precision": 0.3055555555555556
         },
@@ -1685,10 +2259,28 @@
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 31911,
-          "ms": 6212,
+          "chars": 33002,
+          "ms": 6241,
           "coverage": 1,
-          "precision": 0.054022988505747126
+          "precision": 0.045454545454545456
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 900,
+          "ms": 0,
+          "coverage": 0.4,
+          "precision": 0.65
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 9705,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.21621621621621623
         },
         "webfetch": {
           "ok": true,
@@ -1698,7 +2290,7 @@
           "ms": null
         }
       },
-      "rawChars": 252717
+      "rawChars": 256675
     },
     {
       "name": "노컷뉴스",
@@ -1710,7 +2302,7 @@
           "found": 3,
           "of": 3,
           "chars": 3075,
-          "ms": 68,
+          "ms": 103,
           "coverage": 1,
           "precision": 0.922077922077922
         },
@@ -1719,7 +2311,7 @@
           "found": 3,
           "of": 3,
           "chars": 3075,
-          "ms": 66,
+          "ms": 129,
           "coverage": 1,
           "precision": 0.922077922077922
         },
@@ -1728,7 +2320,7 @@
           "found": 3,
           "of": 3,
           "chars": 3591,
-          "ms": 47,
+          "ms": 37,
           "coverage": 1,
           "precision": 0.7222222222222222
         },
@@ -1736,10 +2328,28 @@
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 36116,
-          "ms": 11935,
+          "chars": 36399,
+          "ms": 16538,
           "coverage": 1,
-          "precision": 0.08713272543059777
+          "precision": 0.07630522088353414
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 3097,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.9333333333333333
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 11039,
+          "ms": 1,
+          "coverage": 1,
+          "precision": 0.5113122171945701
         },
         "webfetch": {
           "ok": true,
@@ -1749,7 +2359,7 @@
           "ms": null
         }
       },
-      "rawChars": 68454
+      "rawChars": 68388
     },
     {
       "name": "오마이뉴스",
@@ -1761,7 +2371,7 @@
           "found": 3,
           "of": 3,
           "chars": 6794,
-          "ms": 260,
+          "ms": 202,
           "coverage": 1,
           "precision": 0.9705882352941176
         },
@@ -1770,7 +2380,7 @@
           "found": 3,
           "of": 3,
           "chars": 6794,
-          "ms": 182,
+          "ms": 185,
           "coverage": 1,
           "precision": 0.9705882352941176
         },
@@ -1779,7 +2389,7 @@
           "found": 3,
           "of": 3,
           "chars": 7638,
-          "ms": 169,
+          "ms": 174,
           "coverage": 1,
           "precision": 0.8704663212435233
         },
@@ -1788,9 +2398,27 @@
           "found": 3,
           "of": 3,
           "chars": 7934,
-          "ms": 6281,
+          "ms": 9781,
           "coverage": 1,
           "precision": 0.8258706467661692
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 6685,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.9939759036144579
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 6778,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.9763313609467456
         },
         "webfetch": {
           "ok": true,
@@ -1811,26 +2439,26 @@
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 27496,
-          "ms": 553,
+          "chars": 27473,
+          "ms": 584,
           "coverage": 1,
-          "precision": 0.9214501510574018
+          "precision": 0.9591527987897126
         },
         "linkbrief, no site rules": {
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 27496,
-          "ms": 669,
+          "chars": 27473,
+          "ms": 603,
           "coverage": 1,
-          "precision": 0.9214501510574018
+          "precision": 0.9591527987897126
         },
         "readability": {
           "ok": true,
           "found": 3,
           "of": 3,
           "chars": 31909,
-          "ms": 371,
+          "ms": 392,
           "coverage": 1,
           "precision": 0.7793923381770145
         },
@@ -1838,10 +2466,28 @@
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 34391,
-          "ms": 1001,
+          "chars": 34344,
+          "ms": 2286,
           "coverage": 1,
-          "precision": 0.6888111888111889
+          "precision": 0.6904205607476636
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 28387,
+          "ms": 1,
+          "coverage": 1,
+          "precision": 0.9635258358662614
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 27872,
+          "ms": 1,
+          "coverage": 1,
+          "precision": 0.9620637329286799
         },
         "webfetch": {
           "ok": true,
@@ -1860,39 +2506,57 @@
       "results": {
         "linkbrief": {
           "ok": true,
-          "found": 3,
+          "found": 2,
           "of": 3,
-          "chars": 4261,
-          "ms": 346,
+          "chars": 3365,
+          "ms": 778,
           "coverage": null,
           "precision": 0
         },
         "linkbrief, no site rules": {
           "ok": true,
-          "found": 3,
+          "found": 2,
           "of": 3,
-          "chars": 4261,
-          "ms": 1021,
+          "chars": 3365,
+          "ms": 749,
           "coverage": null,
           "precision": 0
         },
         "readability": {
           "ok": true,
-          "found": 3,
+          "found": 2,
           "of": 3,
-          "chars": 35543,
-          "ms": 613,
+          "chars": 36240,
+          "ms": 826,
           "coverage": null,
-          "precision": 0.03561643835616438
+          "precision": 0.009602194787379973
         },
         "jina": {
           "ok": true,
-          "found": 3,
+          "found": 2,
           "of": 3,
-          "chars": 73698,
-          "ms": 17508,
+          "chars": 35681,
+          "ms": 17245,
           "coverage": null,
-          "precision": 0.025590551181102362
+          "precision": 0.009009009009009009
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 27602,
+          "ms": 3,
+          "coverage": null,
+          "precision": 0.023305084745762712
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 16813,
+          "ms": 1,
+          "coverage": null,
+          "precision": 0.020134228187919462
         },
         "webfetch": {
           "ok": true,
@@ -1902,7 +2566,7 @@
           "ms": null
         }
       },
-      "rawChars": 598050
+      "rawChars": 612649
     },
     {
       "name": "채용 (목록 링크)",
@@ -1913,17 +2577,17 @@
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 14087,
-          "ms": 1176,
+          "chars": 13902,
+          "ms": 1510,
           "coverage": 0,
-          "precision": 0.006042296072507553
+          "precision": 0.0030581039755351682
         },
         "linkbrief, no site rules": {
           "ok": true,
           "found": 0,
           "of": 3,
-          "chars": 583,
-          "ms": 532,
+          "chars": 576,
+          "ms": 517,
           "coverage": 0,
           "precision": 0
         },
@@ -1931,8 +2595,8 @@
           "ok": true,
           "found": 0,
           "of": 3,
-          "chars": 482,
-          "ms": 459,
+          "chars": 475,
+          "ms": 430,
           "coverage": 0,
           "precision": 0
         },
@@ -1940,10 +2604,28 @@
           "ok": true,
           "found": 0,
           "of": 3,
-          "chars": 14257,
-          "ms": 15609,
+          "chars": 13860,
+          "ms": 11210,
           "coverage": 0.3333333333333333,
-          "precision": 0.055415617128463476
+          "precision": 0.07235142118863049
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 0,
+          "of": 3,
+          "chars": 475,
+          "ms": 0,
+          "coverage": 0,
+          "precision": 0
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 0,
+          "of": 3,
+          "chars": 4840,
+          "ms": 0,
+          "coverage": 0.3333333333333333,
+          "precision": 0.28431372549019607
         },
         "webfetch": {
           "ok": false,
@@ -1954,7 +2636,7 @@
           "error": "login wall (posting body not in the fetched page)"
         }
       },
-      "rawChars": 456735
+      "rawChars": 443492
     },
     {
       "name": "채용 (SPA)",
@@ -1966,25 +2648,25 @@
           "found": 3,
           "of": 3,
           "chars": 3841,
-          "ms": 2903,
+          "ms": 2552,
           "coverage": 1,
-          "precision": 0.8
+          "precision": 0.7888888888888889
         },
         "linkbrief, no site rules": {
           "ok": true,
           "found": 3,
           "of": 3,
           "chars": 3841,
-          "ms": 2228,
+          "ms": 2137,
           "coverage": 1,
-          "precision": 0.8
+          "precision": 0.7888888888888889
         },
         "readability": {
           "ok": false,
           "found": 0,
           "of": 3,
           "chars": 0,
-          "ms": 27,
+          "ms": 24,
           "error": "no article found"
         },
         "jina": {
@@ -1992,9 +2674,26 @@
           "found": 3,
           "of": 3,
           "chars": 4973,
-          "ms": 3228,
+          "ms": 3117,
           "coverage": 1,
-          "precision": 0.6612903225806451
+          "precision": 0.6532258064516129
+        },
+        "readability, links removed": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": 0,
+          "ms": 0,
+          "error": "no article found"
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 3951,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.8586956521739131
         },
         "webfetch": {
           "ok": false,
@@ -2017,7 +2716,7 @@
           "found": 3,
           "of": 3,
           "chars": 39437,
-          "ms": 980,
+          "ms": 1088,
           "coverage": 1,
           "precision": 0.75
         },
@@ -2026,7 +2725,7 @@
           "found": 3,
           "of": 3,
           "chars": 39437,
-          "ms": 1012,
+          "ms": 1106,
           "coverage": 1,
           "precision": 0.75
         },
@@ -2035,7 +2734,7 @@
           "found": 2,
           "of": 3,
           "chars": 69302,
-          "ms": 565,
+          "ms": 623,
           "coverage": 0.8189655172413793,
           "precision": 0.2854785478547855
         },
@@ -2044,9 +2743,27 @@
           "found": 2,
           "of": 3,
           "chars": 92181,
-          "ms": 3300,
+          "ms": 2083,
           "coverage": 0.8189655172413793,
           "precision": 0.19992310649750097
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 41246,
+          "ms": 1,
+          "coverage": 0.9051724137931034,
+          "precision": 0.6865520728008089
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 38666,
+          "ms": 1,
+          "coverage": 1,
+          "precision": 0.8233404710920771
         },
         "webfetch": {
           "ok": true,
@@ -2056,7 +2773,7 @@
           "ms": null
         }
       },
-      "rawChars": 467359
+      "rawChars": 467371
     },
     {
       "name": "머니투데이",
@@ -2068,7 +2785,7 @@
           "found": 3,
           "of": 3,
           "chars": 2005,
-          "ms": 674,
+          "ms": 134,
           "coverage": 1,
           "precision": 0.9038461538461539
         },
@@ -2077,7 +2794,7 @@
           "found": 3,
           "of": 3,
           "chars": 2005,
-          "ms": 120,
+          "ms": 138,
           "coverage": 1,
           "precision": 0.9038461538461539
         },
@@ -2086,7 +2803,7 @@
           "found": 3,
           "of": 3,
           "chars": 2154,
-          "ms": 83,
+          "ms": 93,
           "coverage": 1,
           "precision": 0.8214285714285714
         },
@@ -2094,10 +2811,28 @@
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 20977,
-          "ms": 7650,
+          "chars": 21030,
+          "ms": 10973,
           "coverage": 1,
           "precision": 0.08919382504288165
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 1883,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.9791666666666666
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 6515,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.381294964028777
         },
         "webfetch": {
           "ok": true,
@@ -2107,7 +2842,7 @@
           "ms": null
         }
       },
-      "rawChars": 76772
+      "rawChars": 76789
     },
     {
       "name": "서울경제",
@@ -2119,7 +2854,7 @@
           "found": 3,
           "of": 3,
           "chars": 2469,
-          "ms": 227,
+          "ms": 188,
           "coverage": 1,
           "precision": 0.7704918032786885
         },
@@ -2128,7 +2863,7 @@
           "found": 3,
           "of": 3,
           "chars": 2469,
-          "ms": 532,
+          "ms": 257,
           "coverage": 1,
           "precision": 0.7704918032786885
         },
@@ -2137,7 +2872,7 @@
           "found": 3,
           "of": 3,
           "chars": 2770,
-          "ms": 85,
+          "ms": 276,
           "coverage": 1,
           "precision": 0.7121212121212122
         },
@@ -2145,10 +2880,28 @@
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 33990,
-          "ms": 10535,
+          "chars": 34399,
+          "ms": 10656,
           "coverage": 1,
-          "precision": 0.10326086956521739
+          "precision": 0.1010752688172043
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2508,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.8103448275862069
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 12228,
+          "ms": 1,
+          "coverage": 1,
+          "precision": 0.3888888888888889
         },
         "webfetch": {
           "ok": true,
@@ -2158,7 +2911,7 @@
           "ms": null
         }
       },
-      "rawChars": 127444
+      "rawChars": 127393
     },
     {
       "name": "아시아경제",
@@ -2169,37 +2922,55 @@
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 4355,
-          "ms": 192,
-          "coverage": 1,
-          "precision": 0.926605504587156
+          "chars": 4336,
+          "ms": 152,
+          "coverage": 0.9333333333333333,
+          "precision": 0.8990825688073395
         },
         "linkbrief, no site rules": {
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 4355,
-          "ms": 223,
-          "coverage": 1,
-          "precision": 0.926605504587156
+          "chars": 4336,
+          "ms": 876,
+          "coverage": 0.9333333333333333,
+          "precision": 0.8990825688073395
         },
         "readability": {
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 5142,
-          "ms": 155,
-          "coverage": 1,
-          "precision": 0.7727272727272727
+          "chars": 5143,
+          "ms": 146,
+          "coverage": 0.9333333333333333,
+          "precision": 0.7651515151515151
         },
         "jina": {
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 36715,
-          "ms": 2815,
-          "coverage": 1,
-          "precision": 0.11428571428571428
+          "chars": 37046,
+          "ms": 2765,
+          "coverage": 0.9333333333333333,
+          "precision": 0.11741682974559686
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 4263,
+          "ms": 0,
+          "coverage": 0.9333333333333333,
+          "precision": 0.9433962264150944
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 13638,
+          "ms": 0,
+          "coverage": 0.9333333333333333,
+          "precision": 0.3656957928802589
         },
         "webfetch": {
           "ok": true,
@@ -2209,7 +2980,7 @@
           "ms": null
         }
       },
-      "rawChars": 156931
+      "rawChars": 156870
     },
     {
       "name": "파이썬 문서",
@@ -2220,26 +2991,26 @@
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 12230,
-          "ms": 312,
+          "chars": 12225,
+          "ms": 345,
           "coverage": 1,
-          "precision": 0.9523809523809523
+          "precision": 0.967032967032967
         },
         "linkbrief, no site rules": {
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 12230,
-          "ms": 336,
+          "chars": 12225,
+          "ms": 255,
           "coverage": 1,
-          "precision": 0.9523809523809523
+          "precision": 0.967032967032967
         },
         "readability": {
           "ok": true,
           "found": 3,
           "of": 3,
           "chars": 13553,
-          "ms": 170,
+          "ms": 140,
           "coverage": 0.9,
           "precision": 0.7908496732026143
         },
@@ -2248,9 +3019,27 @@
           "found": 3,
           "of": 3,
           "chars": 14046,
-          "ms": 3829,
+          "ms": 2660,
           "coverage": 0.9,
           "precision": 0.7046783625730995
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 12300,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.9703703703703703
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 11747,
+          "ms": 1,
+          "coverage": 1,
+          "precision": 0.974169741697417
         },
         "webfetch": {
           "ok": true,
@@ -2272,7 +3061,7 @@
           "found": 3,
           "of": 3,
           "chars": 2902,
-          "ms": 116,
+          "ms": 106,
           "coverage": 1,
           "precision": 0.9315068493150684
         },
@@ -2281,7 +3070,7 @@
           "found": 3,
           "of": 3,
           "chars": 2902,
-          "ms": 109,
+          "ms": 114,
           "coverage": 1,
           "precision": 0.9315068493150684
         },
@@ -2290,7 +3079,7 @@
           "found": 3,
           "of": 3,
           "chars": 3214,
-          "ms": 96,
+          "ms": 84,
           "coverage": 1,
           "precision": 0.8765432098765432
         },
@@ -2298,10 +3087,28 @@
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 3369,
-          "ms": 1385,
+          "chars": 24821,
+          "ms": 9274,
           "coverage": 1,
-          "precision": 0.8255813953488372
+          "precision": 0.10846953937592868
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2816,
+          "ms": 1,
+          "coverage": 1,
+          "precision": 0.9714285714285714
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 7873,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.4967741935483871
         },
         "webfetch": {
           "ok": true,
@@ -2311,7 +3118,7 @@
           "ms": null
         }
       },
-      "rawChars": 101688
+      "rawChars": 101663
     },
     {
       "name": "연합뉴스 경제",
@@ -2323,7 +3130,7 @@
           "found": 3,
           "of": 3,
           "chars": 1011,
-          "ms": 312,
+          "ms": 320,
           "coverage": 1,
           "precision": 0.8
         },
@@ -2332,7 +3139,7 @@
           "found": 3,
           "of": 3,
           "chars": 1011,
-          "ms": 318,
+          "ms": 546,
           "coverage": 1,
           "precision": 0.8
         },
@@ -2341,7 +3148,7 @@
           "found": 3,
           "of": 3,
           "chars": 1186,
-          "ms": 257,
+          "ms": 253,
           "coverage": 1,
           "precision": 0.6333333333333333
         },
@@ -2349,10 +3156,28 @@
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 61528,
-          "ms": 12239,
+          "chars": 62591,
+          "ms": 9568,
           "coverage": 1,
-          "precision": 0.012159814707585408
+          "precision": 0.011350737797956867
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 911,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.9090909090909091
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 11553,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.33
         },
         "webfetch": {
           "ok": false,
@@ -2363,7 +3188,7 @@
           "error": "Claude Code is unable to fetch from www.yna.co.kr"
         }
       },
-      "rawChars": 149284
+      "rawChars": 147691
     },
     {
       "name": "위키백과 대한민국",
@@ -2375,7 +3200,7 @@
           "found": 3,
           "of": 3,
           "chars": 68607,
-          "ms": 2294,
+          "ms": 2524,
           "coverage": 1,
           "precision": 0.8615474112856312
         },
@@ -2384,7 +3209,7 @@
           "found": 3,
           "of": 3,
           "chars": 68607,
-          "ms": 2383,
+          "ms": 2731,
           "coverage": 1,
           "precision": 0.8615474112856312
         },
@@ -2393,7 +3218,7 @@
           "found": 3,
           "of": 3,
           "chars": 187783,
-          "ms": 1400,
+          "ms": 1100,
           "coverage": 0.5807860262008734,
           "precision": 0.11491819056785371
         },
@@ -2401,10 +3226,28 @@
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 274679,
-          "ms": 4060,
-          "coverage": 0.5807860262008734,
-          "precision": 0.07373101148573545
+          "chars": 68941,
+          "ms": 3478,
+          "coverage": 1,
+          "precision": 0.9667230682459109
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 72476,
+          "ms": 3,
+          "coverage": 0.982532751091703,
+          "precision": 0.7562189054726368
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 68632,
+          "ms": 1,
+          "coverage": 1,
+          "precision": 0.9659671015314805
         },
         "webfetch": {
           "ok": true,
@@ -2414,7 +3257,7 @@
           "ms": null
         }
       },
-      "rawChars": 1275984
+      "rawChars": 1276077
     },
     {
       "name": "위키백과 이순신",
@@ -2426,7 +3269,7 @@
           "found": 3,
           "of": 3,
           "chars": 34318,
-          "ms": 942,
+          "ms": 910,
           "coverage": 1,
           "precision": 0.801909307875895
         },
@@ -2435,7 +3278,7 @@
           "found": 3,
           "of": 3,
           "chars": 34318,
-          "ms": 866,
+          "ms": 952,
           "coverage": 1,
           "precision": 0.801909307875895
         },
@@ -2444,7 +3287,7 @@
           "found": 3,
           "of": 3,
           "chars": 87051,
-          "ms": 492,
+          "ms": 512,
           "coverage": 0.6666666666666666,
           "precision": 0.15348439504061565
         },
@@ -2453,9 +3296,27 @@
           "found": 3,
           "of": 3,
           "chars": 115706,
-          "ms": 2237,
+          "ms": 1664,
           "coverage": 0.6666666666666666,
           "precision": 0.11027190332326284
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 35656,
+          "ms": 1,
+          "coverage": 0.983739837398374,
+          "precision": 0.8695136417556346
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 34895,
+          "ms": 1,
+          "coverage": 1,
+          "precision": 0.9216867469879518
         },
         "webfetch": {
           "ok": true,
@@ -2465,7 +3326,7 @@
           "ms": null
         }
       },
-      "rawChars": 385999
+      "rawChars": 386082
     },
     {
       "name": "파이썬 문서 3",
@@ -2476,26 +3337,26 @@
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 20046,
-          "ms": 437,
+          "chars": 20033,
+          "ms": 479,
           "coverage": 1,
-          "precision": 0.9627192982456141
+          "precision": 0.9912087912087912
         },
         "linkbrief, no site rules": {
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 20046,
-          "ms": 533,
+          "chars": 20033,
+          "ms": 2032,
           "coverage": 1,
-          "precision": 0.9627192982456141
+          "precision": 0.9912087912087912
         },
         "readability": {
           "ok": true,
           "found": 3,
           "of": 3,
           "chars": 22558,
-          "ms": 271,
+          "ms": 329,
           "coverage": 0.9411764705882353,
           "precision": 0.7703984819734345
         },
@@ -2504,9 +3365,27 @@
           "found": 3,
           "of": 3,
           "chars": 24026,
-          "ms": 2453,
+          "ms": 2403,
           "coverage": 0.9411764705882353,
           "precision": 0.66890756302521
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 19981,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.9690949227373068
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 19443,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.9669603524229075
         },
         "webfetch": {
           "ok": true,
@@ -2528,7 +3407,7 @@
           "found": 3,
           "of": 3,
           "chars": 21488,
-          "ms": 575,
+          "ms": 412,
           "coverage": 0.9714285714285714,
           "precision": 0.5057251908396947
         },
@@ -2537,7 +3416,7 @@
           "found": 3,
           "of": 3,
           "chars": 21488,
-          "ms": 398,
+          "ms": 380,
           "coverage": 0.9714285714285714,
           "precision": 0.5057251908396947
         },
@@ -2546,7 +3425,7 @@
           "found": 3,
           "of": 3,
           "chars": 37402,
-          "ms": 281,
+          "ms": 185,
           "coverage": 0.7714285714285715,
           "precision": 0.15670103092783505
         },
@@ -2555,9 +3434,27 @@
           "found": 3,
           "of": 3,
           "chars": 43175,
-          "ms": 2985,
+          "ms": 2577,
           "coverage": 0.7714285714285715,
           "precision": 0.13242375601926162
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 22403,
+          "ms": 1,
+          "coverage": 0.9714285714285714,
+          "precision": 0.54510556621881
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 13965,
+          "ms": 1,
+          "coverage": 0.9714285714285714,
+          "precision": 0.9845679012345679
         },
         "webfetch": {
           "ok": true,
@@ -2579,7 +3476,7 @@
           "found": 3,
           "of": 3,
           "chars": 36924,
-          "ms": 1235,
+          "ms": 1858,
           "coverage": 1,
           "precision": 0.7123287671232876
         },
@@ -2588,7 +3485,7 @@
           "found": 3,
           "of": 3,
           "chars": 36924,
-          "ms": 2120,
+          "ms": 1873,
           "coverage": 1,
           "precision": 0.7123287671232876
         },
@@ -2597,7 +3494,7 @@
           "found": 2,
           "of": 3,
           "chars": 167308,
-          "ms": 5032,
+          "ms": 957,
           "coverage": 0.5510204081632653,
           "precision": 0.04520123839009288
         },
@@ -2606,9 +3503,27 @@
           "found": 2,
           "of": 3,
           "chars": 225130,
-          "ms": 3030,
+          "ms": 7120,
           "coverage": 0.5510204081632653,
           "precision": 0.03141671606401897
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 36292,
+          "ms": 2,
+          "coverage": 0.9897959183673469,
+          "precision": 0.7482758620689656
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 36245,
+          "ms": 1,
+          "coverage": 1,
+          "precision": 0.7883040935672515
         },
         "webfetch": {
           "ok": true,
@@ -2630,7 +3545,7 @@
           "found": 3,
           "of": 3,
           "chars": 14126,
-          "ms": 538,
+          "ms": 809,
           "coverage": 0.9782608695652174,
           "precision": 0.7896253602305475
         },
@@ -2639,7 +3554,7 @@
           "found": 3,
           "of": 3,
           "chars": 14126,
-          "ms": 625,
+          "ms": 545,
           "coverage": 0.9782608695652174,
           "precision": 0.7896253602305475
         },
@@ -2648,7 +3563,7 @@
           "found": 3,
           "of": 3,
           "chars": 27096,
-          "ms": 286,
+          "ms": 265,
           "coverage": 0.7391304347826086,
           "precision": 0.24861111111111112
         },
@@ -2657,9 +3572,27 @@
           "found": 3,
           "of": 3,
           "chars": 37687,
-          "ms": 1563,
+          "ms": 960,
           "coverage": 0.7391304347826086,
           "precision": 0.21811460258780038
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 14852,
+          "ms": 0,
+          "coverage": 0.8478260869565217,
+          "precision": 0.6564245810055865
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 13974,
+          "ms": 0,
+          "coverage": 0.9782608695652174,
+          "precision": 0.8029411764705883
         },
         "webfetch": {
           "ok": true,
@@ -2669,7 +3602,7 @@
           "ms": null
         }
       },
-      "rawChars": 287267
+      "rawChars": null
     },
     {
       "name": "위키백과 조선",
@@ -2681,7 +3614,7 @@
           "found": 3,
           "of": 3,
           "chars": 35327,
-          "ms": 1335,
+          "ms": 1621,
           "coverage": 1,
           "precision": 0.7377049180327869
         },
@@ -2690,7 +3623,7 @@
           "found": 3,
           "of": 3,
           "chars": 35327,
-          "ms": 1323,
+          "ms": 1450,
           "coverage": 1,
           "precision": 0.7377049180327869
         },
@@ -2699,7 +3632,7 @@
           "found": 0,
           "of": 3,
           "chars": 94437,
-          "ms": 661,
+          "ms": 739,
           "coverage": 0.524390243902439,
           "precision": 0.1132295719844358
         },
@@ -2708,9 +3641,27 @@
           "found": 0,
           "of": 3,
           "chars": 139139,
-          "ms": 1298,
+          "ms": 2918,
           "coverage": 0.524390243902439,
           "precision": 0.06953316953316953
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 1,
+          "of": 3,
+          "chars": 38322,
+          "ms": 2,
+          "coverage": 0.7804878048780488,
+          "precision": 0.5708108108108109
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 35289,
+          "ms": 2,
+          "coverage": 1,
+          "precision": 0.7940828402366864
         },
         "webfetch": {
           "ok": true,
@@ -2731,26 +3682,26 @@
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 16148,
-          "ms": 179,
+          "chars": 16139,
+          "ms": 229,
           "coverage": 1,
-          "precision": 0.9529702970297029
+          "precision": 0.9752475247524752
         },
         "linkbrief, no site rules": {
           "ok": true,
           "found": 3,
           "of": 3,
-          "chars": 16148,
-          "ms": 176,
+          "chars": 16139,
+          "ms": 197,
           "coverage": 1,
-          "precision": 0.9529702970297029
+          "precision": 0.9752475247524752
         },
         "readability": {
           "ok": true,
           "found": 3,
           "of": 3,
           "chars": 18682,
-          "ms": 107,
+          "ms": 145,
           "coverage": 0.9696969696969697,
           "precision": 0.7948164146868251
         },
@@ -2759,9 +3710,27 @@
           "found": 3,
           "of": 3,
           "chars": 19834,
-          "ms": 2566,
+          "ms": 2176,
           "coverage": 0.9696969696969697,
           "precision": 0.7181996086105675
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 16529,
+          "ms": 1,
+          "coverage": 1,
+          "precision": 0.9750623441396509
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 16259,
+          "ms": 1,
+          "coverage": 1,
+          "precision": 0.972636815920398
         },
         "webfetch": {
           "ok": true,
@@ -2783,7 +3752,7 @@
           "found": 3,
           "of": 3,
           "chars": 14401,
-          "ms": 211,
+          "ms": 202,
           "coverage": 1,
           "precision": 0.5013698630136987
         },
@@ -2792,7 +3761,7 @@
           "found": 3,
           "of": 3,
           "chars": 14401,
-          "ms": 179,
+          "ms": 240,
           "coverage": 1,
           "precision": 0.5013698630136987
         },
@@ -2801,7 +3770,7 @@
           "found": 3,
           "of": 3,
           "chars": 19395,
-          "ms": 153,
+          "ms": 189,
           "coverage": 0.9583333333333334,
           "precision": 0.3333333333333333
         },
@@ -2810,9 +3779,27 @@
           "found": 3,
           "of": 3,
           "chars": 15588,
-          "ms": 2236,
+          "ms": 6119,
           "coverage": 0.9583333333333334,
           "precision": 0.3680555555555556
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 15773,
+          "ms": 1,
+          "coverage": 1,
+          "precision": 0.5373961218836565
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 8355,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.9854368932038835
         },
         "webfetch": {
           "ok": true,

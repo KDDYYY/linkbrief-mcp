@@ -2,7 +2,7 @@
 // Usage: npm run check:live [-- <url> ...]
 // LIVE_MIN_OK=0.8 exits with 1 when fewer than 80% of the pages are read (the weekly CI run). A site's AI
 // opt-out is the site's choice, not a failure. In GitHub Actions a summary table goes to the job summary.
-import { appendFileSync } from "node:fs";
+import { appendFileSync, readFileSync } from "node:fs";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { fileURLToPath } from "node:url";
@@ -60,7 +60,12 @@ const DEFAULT_URLS = [
 
 const SCRIPTS = { Hangul: /\p{Script=Hangul}/gu, Latin: /\p{Script=Latin}/gu, Han: /\p{Script=Han}/gu, Kana: /[\p{Script=Hiragana}\p{Script=Katakana}]/gu, Thai: /\p{Script=Thai}/gu };
 
-const urls = process.argv.slice(2).length ? process.argv.slice(2) : DEFAULT_URLS;
+// --korean: the Korean benchmark pages (bench/sites*.json) instead, best run from a PC in Korea: GitHub's
+// runners are abroad and some Korean sites refuse them.
+const korean = process.argv.includes("--korean");
+const args = process.argv.slice(2).filter((a) => a !== "--korean");
+const benchUrls = () => ["sites.json", "sites-holdout.json"].flatMap((f) => JSON.parse(readFileSync(new URL(`../bench/${f}`, import.meta.url), "utf8")).sites.map((x) => x.url));
+const urls = args.length ? args : korean ? benchUrls() : DEFAULT_URLS;
 // Identifies as Claude (most users run linkbrief from Claude): AI opt-out rules for Claude-User apply, as they would for them.
 const client = new Client({ name: "live-check-claude", version: "0" });
 await client.connect(new StdioClientTransport({ command: process.execPath, args: [fileURLToPath(new URL("../server.mjs", import.meta.url))] }));
@@ -92,7 +97,7 @@ for (const url of urls) {
   console.log(`${broken ? "WARN" : "OK  "} ${url} (${secs}s) ${body.length} chars, scripts: ${scripts.join("+") || "-"}${broken ? `, ${broken} broken chars` : ""}`);
   console.log(`     ${body.slice(0, 160).replace(/\s+/g, " ")}`);
 }
-if (!process.argv.slice(2).length) {
+if (!args.length && !korean) {
   // fetch_pages: several links in one call, one of them failing
   const multi = ["https://notice.tistory.com/2709", "https://en.wikipedia.org/wiki/Kimchi", "https://www.google.com/search?q=x"];
   const r = await client.callTool({ name: "fetch_pages", arguments: { urls: multi, max_length_per_page: 2000 } });

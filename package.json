@@ -29,6 +29,7 @@
     "start": "node server.mjs",
     "test": "node test.mjs && node test-http.mjs && node test-proxy.mjs && node test-fuzz.mjs",
     "check:live": "node scripts/live-check.mjs",
+    "check:ko": "node scripts/live-check.mjs --korean",
     "build:mcpb": "node scripts/build-mcpb.mjs"
   },
   "keywords": [

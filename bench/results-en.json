@@ -1,0 +1,1871 @@
+{
+  "built": "2026-12-01",
+  "run": "2026-12-01T00:57:20.831Z",
+  "summary": [
+    {
+      "name": "linkbrief",
+      "recall": 0.9047619047619048,
+      "complete": 23,
+      "failed": 1,
+      "medianChars": 10356,
+      "totalChars": 547422,
+      "medianMs": 301,
+      "coverage": 0.9104384739092088,
+      "precision": 0.8530366558469089,
+      "range": "81–98%"
+    },
+    {
+      "name": "linkbrief, no site rules",
+      "recall": 0.9047619047619048,
+      "complete": 23,
+      "failed": 1,
+      "medianChars": 10356,
+      "totalChars": 547422,
+      "medianMs": 265,
+      "coverage": 0.9104384739092088,
+      "precision": 0.8530366558469089,
+      "range": "81–98%"
+    },
+    {
+      "name": "readability",
+      "recall": 0.8333333333333334,
+      "complete": 20,
+      "failed": 1,
+      "medianChars": 12772,
+      "totalChars": 803254,
+      "medianMs": 131,
+      "coverage": 0.83601836332379,
+      "precision": 0.6868955277993286,
+      "range": "71–93%"
+    },
+    {
+      "name": "jina",
+      "recall": 0.9166666666666666,
+      "complete": 23,
+      "failed": 1,
+      "medianChars": 29720,
+      "totalChars": 1081205,
+      "medianMs": 1245,
+      "coverage": 0.9225477417219391,
+      "precision": 0.5471995072160882,
+      "range": "83–99%"
+    },
+    {
+      "name": "readability, links removed",
+      "recall": 0.8452380952380952,
+      "complete": 21,
+      "failed": 1,
+      "medianChars": 9608,
+      "totalChars": 528733,
+      "medianMs": 0,
+      "coverage": 0.8450865639144417,
+      "precision": 0.8956716431166183,
+      "range": "73–94%"
+    },
+    {
+      "name": "jina, links removed",
+      "recall": 0.9285714285714286,
+      "complete": 24,
+      "failed": 1,
+      "medianChars": 14595,
+      "totalChars": 619372,
+      "medianMs": 1,
+      "coverage": 0.9317009763261964,
+      "precision": 0.8110891037019301,
+      "range": "83–99%"
+    }
+  ],
+  "unreachable": [
+    "AP News"
+  ],
+  "rows": [
+    {
+      "name": "NPR",
+      "category": "news",
+      "url": "https://www.npr.org/2026/11/30/nx-s1-6058229/why-one-mayor-is-still-a-yes-on-data-centers",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 1192,
+          "ms": 598,
+          "coverage": 1,
+          "precision": 0.59375
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 1192,
+          "ms": 168,
+          "coverage": 1,
+          "precision": 0.59375
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 1748,
+          "ms": 105,
+          "coverage": 1,
+          "precision": 0.36
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 32320,
+          "ms": 7997,
+          "coverage": 1,
+          "precision": 0.04171122994652406
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 981,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.72
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 11809,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.12585034013605442
+        }
+      },
+      "rawChars": 168561
+    },
+    {
+      "name": "The Guardian",
+      "category": "news",
+      "url": "https://www.theguardian.com/commentisfree/2026/nov/30/spain-elections-ending-eight-years-of-progress-pedro-sanchez",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 8537,
+          "ms": 3073,
+          "coverage": 0.9142857142857143,
+          "precision": 0.957983193277311
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 8537,
+          "ms": 1874,
+          "coverage": 0.9142857142857143,
+          "precision": 0.957983193277311
+        },
+        "readability": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": 0,
+          "ms": 25,
+          "error": "HTTP 403"
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 12227,
+          "ms": 3107,
+          "coverage": 0.8285714285714286,
+          "precision": 0.5859154929577465
+        },
+        "readability, links removed": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": 0,
+          "ms": 0,
+          "error": "HTTP 403"
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 8421,
+          "ms": 1,
+          "coverage": 0.9142857142857143,
+          "precision": 0.9743589743589743
+        }
+      },
+      "rawChars": 9
+    },
+    {
+      "name": "AP News",
+      "category": "news",
+      "url": "https://apnews.com/article/mexico-earthquake-quake-southern-c15263eb16ace908046101ae5d461cb0",
+      "results": {
+        "linkbrief": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": 0,
+          "ms": 4842,
+          "error": "This site shows a bot check (e.g. Cloudflare) instead of the page; linkbrief does not bypass it: https://apnews.com/arti"
+        },
+        "linkbrief, no site rules": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": 0,
+          "ms": 2977,
+          "error": "This site shows a bot check (e.g. Cloudflare) instead of the page; linkbrief does not bypass it: https://apnews.com/arti"
+        },
+        "readability": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": 0,
+          "ms": 31,
+          "error": "HTTP 403"
+        },
+        "jina": {
+          "ok": true,
+          "found": 0,
+          "of": 3,
+          "chars": 328,
+          "ms": 385,
+          "coverage": 0,
+          "precision": 0
+        },
+        "readability, links removed": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": 0,
+          "ms": 0,
+          "error": "HTTP 403"
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 0,
+          "of": 3,
+          "chars": 236,
+          "ms": 1,
+          "coverage": 0,
+          "precision": 0
+        }
+      },
+      "rawChars": 5993
+    },
+    {
+      "name": "Al Jazeera",
+      "category": "news",
+      "url": "https://www.aljazeera.com/news/2026/11/30/polands-president-blocks-bid-to-ease-restrictions-on-abortion",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 3100,
+          "ms": 138,
+          "coverage": 0.8333333333333334,
+          "precision": 0.686046511627907
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 3100,
+          "ms": 105,
+          "coverage": 0.8333333333333334,
+          "precision": 0.686046511627907
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 3101,
+          "ms": 88,
+          "coverage": 0.8333333333333334,
+          "precision": 0.7241379310344828
+        },
+        "jina": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": 0,
+          "ms": 223,
+          "error": "HTTP 403: AbuseAlleviationError: Anonymous access to domain www.aljazeera.com blocked unti"
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2762,
+          "ms": 0,
+          "coverage": 0.9166666666666666,
+          "precision": 0.8831168831168831
+        },
+        "jina, links removed": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": 0,
+          "ms": 0,
+          "error": "HTTP 403: AbuseAlleviationError: Anonymous access to domain www.aljazeera.com blocked unti"
+        }
+      },
+      "rawChars": 206998
+    },
+    {
+      "name": "ABC Australia",
+      "category": "news",
+      "url": "https://www.abc.net.au/news/2026-12-01/australia-first-liver-transplant-terminal-bowel-cancer-meeniyan/107399216",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 12659,
+          "ms": 350,
+          "coverage": 0.88,
+          "precision": 0.6122448979591837
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 12659,
+          "ms": 352,
+          "coverage": 0.88,
+          "precision": 0.6122448979591837
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 20222,
+          "ms": 144,
+          "coverage": 0.88,
+          "precision": 0.3193717277486911
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 10143,
+          "ms": 381,
+          "coverage": 0.86,
+          "precision": 0.855072463768116
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 12531,
+          "ms": 0,
+          "coverage": 0.88,
+          "precision": 0.6190476190476191
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 9649,
+          "ms": 0,
+          "coverage": 0.86,
+          "precision": 0.9230769230769231
+        }
+      },
+      "rawChars": 602831
+    },
+    {
+      "name": "The Independent",
+      "category": "news",
+      "url": "https://www.independent.co.uk/news/world/australasia/lanlan-yang-rolls-royce-crash-australia-parents-b3093701.html",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 4397,
+          "ms": 209,
+          "coverage": 0.8928571428571429,
+          "precision": 0.9024390243902439
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 4397,
+          "ms": 169,
+          "coverage": 0.8928571428571429,
+          "precision": 0.9024390243902439
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 4563,
+          "ms": 127,
+          "coverage": 0.8571428571428571,
+          "precision": 0.889763779527559
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 56208,
+          "ms": 13421,
+          "coverage": 0.9285714285714286,
+          "precision": 0.08520710059171598
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 4201,
+          "ms": 0,
+          "coverage": 0.8928571428571429,
+          "precision": 0.9487179487179487
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 16940,
+          "ms": 1,
+          "coverage": 0.9642857142857143,
+          "precision": 0.31042128603104213
+        }
+      },
+      "rawChars": 275889
+    },
+    {
+      "name": "Euronews",
+      "category": "news",
+      "url": "https://www.euronews.com/2026/11/30/six-missing-and-15-injured-after-ship-carrying-gas-cylinders-explodes-in-colombia",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 1,
+          "of": 3,
+          "chars": 3083,
+          "ms": 298,
+          "coverage": 0.42857142857142855,
+          "precision": 0.34146341463414637
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 1,
+          "of": 3,
+          "chars": 3083,
+          "ms": 265,
+          "coverage": 0.42857142857142855,
+          "precision": 0.34146341463414637
+        },
+        "readability": {
+          "ok": true,
+          "found": 1,
+          "of": 3,
+          "chars": 1028,
+          "ms": 89,
+          "coverage": 0.42857142857142855,
+          "precision": 0.8571428571428571
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 38486,
+          "ms": 435,
+          "coverage": 1,
+          "precision": 0.058771148708815675
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 1,
+          "of": 3,
+          "chars": 1028,
+          "ms": 0,
+          "coverage": 0.42857142857142855,
+          "precision": 0.8571428571428571
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 10477,
+          "ms": 1,
+          "coverage": 1,
+          "precision": 0.27309236947791166
+        }
+      },
+      "rawChars": 287959
+    },
+    {
+      "name": "The Verge",
+      "category": "tech news",
+      "url": "https://www.theverge.com/gadgets/1046057/best-cyber-monday-deals-2026-tech-gadgets-gift-ideas",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 37069,
+          "ms": 1105,
+          "coverage": 0.9302325581395349,
+          "precision": 0.8470588235294118
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 37069,
+          "ms": 1093,
+          "coverage": 0.9302325581395349,
+          "precision": 0.8470588235294118
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 120971,
+          "ms": 834,
+          "coverage": 0.9302325581395349,
+          "precision": 0.23367791077257888
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 137244,
+          "ms": 748,
+          "coverage": 0.9244186046511628,
+          "precision": 0.21288236757025616
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 37179,
+          "ms": 2,
+          "coverage": 0.9302325581395349,
+          "precision": 0.8512315270935961
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 36827,
+          "ms": 1,
+          "coverage": 0.9244186046511628,
+          "precision": 0.8469184890656064
+        }
+      },
+      "rawChars": 2300655
+    },
+    {
+      "name": "Ars Technica",
+      "category": "tech news",
+      "url": "https://arstechnica.com/gadgets/2026/11/after-15-months-with-grapheneos-i-wont-go-back-to-stock-android/",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 18203,
+          "ms": 407,
+          "coverage": 0.9864864864864865,
+          "precision": 0.9282868525896414
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 18203,
+          "ms": 327,
+          "coverage": 0.9864864864864865,
+          "precision": 0.9282868525896414
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 25780,
+          "ms": 322,
+          "coverage": 0.9594594594594594,
+          "precision": 0.5790190735694822
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 26181,
+          "ms": 461,
+          "coverage": 0.9594594594594594,
+          "precision": 0.5798657718120805
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 18085,
+          "ms": 0,
+          "coverage": 0.9864864864864865,
+          "precision": 0.9516129032258065
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 18171,
+          "ms": 0,
+          "coverage": 0.9864864864864865,
+          "precision": 0.9478957915831663
+        }
+      },
+      "rawChars": 229528
+    },
+    {
+      "name": "TechCrunch",
+      "category": "tech news",
+      "url": "https://techcrunch.com/2026/11/30/automattics-troubles-continue-with-more-layoffs-sources-say/",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 2663,
+          "ms": 295,
+          "coverage": 0.9333333333333333,
+          "precision": 0.8648648648648649
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 2663,
+          "ms": 178,
+          "coverage": 0.9333333333333333,
+          "precision": 0.8648648648648649
+        },
+        "readability": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 3387,
+          "ms": 81,
+          "coverage": 0.9333333333333333,
+          "precision": 0.5670103092783505
+        },
+        "jina": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 3572,
+          "ms": 421,
+          "coverage": 0.9333333333333333,
+          "precision": 0.5339805825242718
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 2572,
+          "ms": 0,
+          "coverage": 0.9333333333333333,
+          "precision": 0.8873239436619719
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 2579,
+          "ms": 0,
+          "coverage": 0.9333333333333333,
+          "precision": 0.9027777777777778
+        }
+      },
+      "rawChars": 233036
+    },
+    {
+      "name": "Engadget",
+      "category": "tech news",
+      "url": "https://www.engadget.com/gaming/best-handheld-gaming-system-140018863.html",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 54268,
+          "ms": 304,
+          "coverage": 1,
+          "precision": 0.9597544338335607
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 54268,
+          "ms": 230,
+          "coverage": 1,
+          "precision": 0.9597544338335607
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 83882,
+          "ms": 151,
+          "coverage": 0.975,
+          "precision": 0.5368072787427626
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 84202,
+          "ms": 6343,
+          "coverage": 0.975,
+          "precision": 0.5356113627006999
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 54279,
+          "ms": 2,
+          "coverage": 1,
+          "precision": 0.9910958904109589
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 54318,
+          "ms": 2,
+          "coverage": 1,
+          "precision": 0.9890560875512996
+        }
+      },
+      "rawChars": 184151
+    },
+    {
+      "name": "Cloudflare blog",
+      "category": "tech blog",
+      "url": "https://blog.cloudflare.com/search-for-agents/",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 10000,
+          "ms": 475,
+          "coverage": 1,
+          "precision": 0.960431654676259
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 10000,
+          "ms": 414,
+          "coverage": 1,
+          "precision": 0.960431654676259
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 12772,
+          "ms": 191,
+          "coverage": 0.9428571428571428,
+          "precision": 0.6740947075208914
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 12929,
+          "ms": 685,
+          "coverage": 0.9428571428571428,
+          "precision": 0.654054054054054
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 9608,
+          "ms": 0,
+          "coverage": 0.8857142857142857,
+          "precision": 0.9457364341085271
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 9480,
+          "ms": 1,
+          "coverage": 0.8857142857142857,
+          "precision": 0.926923076923077
+        }
+      },
+      "rawChars": 319853
+    },
+    {
+      "name": "GitHub blog",
+      "category": "tech blog",
+      "url": "https://github.blog/ai-and-ml/generative-ai/how-ai-code-generation-works/",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 16833,
+          "ms": 245,
+          "coverage": 0.9859154929577465,
+          "precision": 0.9419354838709677
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 16833,
+          "ms": 156,
+          "coverage": 0.9859154929577465,
+          "precision": 0.9419354838709677
+        },
+        "readability": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 19219,
+          "ms": 114,
+          "coverage": 0.971830985915493,
+          "precision": 0.7802607076350093
+        },
+        "jina": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 40229,
+          "ms": 1402,
+          "coverage": 0.971830985915493,
+          "precision": 0.7403169014084507
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 16733,
+          "ms": 0,
+          "coverage": 0.9859154929577465,
+          "precision": 0.9826086956521739
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 33166,
+          "ms": 1,
+          "coverage": 0.9859154929577465,
+          "precision": 0.9846659364731654
+        }
+      },
+      "rawChars": 222647
+    },
+    {
+      "name": "Mozilla Hacks",
+      "category": "tech blog",
+      "url": "https://hacks.mozilla.org/2026/05/behind-the-scenes-hardening-firefox/",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 15387,
+          "ms": 245,
+          "coverage": 1,
+          "precision": 0.9694117647058823
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 15387,
+          "ms": 311,
+          "coverage": 1,
+          "precision": 0.9694117647058823
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 17505,
+          "ms": 213,
+          "coverage": 0.9830508474576272,
+          "precision": 0.7942973523421588
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 18617,
+          "ms": 1245,
+          "coverage": 0.9830508474576272,
+          "precision": 0.7662835249042146
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 15214,
+          "ms": 1,
+          "coverage": 1,
+          "precision": 0.9857482185273159
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 15933,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.9726651480637813
+        }
+      },
+      "rawChars": 53660
+    },
+    {
+      "name": "Smashing Magazine",
+      "category": "tech blog",
+      "url": "https://www.smashingmagazine.com/2026/11/desktop-wallpaper-calendars-december-2026/",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 16036,
+          "ms": 301,
+          "coverage": 1,
+          "precision": 0.8650442477876106
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 16036,
+          "ms": 364,
+          "coverage": 1,
+          "precision": 0.8650442477876106
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 131160,
+          "ms": 131,
+          "coverage": 1,
+          "precision": 0.045923379174852653
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 131645,
+          "ms": 646,
+          "coverage": 1,
+          "precision": 0.04575483239540005
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 16076,
+          "ms": 1,
+          "coverage": 1,
+          "precision": 0.9932432432432432
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 16128,
+          "ms": 1,
+          "coverage": 1,
+          "precision": 0.9865771812080537
+        }
+      },
+      "rawChars": 371492
+    },
+    {
+      "name": "Stripe blog",
+      "category": "tech blog",
+      "url": "https://stripe.com/blog/custom-software-specialized-workflows-and-other-new-growth-paths-from-saas-platform-summit",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 6818,
+          "ms": 331,
+          "coverage": 1,
+          "precision": 0.9528795811518325
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 6818,
+          "ms": 318,
+          "coverage": 1,
+          "precision": 0.9528795811518325
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 7569,
+          "ms": 156,
+          "coverage": 0.9310344827586207,
+          "precision": 0.8066037735849056
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 44929,
+          "ms": 719,
+          "coverage": 0.9310344827586207,
+          "precision": 0.13225058004640372
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 6786,
+          "ms": 1,
+          "coverage": 1,
+          "precision": 0.9680851063829787
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 17404,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.42201834862385323
+        }
+      },
+      "rawChars": 406486
+    },
+    {
+      "name": "Quanta Magazine",
+      "category": "science",
+      "url": "https://www.quantamagazine.org/does-behavior-emerge-from-beyond-the-physical-world-20261130/",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 16480,
+          "ms": 235,
+          "coverage": 0.9696969696969697,
+          "precision": 0.9606986899563319
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 16480,
+          "ms": 197,
+          "coverage": 0.9696969696969697,
+          "precision": 0.9606986899563319
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 17296,
+          "ms": 96,
+          "coverage": 0.9696969696969697,
+          "precision": 0.9008264462809917
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 17667,
+          "ms": 406,
+          "coverage": 0.9696969696969697,
+          "precision": 0.8866396761133604
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 16291,
+          "ms": 1,
+          "coverage": 0.9696969696969697,
+          "precision": 0.9734513274336283
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 16535,
+          "ms": 1,
+          "coverage": 0.9696969696969697,
+          "precision": 0.982532751091703
+        }
+      },
+      "rawChars": 247779
+    },
+    {
+      "name": "Nature news",
+      "category": "science",
+      "url": "https://www.nature.com/articles/d41586-026-03889-0",
+      "results": {
+        "linkbrief": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": 0,
+          "ms": 2156,
+          "error": "Too many redirects: https://www.nature.com/articles/d41586-026-03889-0"
+        },
+        "linkbrief, no site rules": {
+          "ok": false,
+          "found": 0,
+          "of": 3,
+          "chars": 0,
+          "ms": 2133,
+          "error": "Too many redirects: https://www.nature.com/articles/d41586-026-03889-0"
+        },
+        "readability": {
+          "ok": true,
+          "found": 0,
+          "of": 3,
+          "chars": 229,
+          "ms": 96,
+          "coverage": 0,
+          "precision": 0
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 5519,
+          "ms": 17898,
+          "coverage": 0.9259259259259259,
+          "precision": 0.8
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 0,
+          "of": 3,
+          "chars": 229,
+          "ms": 0,
+          "coverage": 0,
+          "precision": 0
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 4872,
+          "ms": 0,
+          "coverage": 0.9259259259259259,
+          "precision": 0.9555555555555556
+        }
+      },
+      "rawChars": 3036
+    },
+    {
+      "name": "GOV.UK",
+      "category": "gov",
+      "url": "https://www.gov.uk/government/news/major-defence-investment-summit-brings-total-private-investment-into-uk-defence-this-year-to-16-billion",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 6970,
+          "ms": 100,
+          "coverage": 0.9629629629629629,
+          "precision": 0.9076923076923077
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 6970,
+          "ms": 58,
+          "coverage": 0.9629629629629629,
+          "precision": 0.9076923076923077
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 6865,
+          "ms": 25,
+          "coverage": 0.9629629629629629,
+          "precision": 1
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 7008,
+          "ms": 313,
+          "coverage": 0.9629629629629629,
+          "precision": 0.958974358974359
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 6865,
+          "ms": 0,
+          "coverage": 0.9629629629629629,
+          "precision": 1
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 6870,
+          "ms": 0,
+          "coverage": 0.9629629629629629,
+          "precision": 0.9789473684210527
+        }
+      },
+      "rawChars": 81175
+    },
+    {
+      "name": "NASA",
+      "category": "gov",
+      "url": "https://www.nasa.gov/news-release/nasa-science-cargo-launch-aboard-northrop-grumman-crs-25/",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2760,
+          "ms": 265,
+          "coverage": 1,
+          "precision": 0.9230769230769231
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2760,
+          "ms": 193,
+          "coverage": 1,
+          "precision": 0.9230769230769231
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2816,
+          "ms": 128,
+          "coverage": 1,
+          "precision": 0.9240506329113924
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 33017,
+          "ms": 746,
+          "coverage": 1,
+          "precision": 0.09206349206349207
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 2554,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.9859154929577465
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 11133,
+          "ms": 1,
+          "coverage": 1,
+          "precision": 0.29304029304029305
+        }
+      },
+      "rawChars": 279795
+    },
+    {
+      "name": "Rust book",
+      "category": "docs",
+      "url": "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 25464,
+          "ms": 107,
+          "coverage": 1,
+          "precision": 0.9324324324324325
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 25464,
+          "ms": 91,
+          "coverage": 1,
+          "precision": 0.9324324324324325
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 28507,
+          "ms": 79,
+          "coverage": 1,
+          "precision": 0.8437935843793585
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 29720,
+          "ms": 384,
+          "coverage": 1,
+          "precision": 0.795601552393273
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 26556,
+          "ms": 1,
+          "coverage": 1,
+          "precision": 0.9547511312217195
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 26161,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.9518796992481203
+        }
+      },
+      "rawChars": 55826
+    },
+    {
+      "name": "Effective Go",
+      "category": "docs",
+      "url": "https://go.dev/doc/effective_go",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 97967,
+          "ms": 528,
+          "coverage": 0.994413407821229,
+          "precision": 0.9706450366937042
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 97967,
+          "ms": 514,
+          "coverage": 0.994413407821229,
+          "precision": 0.9706450366937042
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 101157,
+          "ms": 484,
+          "coverage": 0.9916201117318436,
+          "precision": 0.9596619285439877
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 107545,
+          "ms": 643,
+          "coverage": 0.9916201117318436,
+          "precision": 0.8936473947180585
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 100461,
+          "ms": 4,
+          "coverage": 0.994413407821229,
+          "precision": 0.9725338491295938
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 101038,
+          "ms": 2,
+          "coverage": 0.994413407821229,
+          "precision": 0.9938791124713083
+        }
+      },
+      "rawChars": 142872
+    },
+    {
+      "name": "Node.js learn",
+      "category": "docs",
+      "url": "https://nodejs.org/en/learn/getting-started/introduction-to-nodejs",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 4202,
+          "ms": 189,
+          "coverage": 1,
+          "precision": 0.9298245614035088
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 4202,
+          "ms": 181,
+          "coverage": 1,
+          "precision": 0.9298245614035088
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 4511,
+          "ms": 107,
+          "coverage": 1,
+          "precision": 0.8211382113821138
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 4768,
+          "ms": 3278,
+          "coverage": 1,
+          "precision": 0.7633587786259542
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 4077,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.9454545454545454
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 4142,
+          "ms": 1,
+          "coverage": 1,
+          "precision": 0.9279279279279279
+        }
+      },
+      "rawChars": 91147
+    },
+    {
+      "name": "Django overview",
+      "category": "docs",
+      "url": "https://docs.djangoproject.com/en/5.2/intro/overview/",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 11387,
+          "ms": 263,
+          "coverage": 1,
+          "precision": 0.9276315789473685
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 11387,
+          "ms": 198,
+          "coverage": 1,
+          "precision": 0.9276315789473685
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 12931,
+          "ms": 153,
+          "coverage": 0.9736842105263158,
+          "precision": 0.7703488372093024
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 14286,
+          "ms": 2251,
+          "coverage": 0.9736842105263158,
+          "precision": 0.6725888324873096
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 11449,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.9867549668874173
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 11330,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.9834983498349835
+        }
+      },
+      "rawChars": 64326
+    },
+    {
+      "name": "PostgreSQL tutorial",
+      "category": "docs",
+      "url": "https://www.postgresql.org/docs/current/tutorial-arch.html",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 1989,
+          "ms": 193,
+          "coverage": 0.9,
+          "precision": 0.8727272727272727
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 1989,
+          "ms": 188,
+          "coverage": 0.9,
+          "precision": 0.8727272727272727
+        },
+        "readability": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 1879,
+          "ms": 179,
+          "coverage": 0.9,
+          "precision": 1
+        },
+        "jina": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 2073,
+          "ms": 3224,
+          "coverage": 0.9,
+          "precision": 0.8448275862068966
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 1879,
+          "ms": 0,
+          "coverage": 0.9,
+          "precision": 1
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 1953,
+          "ms": 1,
+          "coverage": 0.9,
+          "precision": 0.9259259259259259
+        }
+      },
+      "rawChars": 16783
+    },
+    {
+      "name": "TypeScript handbook",
+      "category": "docs",
+      "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 27219,
+          "ms": 451,
+          "coverage": 1,
+          "precision": 0.903954802259887
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 27219,
+          "ms": 521,
+          "coverage": 1,
+          "precision": 0.903954802259887
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 39723,
+          "ms": 241,
+          "coverage": 0.9891304347826086,
+          "precision": 0.5318181818181819
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 41273,
+          "ms": 1869,
+          "coverage": 0.9891304347826086,
+          "precision": 0.4953429297205758
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 27401,
+          "ms": 1,
+          "coverage": 1,
+          "precision": 0.9174964438122333
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 26581,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.9161931818181818
+        }
+      },
+      "rawChars": 324412
+    },
+    {
+      "name": "Stanford Encyclopedia",
+      "category": "reference",
+      "url": "https://plato.stanford.edu/entries/consciousness/",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 124899,
+          "ms": 484,
+          "coverage": 0.9978354978354979,
+          "precision": 0.9979879275653923
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 124899,
+          "ms": 350,
+          "coverage": 0.9978354978354979,
+          "precision": 0.9979879275653923
+        },
+        "readability": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 125293,
+          "ms": 981,
+          "coverage": 0.9978354978354979,
+          "precision": 0.9908309455587393
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 128412,
+          "ms": 1984,
+          "coverage": 0.9978354978354979,
+          "precision": 0.9498327759197325
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 124821,
+          "ms": 3,
+          "coverage": 0.9978354978354979,
+          "precision": 0.999712395743457
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 124853,
+          "ms": 2,
+          "coverage": 0.9978354978354979,
+          "precision": 0.9994249568717654
+        }
+      },
+      "rawChars": 181378
+    },
+    {
+      "name": "CDC flu",
+      "category": "reference",
+      "url": "https://www.cdc.gov/flu/about/index.html",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 7484,
+          "ms": 104,
+          "coverage": 0.8823529411764706,
+          "precision": 0.8480392156862745
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 7484,
+          "ms": 106,
+          "coverage": 0.8823529411764706,
+          "precision": 0.8480392156862745
+        },
+        "readability": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 8490,
+          "ms": 58,
+          "coverage": 0.8823529411764706,
+          "precision": 0.7532467532467533
+        },
+        "jina": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 10137,
+          "ms": 15841,
+          "coverage": 0.8823529411764706,
+          "precision": 0.6035714285714285
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 7465,
+          "ms": 0,
+          "coverage": 0.8823529411764706,
+          "precision": 0.98
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 2,
+          "of": 3,
+          "chars": 8007,
+          "ms": 1,
+          "coverage": 0.8823529411764706,
+          "precision": 0.9069767441860465
+        }
+      },
+      "rawChars": 73291
+    },
+    {
+      "name": "Mayo Clinic",
+      "category": "reference",
+      "url": "https://www.mayoclinic.org/diseases-conditions/common-cold/symptoms-causes/syc-20351605",
+      "results": {
+        "linkbrief": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 10356,
+          "ms": 705,
+          "coverage": 1,
+          "precision": 0.47368421052631576
+        },
+        "linkbrief, no site rules": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 10356,
+          "ms": 928,
+          "coverage": 1,
+          "precision": 0.47368421052631576
+        },
+        "readability": {
+          "ok": true,
+          "found": 1,
+          "of": 3,
+          "chars": 650,
+          "ms": 1116,
+          "coverage": 0.11538461538461539,
+          "precision": 0.8823529411764706
+        },
+        "jina": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 30848,
+          "ms": 9926,
+          "coverage": 1,
+          "precision": 0.19026047565118911
+        },
+        "readability, links removed": {
+          "ok": true,
+          "found": 1,
+          "of": 3,
+          "chars": 650,
+          "ms": 0,
+          "coverage": 0.11538461538461539,
+          "precision": 0.8823529411764706
+        },
+        "jina, links removed": {
+          "ok": true,
+          "found": 3,
+          "of": 3,
+          "chars": 14595,
+          "ms": 0,
+          "coverage": 1,
+          "precision": 0.49732620320855614
+        }
+      },
+      "rawChars": 1721602
+    }
+  ]
+}
