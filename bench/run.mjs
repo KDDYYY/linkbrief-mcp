@@ -25,7 +25,8 @@ import { sites as rules } from "../sites.mjs";
 const bare = await import("../page.mjs?no-site-rules");
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
-const set = process.argv.includes("--holdout") ? "-holdout" : "";
+const set = process.argv.includes("--holdout") ? "-holdout" : process.argv.includes("--english") ? "-en" : "";
+const lang = set === "-en" ? "English" : "Korean";
 const { built, sites } = JSON.parse(fs.readFileSync(path.join(dir, `sites${set}.json`), "utf8"));
 const visibleFile = path.join(dir, `visible${set}.json`);
 const visible = fs.existsSync(visibleFile) ? JSON.parse(fs.readFileSync(visibleFile, "utf8")) : {};
@@ -47,6 +48,14 @@ async function download(url) {
 }
 
 const turndown = new TurndownService({ headingStyle: "atx" });
+// linkbrief leaves link addresses out by default; the "links removed" rows give the others the same condition
+// (images dropped, [text](url) -> text, bare addresses removed), from the same reply, so no second request.
+const noLinks = (text) => text
+  .replace(/!\[[^\]]*\]\((?:[^()\s]|\([^)]*\))*(?:\s+"[^"]*")?\)/g, "")
+  .replace(/\[([^\]]*)\]\((?:[^()\s]|\([^)]*\))*(?:\s+"[^"]*")?\)/g, "$1")
+  .replace(/<?https?:\/\/[^\s<>)\]]+>?/g, "");
+const replies = new Map();
+const once = (name, url) => { const key = `${name} ${url}`; if (!replies.has(key)) replies.set(key, tools[name](url)); return replies.get(key); };
 const tools = {
   async linkbrief(url) {
     return (await fetchText(url, { links: false })).text;
@@ -68,8 +77,10 @@ const tools = {
     if (!res.ok) throw new Error(`HTTP ${res.status}: ${text.slice(0, 80)}`);
     return text;
   },
+  async "readability, links removed"(url) { return noLinks(await once("readability", url)); },
+  async "jina, links removed"(url) { return noLinks(await once("jina", url)); },
 };
-if (!useJina) delete tools.jina;
+if (!useJina) { delete tools.jina; delete tools["jina, links removed"]; }
 
 const saved = reportOnly ? JSON.parse(fs.readFileSync(path.join(dir, `results${set}.json`), "utf8")) : null;
 // Article paragraphs: the front 60% of the visible paragraphs, where the article sits before comments.
@@ -92,7 +103,7 @@ let lastJina = 0;
 for (const site of saved ? [] : sites) {
   const row = { name: site.name, category: site.category, url: site.url, results: {} };
   try { row.rawChars = (await download(site.url)).html.length; } catch { row.rawChars = null; }
-  for (const [name, run] of Object.entries(tools)) {
+  for (const name of Object.keys(tools)) {
     if (name === "jina") { // free tier: 20 requests a minute
       const wait = lastJina + 3200 - Date.now();
       if (wait > 0) await new Promise((r) => setTimeout(r, wait));
@@ -100,7 +111,7 @@ for (const site of saved ? [] : sites) {
     }
     const started = Date.now();
     try {
-      const text = await run(site.url);
+      const text = await once(name, site.url);
       const n = norm(text);
       const found = site.facts.filter((f) => n.includes(norm(f))).length;
       row.results[name] = { ok: true, found, of: site.facts.length, chars: text.length, ms: Date.now() - started, ...quality(site.name, text) };
@@ -167,8 +178,8 @@ const tunedNames = sites.filter((x) => x.tuned).map((x) => x.name);
 const untuned = scored.filter((r) => !tunedNames.includes(r.name));
 const untunedScore = (name) => untuned.reduce((a, r) => a + r.results[name].found, 0) / untuned.reduce((a, r) => a + r.results[name].of, 0);
 const md = [
-  `# Benchmark${set ? " (pages chosen after development)" : ""}: ${scored.length} Korean web pages`,
-  ...(set ? ["", "These pages were listed (bench/sources-holdout.json, committed before any run) on sites linkbrief was never fixed for and has no rule for, and were run once. They are not used to change linkbrief."] : []),
+  `# Benchmark${set ? " (pages chosen after development)" : ""}: ${scored.length} ${lang} web pages`,
+  ...(set ? ["", `These pages were listed (bench/sources${set}.json, committed before any run) on sites linkbrief was never fixed for and has no rule for. They are not used to change linkbrief.`] : []),
   "",
   `Answer facts built ${built} from what Chrome shows on each page (\`bench/build.mjs\`); run ${(saved?.run || new Date().toISOString()).slice(0, 10)} with \`node bench/run.mjs${set ? " --holdout" : ""}\`.`,
   "Each page has 3 facts: short pieces of its main text, spread over the article (a few were picked by hand where the automatic pick landed in comments or a preview of another article). A tool scores a fact when the piece is in its output, ignoring spaces and Markdown formatting.",
@@ -184,7 +195,7 @@ const md = [
   `95% range: the facts-found share when the scored pages are resampled 10,000 times (bootstrap over pages; fixed seed). linkbrief's lead over the others, in percentage points: ${lead.join("; ")}. A range that includes 0 means this many pages cannot tell the two apart.`,
   "",
   ...(tunedNames.length ? [`Without the ${tunedNames.length} pages linkbrief was fixed for during its development (${tunedNames.join(", ")}), facts found over ${untuned.length} pages: ${toolNames.map((k) => `${k} ${pct(untunedScore(k))}`).join(", ")}.`, ""] : []),
-  "Characters, not tokens: Korean text costs roughly one token per 1–2 characters depending on the model's tokenizer.",
+  lang === "English" ? "Characters, not tokens: English text costs roughly one token per 4 characters." : "Characters, not tokens: Korean text costs roughly one token per 1–2 characters depending on the model's tokenizer.",
   ...(toolNames.includes("webfetch") ? ["", "webfetch is Claude Code's built-in WebFetch, run through Claude Code (it cannot be scripted): one call per page asking whether the page contains each fact and for the sentence that holds it; a fact counts only when that sentence contains it. It returns a model's answer rather than the page, so it has no output size, and on long pages it passes on only the first part word for word and summarizes the rest. Raw answers: `bench/webfetch.json`."] : []),
   "",
   "## Per page",

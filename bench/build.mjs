@@ -11,7 +11,9 @@ import { findBrowser } from "../browser.mjs";
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
 // --holdout: the pages chosen after development (sources-holdout.json), never used to change linkbrief.
-const set = process.argv.includes("--holdout") ? "-holdout" : "";
+const set = process.argv.includes("--holdout") ? "-holdout" : process.argv.includes("--english") ? "-en" : "";
+// --english: English pages chosen after development (sources-en.json); paragraphs must be English instead of Korean.
+const english = set === "-en";
 const sources = JSON.parse(fs.readFileSync(path.join(dir, `sources${set}.json`), "utf8"));
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36";
 const puppeteer = (await import("puppeteer-core")).default;
@@ -22,7 +24,7 @@ async function render(url) {
   try {
     await page.setUserAgent(UA);
     await page.goto(url, { waitUntil: "networkidle2", timeout: 40000 }).catch(() => {});
-    return await page.evaluate(() => {
+    return await page.evaluate((english) => {
       // Page furniture by tag or role, checked below <body> only. Class names are not used: wrappers often carry
       // words like "nav-open"; the largest block of paragraphs beats short sidebar headlines anyway.
       const OUT_TAG = /^(NAV|HEADER|FOOTER|ASIDE)$/;
@@ -33,7 +35,7 @@ async function render(url) {
         }
         return false;
       };
-      const BOILER = /기자|입력|수정|송고|구독|저작권|무단|전재|재배포|ⓒ|©|copyright|로그인|회원가입|고객센터|사업자|개인정보|이용약관|광고|공유|좋아요|바로가기|더보기|뉴스레터/i;
+      const BOILER = english ? /subscribe|sign up|sign in|log in|newsletter|cookie|copyright|all rights reserved|©|advertis|privacy policy|terms of (use|service)|read more|share this|follow us/i : /기자|입력|수정|송고|구독|저작권|무단|전재|재배포|ⓒ|©|copyright|로그인|회원가입|고객센터|사업자|개인정보|이용약관|광고|공유|좋아요|바로가기|더보기|뉴스레터/i;
       const visible = (el) => { const r = el.getBoundingClientRect(); const s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && s.display !== "none"; };
       const own = (el) => [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join(" ").replace(/\s+/g, " ").trim();
       // Visible paragraphs of 60+ characters in reading order: sidebar and "most read" headlines are shorter.
@@ -45,7 +47,7 @@ async function render(url) {
         const paragraph = /^(P|LI|DD|TD|BLOCKQUOTE)$/.test(el.tagName) || own(el).length >= 20;
         if (/^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE)$/.test(el.tagName) || !paragraph || !visible(el) || isOut(el)) continue;
         for (const l of el.innerText.split(/\n+|(?<=[.!?。])\s+/).map((t) => t.replace(/\s+/g, " ").trim())) {
-          if (l.length < 60 || !/[가-힣]{4}/.test(l) || BOILER.test(l) || seen.has(l) || (l.match(/\d/g) || []).length > l.length / 3) continue;
+          if (l.length < 60 || !(english ? /[A-Za-z]{4}/ : /[가-힣]{4}/).test(l) || BOILER.test(l) || seen.has(l) || (l.match(/\d/g) || []).length > l.length / 3) continue;
           seen.add(l);
           lines.push(l);
         }
@@ -60,7 +62,7 @@ async function render(url) {
         links,
         main: document.body.innerText,
       };
-    });
+    }, english);
   } finally {
     await page.close();
   }
