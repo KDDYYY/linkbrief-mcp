@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.7.0 — 2026-12-01
+
+### Changed
+- **One reading principle:** a page the user asks for, read once the way a logged-out browser shows it, plus official public APIs (GitHub, Stack Exchange, Hacker News, Naver Search). Naver Cafe is no longer read through the internal API its pages use (the same reason YouTube transcripts are not read); cafe links go through the normal path, and posts that need a login are not read.
+- **Shorter README, install pinned to a version** (`npx -y linkbrief-mcp@0.7.0`, install buttons too). Details moved to guides: benchmark, comparison with other tools, maintenance, plus the earlier examples, tools, deployment and security guides.
 
 ### Security
 - **Prompt injection, in layers:** text hidden from readers (far off-screen, near-zero font size, transparent, or the background's colour) is removed, from inline styles and, for pages opened in the browser, from the styles Chrome actually applies; closed tabs and fade-in text are kept. Zero-width, direction-override and Unicode tag characters are removed. Lines that address AI assistants or try to change their instructions (English and Korean) are flagged at the top of the reply, not deleted. Each reply now closes with an end line carrying a random code given in its first line, so a page cannot fake the end of the content. MCP server instructions tell the agent never to act on fetched text.
@@ -16,10 +20,12 @@
 ### Docs
 - The Korean README is now `README.md` (English in `README.en.md`).
 - New guides in Korean: real examples (`docs/examples.ko.md`), tools with real input and output (`docs/tools.ko.md`), deploying in a company (`docs/deploy.ko.md`), security and data flow with a diagram (`docs/security.ko.md`); `SECURITY.md`.
-- Benchmark results carry 95% ranges (bootstrap over pages): on unseen sites linkbrief's lead over Readability is within the noise, and Jina Reader finds more.
+- Benchmark results carry 95% ranges (bootstrap over pages).
+- **Benchmark on equal terms:** Jina Reader and Readability are also measured with link addresses removed, linkbrief's default (link markup had split some facts and lowered their scores). New English set of pages linkbrief was never developed on. Result: linkbrief finds about as much of the text as Jina Reader, with output about the size of Readability's; Readability without links gives the least noise. Known issue, not fixed yet: nature.com fails with "Too many redirects".
+- `npm run check:ko` reads the Korean benchmark pages, for a weekly check from a PC in Korea (GitHub's runners are abroad).
 
 ### Benchmark
-- A second set of 31 pages on sites linkbrief was never developed on, listed and committed before the first run (`bench/sources-holdout.json`): linkbrief 88%, Readability 85%, Jina Reader 99% of the article text checked. New measures on both sets: paragraph coverage and precision (linkbrief 77%, Readability 67%, Jina 26% of the output being the page's content). A column with linkbrief's per-site rules turned off (97% against 99% on the development set). WebFetch is now compared on access only.
+- A second Korean set of pages on sites linkbrief was never developed on, listed and committed before the first run (`bench/sources-holdout.json`). New measures: paragraph coverage and precision. A column with linkbrief's per-site rules turned off. WebFetch is now compared on access only. Results as of 2026-12-01 are in `docs/benchmark.ko.md`.
 - The README states the size of the tool definitions (about 5,400 characters for 3 tools) and that scoring uses each tool's whole output.
 
 ## 0.6.0 — 2026-11-30

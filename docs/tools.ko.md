@@ -7,6 +7,7 @@ MCP로 linkbrief를 직접 쓰는 개발자를 위한 문서입니다. 아래 �
 - [fetch_pages](#fetch_pages): 여러 링크, 일부 실패
 - [fetch_site](#fetch_site): 문서 사이트, 시간 제한과 남은 페이지
 - [search_naver](#search_naver)
+- [읽을 수 있는 것](#읽을-수-있는-것)
 - [오류와 재시도](#오류와-재시도)
 
 ## 응답의 공통 모양
@@ -276,6 +277,23 @@ Naver news search for "전세 사기 예방": 3 of about 12,345 results. Read on
 - **`sort`:** `sim`(정확도순)과 `date`(최신순)가 있습니다.
 - **키가 틀리면:** `Naver search failed: Authentication failed. (024)`처럼 네이버가 준 이유가 돌아옵니다.
 - **위 응답 모양:** 키 없이 만든 테스트에서 확인한 형식입니다. 실제 검색 결과는 사용자 키로만 볼 수 있습니다.
+
+## 읽을 수 있는 것
+
+| | |
+|---|---|
+| ✅ 웹 페이지 | 모든 언어. JavaScript 페이지는 설치된 Chrome·Edge로. Shift_JIS, GBK, Big5, EUC-KR 등 |
+| ✅ 개발자 사이트 | GitHub 이슈·PR·코드 파일 · Stack Overflow·Stack Exchange · Hacker News · arXiv · `llms.txt` 문서 사이트 |
+| ✅ 문서 | PDF, Word, PowerPoint, Excel, 한글(.hwp, .hwpx), 페이지에 첨부된 문서. 스캔 PDF는 페이지 이미지를 에이전트가 직접 읽음 |
+| ✅ 쇼핑몰 | 카테고리·검색 목록: 상품마다 한 줄(이름·설명·가격·쿠폰가), 숨겨진 사양표는 제외 |
+| ✅ 이미지 속 글 | 이미지로 올린 채용공고·포스터·공지: 에이전트가 이미지를 직접 봅니다 |
+| ✅ 국내 사이트 | 네이버 블로그, 네이버·다음 뉴스, 나무위키, 티스토리, 브런치, 벨로그. 네이버 공식 API로 네이버 검색(키 선택) |
+| ✅ 뉴스 페이지 | 일부 언론사가 기사 위에 붙이는 "AI 요약" 패널은 빼고 기사 본문을 읽습니다 |
+| ❌ 미지원 | 로그인·봇 확인이 필요한 페이지(Medium, Reddit), Google 검색 결과, AI가 읽지 말라고 한 사이트. YouTube 자막·네이버 카페 내부 API처럼 사이트가 공개하지 않은 경로 ([읽는 원칙](security.ko.md#어떤-사이트를-읽고-어떤-사이트를-거절하나)) |
+
+**문서 링크.** PDF, `.docx`, `.pptx`, `.xlsx`, `.hwp`, `.hwpx` 링크를 붙여 넣으세요. 다운로드 링크에서 오른쪽 클릭 → *링크 주소 복사*. 관공서식 다운로드 링크(`download.do?fileId=…`)도 파일 이름이나 첫 바이트로 알아봅니다. 내 PC에 있는 파일은 에이전트에 직접 첨부하면 됩니다.
+
+![arXiv 논문 PDF를 linkbrief로 읽어 한국어 4줄로 요약하는 과정](images/pdf-demo.gif)
 
 ## 오류와 재시도
 

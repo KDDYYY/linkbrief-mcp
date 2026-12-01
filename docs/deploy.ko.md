@@ -153,6 +153,7 @@ npx -y linkbrief-mcp@0.7.0 read https://ko.wikipedia.org/wiki/김치 --max 1000
 
 | 증상 | 원인과 해결 |
 |---|---|
+| 에이전트가 "링크를 열 수 없다"고 함 | 에이전트를 다시 시작하고 `/mcp`에서 `linkbrief` 연결 확인. "linkbrief로 읽어 줘"라고 말해도 됩니다 |
 | `EBADENGINE`, 문법 오류 | Node가 22.12보다 낮습니다 |
 | `UNABLE_TO_GET_ISSUER_CERT_LOCALLY`, `self signed certificate` | 회사가 HTTPS를 가로챕니다. 설치는 `cafile`, 실행은 `NODE_EXTRA_CA_CERTS` |
 | `Could not reach …: ETIMEDOUT` | 실행 프록시(`HTTPS_PROXY`)가 MCP 설정의 `env`에 없습니다 |

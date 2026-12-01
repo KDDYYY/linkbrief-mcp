@@ -1,7 +1,7 @@
 {
   "name": "linkbrief-mcp",
   "mcpName": "io.github.KDDYYY/linkbrief-mcp",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "MCP server that lets Claude, Codex and other agents read any link (web pages, PDFs, Office files, JavaScript pages) as clean Markdown from your own computer: the article, not the page. Handles any language and legacy encodings.",
   "type": "module",
   "bin": {
