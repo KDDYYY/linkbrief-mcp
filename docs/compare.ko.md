@@ -1,5 +1,7 @@
 # 다른 도구와 비교
 
+**한국어** | [English](compare.md)
+
 링크를 읽어 AI 에이전트에게 넘기는 도구들을 비교합니다. 각 도구의 공식 문서를 2026-12-01에 확인했습니다. 문서에 없는 것은 "문서에 없음"으로 적었고, 추측해서 채우지 않았습니다. 본문을 얼마나 잘 가져오는지의 숫자는 [벤치마크](../bench/RESULTS-holdout.md)에 있습니다.
 
 | | linkbrief | 공식 fetch MCP | Jina Reader | Firecrawl | Claude Code WebFetch |

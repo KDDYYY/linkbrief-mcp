@@ -16,7 +16,7 @@ For Claude Code, Claude Desktop, Cursor, Codex and other MCP clients. Give it a 
 ## Why linkbrief
 
 - **Documents and Korean sites.** Reads PDFs, Word, Excel, PowerPoint and Hangul .hwp/.hwpx, including the documents attached to a page, tables kept. Opens Naver and major Korean news sites that Claude Code's built-in WebFetch refused (9 in our test).
-- **On your PC, free.** No API key, no account, no cost; pages are fetched by your own PC. linkbrief sends your data nowhere, but what it reads goes to your agent's AI model like anything else in the conversation ([data flow](docs/security.ko.md)).
+- **On your PC, free.** No API key, no account, no cost; pages are fetched by your own PC. linkbrief sends your data nowhere, but what it reads goes to your agent's AI model like anything else in the conversation ([data flow](docs/security.md)).
 - **Safe by default.** Private networks are blocked, instructions hidden in pages for AI agents (prompt injection) are removed or flagged (this lowers the risk, it cannot remove it), and documents are parsed in an isolated worker.
 
 ## Install
@@ -35,7 +35,7 @@ claude mcp add linkbrief -s user '--' cmd /c npx -y linkbrief-mcp@0.7.0
 
 Reopen Claude Code and check `/mcp` shows `linkbrief`. [![Install in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=linkbrief&config=eyJjb21tYW5kIjoibnB4IC15IGxpbmticmllZi1tY3BAMC43LjAifQ%3D%3D) [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=linkbrief&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22linkbrief-mcp%400.7.0%22%5D%7D)
 
-Claude Desktop: double-click `linkbrief.mcpb` from the [latest release](https://github.com/KDDYYY/linkbrief-mcp/releases/latest). Other clients and company setups: [deployment guide](docs/deploy.ko.md) (Korean). To update, read the [changelog](CHANGELOG.md) and change the version.
+Claude Desktop: double-click `linkbrief.mcpb` from the [latest release](https://github.com/KDDYYY/linkbrief-mcp/releases/latest). Other clients and company setups: [deployment guide](docs/deploy.md). To update, read the [changelog](CHANGELOG.md) and change the version.
 
 ## What you can ask
 
@@ -45,7 +45,7 @@ It can also return only the passages about one thing (`find`), a long page's out
 
 ## How well does it read?
 
-On 28 English and 30 Korean pages from sites it was never developed on, linkbrief found as much of the article text as Jina Reader (90% and 89% against 93% and 89%; the differences are within the error ranges), with output about the size of the usual Readability approach. It still misses about 10% of the text on unseen sites, and Readability with links removed gives the least noise. Method, all results and limits: [benchmark](docs/benchmark.ko.md) (Korean), [English results](bench/RESULTS-en.md). Features compared with the official fetch MCP, Jina Reader, Firecrawl and WebFetch: [comparison](docs/compare.ko.md).
+On 28 English and 30 Korean pages from sites it was never developed on, linkbrief found as much of the article text as Jina Reader (90% and 89% against 93% and 89%; the differences are within the error ranges), with output about the size of the usual Readability approach. It still misses about 10% of the text on unseen sites, and Readability with links removed gives the least noise. Method, all results and limits: [benchmark](docs/benchmark.md), [English results](bench/RESULTS-en.md). Features compared with the official fetch MCP, Jina Reader, Firecrawl and WebFetch: [comparison](docs/compare.md).
 
 ## What it reads
 
@@ -53,7 +53,7 @@ A page the user asks for, read once, the way a browser that is not logged in sho
 
 ## More
 
-Guides are in Korean for now: [real examples](docs/examples.ko.md), [tools and their real output](docs/tools.ko.md), [benchmark](docs/benchmark.ko.md), [comparison](docs/compare.ko.md), [deployment](docs/deploy.ko.md), [security and data flow](docs/security.ko.md), [maintenance](docs/maintenance.ko.md). Report a site that doesn't work with an [issue](https://github.com/KDDYYY/linkbrief-mcp/issues/new?template=site-not-working.yml); security problems: [SECURITY.md](SECURITY.md).
+Guides: [real examples](docs/examples.md), [tools and their real output](docs/tools.md), [benchmark](docs/benchmark.md), [comparison](docs/compare.md), [deployment](docs/deploy.md), [security and data flow](docs/security.md), [maintenance](docs/maintenance.md). Report a site that doesn't work with an [issue](https://github.com/KDDYYY/linkbrief-mcp/issues/new?template=site-not-working.yml); security problems: [SECURITY.md](SECURITY.md).
 
 ## License
 

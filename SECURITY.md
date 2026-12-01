@@ -12,6 +12,6 @@ Only the latest release gets security fixes. / 보안 수정은 최신 릴리스
 
 ## What linkbrief protects against / linkbrief가 막는 것
 
-Data flow, threat model, known limits and how to verify them yourself: [docs/security.ko.md](docs/security.ko.md).
+Data flow, threat model, known limits and how to verify them yourself: [docs/security.md](docs/security.md).
 
 데이터 흐름, 위협 모델, 알려진 한계, 직접 확인하는 방법: [docs/security.ko.md](docs/security.ko.md).

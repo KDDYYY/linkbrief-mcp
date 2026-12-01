@@ -19,7 +19,7 @@
 - `find`: the share shown never passes 100% and is of the text searched (the section, with `section`); a passage with matches in several sections names each. Outline previews keep escaped characters (`HTTPS_PROXY`).
 
 ### Docs
-- The Korean README is now `README.md` (English in `README.en.md`).
+- The Korean README is now `README.md` (English in `README.en.md`). Every guide is in Korean (`*.ko.md`) and English.
 - New guides in Korean: real examples (`docs/examples.ko.md`), tools with real input and output (`docs/tools.ko.md`), deploying in a company (`docs/deploy.ko.md`), security and data flow with a diagram (`docs/security.ko.md`); `SECURITY.md`.
 - Benchmark results carry 95% ranges (bootstrap over pages).
 - **Benchmark on equal terms:** Jina Reader and Readability are also measured with link addresses removed, linkbrief's default (link markup had split some facts and lowered their scores). New English set of pages linkbrief was never developed on. Result: linkbrief finds about as much of the text as Jina Reader, with output about the size of Readability's; Readability without links gives the least noise.- `npm run check:ko` reads the Korean benchmark pages, for a weekly check from a PC in Korea (GitHub's runners are abroad).
