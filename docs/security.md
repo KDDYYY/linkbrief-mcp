@@ -90,7 +90,7 @@ Logs go only to standard error, which the agent receives; nothing is written to 
 | A malicious page makes the agent read your network (router, internal servers, cloud metadata) | Private, loopback, link-local, CGNAT and metadata addresses and their IPv6 forms are refused, on the URL, on every redirect, and at the moment of connection | `test.mjs`, `test-http.mjs` |
 | DNS rebinding (one address when checked, another when connecting) | The address actually connected to is checked again; the browser goes through the guard proxy | `test.mjs` (proxy unit test) |
 | Prompt injection | Hidden text and invisible characters removed, text addressed to AI flagged, random-code fence, MCP server instructions; [details below](#prompt-injection) | `test.mjs`, `test-http.mjs`, real-browser test |
-| Documents built to exhaust memory (zip bombs, huge PDFs) | Download caps (web 5 MB, documents 30 MB), 60 MB decompression cap, documents parsed in a worker (768 MB, 60 s) | `test.mjs`, `test-http.mjs`, fuzz test |
+| Documents built to exhaust memory (zip bombs, huge PDFs) | Download caps (web 5 MB, documents 30 MB), 60 MB decompression cap, documents parsed in a worker (768 MB, 60 s, two at a time) | `test.mjs`, `test-http.mjs`, fuzz test |
 | Pages or documents that never finish | 20 s per request, 45 s in the browser, 60 s per document | `test-http.mjs` |
 | Data leaking between sites | A new browsing context per page (no shared cookies or storage) | `test.mjs` (real browser) |
 | Supply chain (a swapped package) | Built on GitHub Actions and published with npm provenance; no dependency runs install scripts | `npm audit signatures` |
@@ -102,7 +102,7 @@ Logs go only to standard error, which the agent receives; nothing is written to 
 - **Prompt injection, fully.** Research has no reliable filter; linkbrief lowers the risk. Keep your agent's approval prompts on for commands, file changes and messages.
 - **JavaScript in the browser.** JavaScript pages run their scripts in a real Chrome, with Chrome's sandbox on. Where that is not allowed, `LINKBRIEF_BROWSER=off`.
 - **The document worker is not a sandbox.** A parser flaw beyond memory and time limits would run with linkbrief's permissions. The parsers are all JavaScript (pdf.js, fflate, cfb, linkedom); no native code reads the files.
-- **Private-network blocking behind a company proxy.** The proxy resolves names, so internal addresses must be blocked in its rules too.
+- **DNS rebinding behind a company proxy.** With `HTTPS_PROXY` set, the check before the request (resolving the name and refusing private addresses) still runs, but the proxy resolves the name again to connect, so the connection-time check is missing. Closing that gap would mean bypassing the proxy or connecting by IP address, which breaks company proxies that filter by host name, so linkbrief doesn't. Block connections to private addresses in the proxy (most company proxies can).
 
 ## Details
 

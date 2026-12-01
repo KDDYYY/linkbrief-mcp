@@ -762,8 +762,10 @@ export async function withHostSlot(url, fn) {
 // exhaust memory or to loop forever (a PDF, an Office or Hangul file from any site) stops that thread, and the
 // server keeps answering. Not a security sandbox: the worker runs with this process's permissions.
 const PARSE_LIMITS = { timeoutMs: 60_000, memoryMb: 768 };
+// At most two at a time (the per-site slot, keyed "documents"): ten attachments or PDFs in one call would
+// otherwise start ten workers allowed 768 MB each.
 export function parseDocument(bytes, kind, { timeoutMs = PARSE_LIMITS.timeoutMs, memoryMb = PARSE_LIMITS.memoryMb } = {}) {
-  return new Promise((resolve, reject) => {
+  return withHostSlot("parse://documents", () => new Promise((resolve, reject) => {
     const worker = new Worker(new URL("./parse-worker.mjs", import.meta.url), { resourceLimits: { maxOldGenerationSizeMb: memoryMb } });
     const done = (fn, value) => { clearTimeout(timer); worker.terminate(); fn(value); };
     const timer = setTimeout(() => done(reject, new Error(`Reading this document took more than ${timeoutMs / 1000} seconds and was stopped`)), timeoutMs);
@@ -771,7 +773,7 @@ export function parseDocument(bytes, kind, { timeoutMs = PARSE_LIMITS.timeoutMs,
     worker.once("error", (err) => done(reject, err.code === "ERR_WORKER_OUT_OF_MEMORY" ? new Error(`Reading this document needed more than ${memoryMb} MB and was stopped`) : err));
     const copy = new Uint8Array(bytes); // its own buffer, handed over without another copy
     worker.postMessage({ kind, bytes: copy }, [copy.buffer]);
-  });
+  }));
 }
 
 export async function pdfToMarkdown(bytes) {

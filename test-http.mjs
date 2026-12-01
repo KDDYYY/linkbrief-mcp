@@ -390,6 +390,9 @@ delete process.env.LINKBRIEF_ROBOTS;
     await assert.rejects(parseDocument(Buffer.from("not a hwp file"), "hwp"), /^Error: Not a readable \.hwp file$/);
     await assert.rejects(parseDocument(pdf, "pdf", { timeoutMs: 1 }), /took more than 0\.001 seconds and was stopped/);
     assert.match((await parseDocument(pdf, "pdf")).markdown, /Worker PDF text/, "still works after a stopped one");
+    // Five at once: all finish, two at a time (the time limit starts when a parse starts, not while it waits).
+    const five = await Promise.all(Array.from({ length: 5 }, () => parseDocument(pdf, "pdf", { timeoutMs: 20_000 })));
+    assert.ok(five.every((p) => /Worker PDF text/.test(p.markdown)));
   }
 
   // Prompt injection: hidden text and invisible characters removed and said first; text addressed to AI flagged.
