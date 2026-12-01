@@ -903,7 +903,7 @@ function fetchCached(raw, { links = true, render = false } = {}) {
   const hit = cache.get(key);
   if (hit && Date.now() - hit.at < CACHE_MS) return hit.promise;
   // Always a promise: normalizeUrl can throw (bad URL, refused site) and fetch_pages relies on rejections.
-  // API-backed sites (Naver Cafe) skip the browser: rendering only yields the app's empty frame.
+  // Sites read through their official API (GitHub, Stack Exchange, Hacker News) skip the browser.
   const useBrowser = () => render && !loaderFor(raw);
   const promise = Promise.resolve().then(() => (useBrowser() ? fetchRendered(normalizeUrl(raw), links) : fetchUncached(raw, { links })));
   cache.delete(key); // re-insert so an expired entry moves to the newest end for eviction
@@ -950,9 +950,8 @@ function browserRetryable(message, url) {
   return Object.assign(new Error(message), { browserUrl: url });
 }
 
-// Sites whose page is an empty app shell (Naver Cafe) are read from the JSON API the page itself uses.
-// JSON from a site's public API, with the same private-address guard. Error bodies are returned too
-// (Naver Cafe answers 401 with a reason) so the site loader can explain them.
+// JSON from a site's official public API (sites.mjs `load`, search_naver), with the same private-address guard.
+// Error bodies are returned too, so the caller can say why (Naver Search's errorMessage).
 export async function getJson(url, headers) {
   await assertPublicUrl(url);
   const res = await get(url, null, headers);
@@ -972,7 +971,7 @@ async function fetchRobotsText(url) {
 export const robotsAllow = (url) => robotsAllows(url, fetchRobotsText);
 export const robotsBlocked = (url) => new Error(`robots.txt on ${new URL(url).host} asks automated tools not to read ${url}`);
 
-// Sites read through their own API (sites.mjs `load`): Naver Cafe, GitHub issues/PRs, Stack Exchange, Hacker News.
+// Sites read through their official public API (sites.mjs `load`): GitHub issues/PRs, Stack Exchange, Hacker News.
 export const loaderFor = (raw) => sites.find((s) => s.load && s.match(new URL(raw)));
 
 async function fetchViaLoader(site, u, links) {
