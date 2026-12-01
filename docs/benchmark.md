@@ -66,7 +66,7 @@ Pages linkbrief was checked against while it was built, so the set favours it; f
   - On unseen sites (Korean and English), the difference between linkbrief and Jina is within the 95% range: **they cannot be told apart.**
   - The lead over Readability sits at the edge of the range (Korean −2 to +17, English 0 to +15).
   - Only on the development set is linkbrief clearly ahead of Readability (+14, range 5 to 24).
-- **Size:** about the same as Readability with links removed, 15–60% less than Jina with links removed, and 2–6 times less than Jina as is.
+- **Size:** about the same as Readability with links removed, 10–60% less than Jina with links removed, and 2–6 times less than Jina as is.
 - **Precision:**
   - **Readability with links removed is the cleanest.**
   - linkbrief adds a source line, previous/next links and an attachment list, which count against it here: useful to an agent, noise when only the article counts.

@@ -68,6 +68,20 @@ npm install -g linkbrief-mcp@0.7.0
 # MCP 설정에는 "command": "linkbrief-mcp"
 ```
 
+**의존성까지 고정하려면:**
+- `npx`와 `npm install -g`는 linkbrief의 버전만 고정합니다. linkbrief가 쓰는 라이브러리(의존성)는 허용 범위 안의 최신 버전을 받습니다. 2026-12-01에 설치해 보니 148개 중 6개가 저장소의 잠금 파일보다 새 버전이었습니다.
+- 모든 버전을 고정하려면 폴더에 설치하고, 그때 생기는 `package-lock.json`을 보관해 `npm ci`로 설치하세요.
+
+```bash
+mkdir linkbrief && cd linkbrief
+npm init -y && npm install linkbrief-mcp@0.7.0   # package-lock.json이 생깁니다
+# 다른 PC에는 이 폴더의 package.json과 package-lock.json을 복사한 뒤
+npm ci                                           # 잠금 파일 그대로 설치
+# MCP 설정: "command": "node", "args": ["<폴더>/node_modules/linkbrief-mcp/server.mjs"]
+```
+
+- 어느 방법이든 npm 레지스트리를 믿는 구조라는 점은 같습니다. 받은 배포물은 아래 `npm audit signatures`로 확인할 수 있습니다.
+
 **버전 규칙** (1.0 이전):
 
 | 바뀌는 숫자 | 뜻 | 예 |

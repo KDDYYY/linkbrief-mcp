@@ -68,6 +68,20 @@ npm install -g linkbrief-mcp@0.7.0
 # in the MCP configuration: "command": "linkbrief-mcp"
 ```
 
+**Pinning the dependencies too:**
+- `npx` and `npm install -g` pin linkbrief's own version only. The libraries it uses (its dependencies) are installed at the newest version their ranges allow. On 2026-12-01, 6 of 148 came out newer than the repository's lockfile.
+- To pin every version, install into a folder, keep the `package-lock.json` that creates, and install with `npm ci`:
+
+```bash
+mkdir linkbrief && cd linkbrief
+npm init -y && npm install linkbrief-mcp@0.7.0   # creates package-lock.json
+# on other PCs, copy this folder's package.json and package-lock.json, then
+npm ci                                           # installs exactly the lockfile
+# MCP configuration: "command": "node", "args": ["<folder>/node_modules/linkbrief-mcp/server.mjs"]
+```
+
+- Either way, you trust the npm registry. Check what you received with `npm audit signatures` (below).
+
 **Version rules** (before 1.0):
 
 | Number that changes | Meaning | Example |

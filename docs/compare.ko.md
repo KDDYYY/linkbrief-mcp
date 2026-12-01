@@ -22,6 +22,19 @@
 
 <sub>¹ Anthropic 공식 문서가 아니라, Claude Code 동작을 분석한 공개 글에 따른 내용입니다. 이 확인에서 거절된 도메인은 "Claude Code is unable to fetch from …"이 됩니다. 우리 벤치마크에서는 주요 한국 사이트 9곳이 이렇게 거절됐습니다.</sub>
 
+<a id="webfetch"></a>
+## WebFetch가 열지 못한 국내 페이지 (2026-11-30)
+
+벤치마크의 국내 개발용 페이지 51곳을 Claude Code의 WebFetch로 열어 본 결과입니다. WebFetch의 동작은 Anthropic이 수시로 바꿀 수 있으므로, 이 목록은 측정한 날 기준입니다.
+
+| 결과 | 사이트 (페이지 수) |
+|---|---|
+| WebFetch가 거절 ("Claude Code is unable to fetch from …") | 네이버 블로그, 네이버 뉴스, 연합뉴스 (2), 한겨레, 중앙일보, 동아일보, 조선일보, KBS, 매일경제: 9개 사이트, 10페이지 |
+| 사이트가 HTTP 403으로 막음 | 나무위키 (2), 위키독스: 다른 도구도 모두 막혀 점수에서 뺀 페이지 |
+| 빈 앱 화면이나 로그인 화면만 받음 | 기술 블로그 1곳, 채용 사이트 2곳 |
+
+점수를 매긴 51곳 기준으로 13곳을 열지 못했습니다. linkbrief는 내 PC에서 직접 받기 때문에 앞의 9개 사이트를 엽니다. 다만 공식 fetch MCP처럼 내 PC에서 받는 다른 도구도 마찬가지로 열 수 있습니다. 원본 기록은 [bench/webfetch.json](../bench/webfetch.json)에 있습니다.
+
 ## 어떤 도구를 고르면 되나
 
 - **한국 사이트, 공공기관 공지, 한글 문서를 자주 읽는다면:** linkbrief가 맞습니다. .hwp·.hwpx와 첨부 문서를 읽는 도구는 표에서 linkbrief뿐입니다.

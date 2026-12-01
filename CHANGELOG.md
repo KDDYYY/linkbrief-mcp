@@ -20,6 +20,7 @@
 
 ### Docs
 - The Korean README is now `README.md` (English in `README.en.md`). Every guide is in Korean (`*.ko.md`) and English.
+- Wording matched to what is true: the document worker prevents hangs and is not a security sandbox (no longer listed as a safety feature); a pinned version stops unannounced updates but does not pin dependencies (the deployment guide shows how to pin those with a lockfile and `npm ci`); the WebFetch comparison carries its date and site list; the benchmark summary is a small table with 95% ranges; the README names the AI opt-out signals recognized (and that TDM reservation is not), says copyright and terms are the user's to judge, and what is kept on disk.
 - New guides in Korean: real examples (`docs/examples.ko.md`), tools with real input and output (`docs/tools.ko.md`), deploying in a company (`docs/deploy.ko.md`), security and data flow with a diagram (`docs/security.ko.md`); `SECURITY.md`.
 - Benchmark results carry 95% ranges (bootstrap over pages).
 - **Benchmark on equal terms:** Jina Reader and Readability are also measured with link addresses removed, linkbrief's default (link markup had split some facts and lowered their scores). New English set of pages linkbrief was never developed on. Result: linkbrief finds about as much of the text as Jina Reader, with output about the size of Readability's; Readability without links gives the least noise.- `npm run check:ko` reads the Korean benchmark pages, for a weekly check from a PC in Korea (GitHub's runners are abroad).

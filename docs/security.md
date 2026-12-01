@@ -28,6 +28,11 @@ One principle: **the page the user asks for, read once, the way a browser that i
 - **Not used:** a site's internal APIs, the addresses a page calls behind the scenes to draw itself. Since 0.7.0, Naver Cafe posts are not read through such an API; cafe links are opened like any page, and posts that need a login are not read.
 - **YouTube transcripts:** not read, by the same principle. Transcripts are not in the page, the public YouTube Data API gives captions only to a video's owner, the only other way is an internal address, and the terms of service forbid automated access.
 - **Terms of service:** they differ by site, and many portals restrict automated collection. linkbrief is not a collector: it reads one page the user picked, at that moment, sends at most two requests to a site at a time, and stores and accumulates nothing. Whether a particular site's terms forbid even that remains the user's judgment.
+- **Copyright:** what linkbrief reads belongs to its authors. Whether passing it to an AI model and summarizing, sharing or republishing it fits copyright law and each site's terms is for the user, or a company's legal team, to judge. linkbrief puts the source (site, author, date, address) on every result to help credit it.
+- **AI opt-out signals recognized:**
+  - robots.txt rules blocking the assistant in use (`Claude-User`, `ChatGPT-User`, `Perplexity-User`);
+  - `noai` in the page's `<meta name="robots">` or the `X-Robots-Tag` header.
+  - **Not recognized:** TDM reservation (TDMRep's `tdm-reservation` header or `/.well-known/tdmrep.json`), other markings such as `noimageai`, and the wording of terms of use itself.
 
 ## Data flow
 

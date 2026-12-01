@@ -15,13 +15,13 @@ For Claude Code, Claude Desktop, Cursor, Codex and other MCP clients. Give it a 
 
 ## Why linkbrief
 
-- **Documents and Korean sites.** Reads PDFs, Word, Excel, PowerPoint and Hangul .hwp/.hwpx, including the documents attached to a page, tables kept. Opens Naver and major Korean news sites that Claude Code's built-in WebFetch refused (9 in our test).
-- **On your PC, free.** No API key, no account, no cost; pages are fetched by your own PC. linkbrief sends your data nowhere, but what it reads goes to your agent's AI model like anything else in the conversation ([data flow](docs/security.md)).
-- **Safe by default.** Private networks are blocked, instructions hidden in pages for AI agents (prompt injection) are removed or flagged (this lowers the risk, it cannot remove it), and documents are parsed in an isolated worker.
+- **Documents and Korean sites.** Reads PDFs, Word, Excel, PowerPoint and Hangul .hwp/.hwpx, including the documents attached to a page, tables kept. Because pages are fetched from your PC, it opens the Naver and Korean news pages Claude Code's built-in WebFetch could not ([list, measured 2026-11-30](docs/compare.md#webfetch)).
+- **On your PC, free.** No API key, no account, no cost; pages are fetched by your own PC. linkbrief sends your data nowhere, but what it reads goes to your agent's AI model like anything else in the conversation ([data flow](docs/security.md)). The only thing kept on your PC is the text of a page you check for changes, and only when you use that feature (at most 200 pages; can be turned off).
+- **Safe by default.** Private networks are blocked, and instructions hidden in pages for AI agents (prompt injection) are removed or flagged. This lowers the risk; it cannot remove it.
 
 ## Install
 
-Needs [Node.js](https://nodejs.org) 22.12+. Write the version, so only a release you have checked runs:
+Needs [Node.js](https://nodejs.org) 22.12+. With the version written out, an unannounced update can't change its behaviour; the libraries it uses (its dependencies) are not pinned by this, though. To pin those too, see the [deployment guide](docs/deploy.md#pinning-and-updating).
 
 ```bash
 claude mcp add linkbrief -s user -- npx -y linkbrief-mcp@0.7.0
@@ -41,15 +41,32 @@ Claude Desktop: double-click `linkbrief.mcpb` from the [latest release](https://
 
 Talk to your agent as usual and include the link: *"Summarize this paper and list its contributions: https://arxiv.org/pdf/…"*.
 
-It can also return only the passages about one thing (`find`), a long page's outline and one section (`outline`, `section`), several links at once, a docs site, a notice with its attachments, the next book in a series, the comments under an article, what changed since your last read, and Naver search results (free key). In Claude Code, `/` lists ready-made requests such as `/mcp__linkbrief__summarize`.
+It can also return only the passages about one thing (`find`), a long page's outline and one section (`outline`, `section`), several links at once, a docs site, a notice with its attachments, the next book in a series, the comments under an article, what changed since your last read (the page's text is then kept in your cache folder), and Naver search results (free key). In Claude Code, `/` lists ready-made requests such as `/mcp__linkbrief__summarize`.
 
 ## How well does it read?
 
-On 28 English and 30 Korean pages from sites it was never developed on, linkbrief found as much of the article text as Jina Reader (90% and 89% against 93% and 89%; the differences are within the error ranges), with output about the size of the usual Readability approach. It still misses about 10% of the text on unseen sites, and Readability with links removed gives the least noise. Method, all results and limits: [benchmark](docs/benchmark.md), [English results](bench/RESULTS-en.md). Features compared with the official fetch MCP, Jina Reader, Firecrawl and WebFetch: [comparison](docs/compare.md).
+**Its extraction is about as good as other good tools'.** What sets linkbrief apart is not quality but running on your PC, for free, with Hangul document support.
+
+Share of answer pieces taken from each article that are in the output, on sites never used in development (2026-12-01; 95% range in brackets). The other tools are measured with link addresses removed, linkbrief's own condition.
+
+| | 30 Korean pages | 28 English pages |
+|---|---:|---:|
+| linkbrief | 89% (82–96) | 90% (81–98) |
+| Jina Reader | 89% (79–98) | 93% (83–99) |
+| Readability approach (official fetch MCP and others) | 82% (72–91) | 85% (73–94) |
+
+- **Differences:** the ranges overlap, so most differences between the three cannot be told apart. On English pages Jina is 3 points higher.
+- **What is missed:** linkbrief also misses about 10% of the article.
+- **Output length:** about the same number of characters as the Readability approach, 10–60% shorter than Jina with links removed.
+
+Method, all results and limits: [benchmark](docs/benchmark.md), [English results](bench/RESULTS-en.md). Features compared with the official fetch MCP, Jina Reader, Firecrawl and WebFetch: [comparison](docs/compare.md).
 
 ## What it reads
 
 A page the user asks for, read once, the way a browser that is not logged in shows it, plus official public APIs (GitHub, Stack Exchange, Hacker News, Naver Search). Not read: sites that ask AI assistants not to read them, pages behind a login or a bot check, and sites' internal APIs (so no YouTube transcripts).
+
+- **"Ask AI assistants not to read":** robots.txt rules blocking `Claude-User`, `ChatGPT-User` or `Perplexity-User`, and `noai` in the robots meta tag or `X-Robots-Tag` header. TDM reservation (TDMRep, `tdm-reservation`) is not recognized.
+- **Copyright and terms:** what it reads belongs to its authors. linkbrief only reads the page you picked, when you pick it. Whether passing it to an AI and summarizing, sharing or republishing it fits each site's terms and copyright law is for you, or your company's legal team, to judge. Details: [security and data flow](docs/security.md#what-it-reads-and-what-it-refuses).
 
 ## More
 

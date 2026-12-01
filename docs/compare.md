@@ -22,6 +22,19 @@ Tools that read a link for an AI agent, compared from each one's own documentati
 
 <sub>¹ From public analyses of how Claude Code works, not from Anthropic's documentation. Domains refused at that check give "Claude Code is unable to fetch from …"; in our benchmark, 9 major Korean sites were refused this way.</sub>
 
+<a id="webfetch"></a>
+## Korean pages WebFetch could not open (2026-11-30)
+
+The 51 Korean development pages of the benchmark, opened with Claude Code's WebFetch. Anthropic can change WebFetch's behaviour at any time, so this list is as of that day.
+
+| Result | Sites (pages) |
+|---|---|
+| Refused by WebFetch ("Claude Code is unable to fetch from …") | Naver Blog, Naver News, Yonhap (2), Hankyoreh, JoongAng, Dong-A, Chosun, KBS, Maeil Business: 9 sites, 10 pages |
+| Blocked by the site with HTTP 403 | Namuwiki (2), WikiDocs: every tool was blocked, so these were not scored |
+| Got only an empty app shell or a login page | One tech blog, two job sites |
+
+Of the 51 scored pages, 13 could not be opened. linkbrief opens the 9 sites above because it fetches from your PC, but so do other tools that fetch from your PC, such as the official fetch MCP. Raw record: [bench/webfetch.json](../bench/webfetch.json).
+
 ## Which one to pick
 
 - **You often read Korean sites, public notices or Hangul documents:** linkbrief. It is the only tool in the table that reads .hwp/.hwpx and attached documents.
