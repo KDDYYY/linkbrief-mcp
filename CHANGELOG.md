@@ -12,6 +12,7 @@
 - **Documents in a worker:** PDF, Office and Hangul files are parsed in a worker thread with a 768 MB memory cap and a 60-second limit; a file built to exhaust memory or loop forever stops that thread, not the server.
 
 ### Fixed
+- Cookies set for a whole site (`Domain=`) during redirects are sent back to its other hosts, so sites that sign the visitor in through a separate host (nature.com via idp.nature.com) no longer fail with "Too many redirects". Found on the English unseen benchmark set; disclosed in the benchmark guide.
 - A page whose scripts keep the browser busy after loading no longer hangs the request: dialogs are dismissed, and the render has a 45-second limit overall.
 - Short screen-reader labels and tooltips ("사이트 이동경로", "인쇄하기") are removed before the article is chosen, so pages too short for Readability (press releases that are mostly attachments) no longer show them; the banner every Korean government site carries is dropped too.
 - Sphinx documentation headings lose their "¶" permalink sign.
@@ -21,8 +22,7 @@
 - The Korean README is now `README.md` (English in `README.en.md`).
 - New guides in Korean: real examples (`docs/examples.ko.md`), tools with real input and output (`docs/tools.ko.md`), deploying in a company (`docs/deploy.ko.md`), security and data flow with a diagram (`docs/security.ko.md`); `SECURITY.md`.
 - Benchmark results carry 95% ranges (bootstrap over pages).
-- **Benchmark on equal terms:** Jina Reader and Readability are also measured with link addresses removed, linkbrief's default (link markup had split some facts and lowered their scores). New English set of pages linkbrief was never developed on. Result: linkbrief finds about as much of the text as Jina Reader, with output about the size of Readability's; Readability without links gives the least noise. Known issue, not fixed yet: nature.com fails with "Too many redirects".
-- `npm run check:ko` reads the Korean benchmark pages, for a weekly check from a PC in Korea (GitHub's runners are abroad).
+- **Benchmark on equal terms:** Jina Reader and Readability are also measured with link addresses removed, linkbrief's default (link markup had split some facts and lowered their scores). New English set of pages linkbrief was never developed on. Result: linkbrief finds about as much of the text as Jina Reader, with output about the size of Readability's; Readability without links gives the least noise.- `npm run check:ko` reads the Korean benchmark pages, for a weekly check from a PC in Korea (GitHub's runners are abroad).
 
 ### Benchmark
 - A second Korean set of pages on sites linkbrief was never developed on, listed and committed before the first run (`bench/sources-holdout.json`). New measures: paragraph coverage and precision. A column with linkbrief's per-site rules turned off. WebFetch is now compared on access only. Results as of 2026-12-01 are in `docs/benchmark.ko.md`.

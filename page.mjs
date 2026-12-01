@@ -980,22 +980,38 @@ async function fetchViaLoader(site, u, links) {
   return result(u.href, { ...meta, markdown: md }); // same shape as every other page (no images or attachments)
 }
 
+// Cookies for one request's redirects: store(host, set-cookie header), header(host) -> Cookie header or null.
+export function cookieJar() {
+  const jar = new Map(); // "domain name" -> { domain, name, value }
+  const sends = (host, domain) => host === domain || host.endsWith(`.${domain}`);
+  return {
+    store(host, setCookie) {
+      const [, name, value] = setCookie.match(/^([^=;\s]+)=([^;]*)/) || [];
+      const given = /;\s*domain=\.?([^;\s]+)/i.exec(setCookie)?.[1]?.toLowerCase();
+      const domain = given && given.includes(".") && sends(host, given) ? given : host;
+      if (name) jar.set(`${domain} ${name}`, { domain, name, value });
+    },
+    header(host) {
+      return [...jar.values()].filter((c) => sends(host, c.domain)).map((c) => `${c.name}=${c.value}`).join("; ") || null;
+    },
+  };
+}
+
 async function fetchPlain(raw, { links }) {
   if (process.env.LINKBRIEF_ROBOTS === "always" && !(await robotsAllow(normalizeUrl(raw)))) throw robotsBlocked(raw);
   const loader = loaderFor(raw);
   if (loader) return fetchViaLoader(loader, new URL(raw), links);
   let url = normalizeUrl(raw);
-  // Some sites (Brunch) set a cookie and redirect to the same URL; without it they loop forever.
-  // shortcut: cookies are kept per host for this one request only and ignore Path/Domain/Expires.
-  const jar = new Map();
+  // Some sites set a cookie and redirect until it comes back: Brunch to the same URL, Nature through a sign-in
+  // host (idp.nature.com) that sets it for all of .nature.com. Without it they loop forever.
+  // shortcut: cookies live for this one request's redirects only and ignore Path/Expires; Domain is honoured
+  // when it is this host or a parent of it with a dot (no public-suffix list, so "co.kr" passes).
+  const jar = cookieJar();
   for (let hop = 0; ; hop++) {
     await assertPublicUrl(url);
-    const host = new URL(url).host;
-    const res = await get(url, jar.get(host) && [...jar.get(host)].map(([k, v]) => `${k}=${v}`).join("; "));
-    for (const c of res.headers.getSetCookie()) {
-      const [, k, v] = c.match(/^([^=;\s]+)=([^;]*)/) || [];
-      if (k) jar.set(host, (jar.get(host) || new Map()).set(k, v));
-    }
+    const host = new URL(url).hostname;
+    const res = await get(url, jar.header(host));
+    for (const c of res.headers.getSetCookie()) jar.store(host, c);
     const location = res.headers.get("location");
     if (res.status >= 300 && res.status < 400 && location) {
       if (hop >= MAX_REDIRECTS) throw new Error(`Too many redirects: ${raw}`);

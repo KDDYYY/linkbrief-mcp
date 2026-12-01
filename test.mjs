@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import zlib from "node:zlib";
-import { attachmentName, extract, guardedLookup, stripInvisible, steeringPassages, imageSize, pixelTiles, toMarkdown, withHostSlot, paginate, isBlockedIp, assertPublicUrl, readBody, formatPage, pdfToMarkdown, isBotWall, fetchText, outline, section, crawlSite, find } from "./page.mjs";
+import { attachmentName, cookieJar, extract, guardedLookup, stripInvisible, steeringPassages, imageSize, pixelTiles, toMarkdown, withHostSlot, paginate, isBlockedIp, assertPublicUrl, readBody, formatPage, pdfToMarkdown, isBotWall, fetchText, outline, section, crawlSite, find } from "./page.mjs";
 import http from "node:http";
 import { closeBrowser, findBrowser, renderPage, sliceImage } from "./browser.mjs";
 
@@ -585,6 +585,21 @@ const makeHwp = (paragraphs, { flags = 1 } = {}) => {
   assert.match(await ask(picky.port, `GET http://asked.example:${port}/ok HTTP/1.1\r\nHost: asked.example\r\n\r\n`), /hello \/ok/);
   picky.close();
   target.close();
+}
+
+// Cookies across a redirect chain: Domain= reaches sibling hosts (a sign-in host setting it for the whole site),
+// but never another site or a bare top-level domain; host-only cookies stay on their host.
+{
+  const jar = cookieJar();
+  jar.store("idp.nature.com", "idp_session=abc; Domain=.nature.com; Path=/; Secure; HttpOnly");
+  jar.store("idp.nature.com", "only_here=1; Path=/");
+  jar.store("idp.nature.com", "evil=1; Domain=example.org");
+  jar.store("idp.nature.com", "tld=1; Domain=com");
+  assert.equal(jar.header("www.nature.com"), "idp_session=abc");
+  assert.equal(jar.header("idp.nature.com"), "idp_session=abc; only_here=1; evil=1; tld=1");
+  assert.equal(jar.header("example.org"), null);
+  jar.store("idp.nature.com", "idp_session=new; Domain=nature.com");
+  assert.equal(jar.header("nature.com"), "idp_session=new", "a later cookie replaces the earlier one");
 }
 
 // Prompt injection: hidden text removed and counted, invisible characters stripped, AI-addressed text flagged
