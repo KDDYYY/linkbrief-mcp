@@ -30,6 +30,8 @@ export function stackExchangeSite(host) {
   return host === "mathoverflow.net" ? host : host.replace(/\.com$/, "");
 }
 
+const GOOGLE_FILE = /^\/(document|spreadsheets|presentation)\/(?:u\/\d+\/)?d\/(?!e\/)([\w-]+)(?:\/|$)/;
+
 export const sites = [
   {
     // Issue and PR pages are heavy apps; the API gives the description, every comment and the changed files.
@@ -127,6 +129,17 @@ export const sites = [
     rewrite: (u) => `https://arxiv.org/pdf/${u.pathname.slice("/abs/".length)}`,
   },
   {
+    // The viewer draws the text with JavaScript; "File > Download", open to anyone with a public link, has all of it.
+    // Published pages (/d/e/.../pub) are plain web pages and stay as they are.
+    name: "google-docs",
+    match: (u) => u.hostname === "docs.google.com" && GOOGLE_FILE.test(u.pathname),
+    rewrite(u) {
+      const [, kind, id] = GOOGLE_FILE.exec(u.pathname);
+      const format = { document: "export?format=docx", spreadsheets: "export?format=xlsx", presentation: "export/pptx" }[kind];
+      return `https://docs.google.com/${kind}/d/${id}/${format}`;
+    },
+  },
+  {
     // Class names change every build and Readability keeps only one block of the article (3k of 44k chars).
     // Section headings keep stable ids s-1, s-2, ...: the article is the smallest element holding all of them.
     name: "namuwiki",
@@ -199,6 +212,9 @@ export const sites = [
     },
   },
 ];
+
+// The normalized address of a Google Docs, Sheets or Slides link (see "google-docs" above).
+export const isGoogleExport = (url) => /^https:\/\/docs\.google\.com\/[a-z]+\/d\/[^/]+\/export\b/.test(url);
 
 export function normalizeUrl(raw) {
   const u = new URL(raw);

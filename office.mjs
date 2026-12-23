@@ -160,7 +160,9 @@ function xlsx(files) {
     }).filter((r) => r.some(Boolean));
     if (!rows.length) return `## Sheet: ${s.name}\n\n(empty)`;
     const note = rows.length > MAX_ROWS ? `\n\n(First ${MAX_ROWS} of ${rows.length} rows.)` : "";
-    return `## Sheet: ${s.name}\n\n${table(rows.slice(0, MAX_ROWS))}${note}`;
+    // Google Sheets writes every row out to column Z: columns with nothing in any row go from the right end.
+    const width = Math.max(...rows.map((r) => r.findLastIndex(Boolean))) + 1;
+    return `## Sheet: ${s.name}\n\n${table(rows.slice(0, MAX_ROWS).map((r) => r.slice(0, width)))}${note}`;
   }).join("\n\n");
 }
 

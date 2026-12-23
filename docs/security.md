@@ -20,7 +20,7 @@ The third matters most in a company. **linkbrief does not, and cannot, stop cont
 
 One principle: **the page the user asks for, read once, the way a browser that is not logged in shows it.**
 
-- **Read:** pages anyone can see in a browser without logging in, and their attached documents. Official public APIs too (GitHub, Stack Exchange, Hacker News, Naver Search with a key).
+- **Read:** pages anyone can see in a browser without logging in, and their attached documents. Google files open to anyone with the link are fetched from the same address as the viewer's File > Download. Official public APIs too (GitHub, Stack Exchange, Hacker News, Naver Search with a key).
 - **Refused:**
   - sites whose robots.txt or `noai` marking asks AI assistants not to read them (default);
   - pages behind a login, and bot checks, which are never bypassed;

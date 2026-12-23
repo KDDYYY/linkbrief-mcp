@@ -13,7 +13,7 @@ import TurndownService from "turndown";
 import { findBrowser, renderPage, setBrowserLookup, sliceImage } from "./browser.mjs";
 import { documentKind, isGenericType, sniffKind } from "./office.mjs";
 import { aiOptOut, robotsAllows } from "./robots.mjs";
-import { normalizeUrl, pickFor, sites } from "./sites.mjs";
+import { isGoogleExport, normalizeUrl, pickFor, sites } from "./sites.mjs";
 
 const MAX_BYTES = 5 * 1024 * 1024;
 const MAX_PDF_BYTES = 30 * 1024 * 1024;
@@ -1038,6 +1038,7 @@ async function fetchPlain(raw, { links }) {
   const loader = loaderFor(raw);
   if (loader) return fetchViaLoader(loader, new URL(raw), links);
   let url = normalizeUrl(raw);
+  let shared = isGoogleExport(url) && raw; // the link people share, shown instead of the one-time download address
   // Some sites set a cookie and redirect until it comes back: Brunch to the same URL, Nature through a sign-in
   // host (idp.nature.com) that sets it for all of .nature.com. Without it they loop forever.
   // shortcut: cookies live for this one request's redirects only and ignore Path/Expires; Domain is honoured
@@ -1051,9 +1052,13 @@ async function fetchPlain(raw, { links }) {
     const location = res.headers.get("location");
     if (res.status >= 300 && res.status < 400 && location) {
       if (hop >= MAX_REDIRECTS) throw new Error(`Too many redirects: ${raw}`);
-      url = normalizeUrl(new URL(location, url).href);
+      const next = new URL(location, url);
+      if (shared && next.hostname === "accounts.google.com") throw googleNotPublic(shared);
+      url = normalizeUrl(next.href);
+      if (isGoogleExport(url)) shared ||= next.href;
       continue;
     }
+    if (shared && [401, 403].includes(res.status)) throw googleNotPublic(shared);
     if ([403, 429, 503].includes(res.status)) throw browserRetryable(`Fetch failed: HTTP ${res.status} for ${url}`, url);
     if (!res.ok) throw new Error(`Fetch failed: HTTP ${res.status} for ${url}`);
     const type = res.headers.get("content-type") || "";
@@ -1091,9 +1096,11 @@ async function fetchPlain(raw, { links }) {
       // prices). The browser's version has to be clearly longer, since short notices are real too.
       if (page.markdown.length < 500 && !page.picked && !page.images.length && !page.attachments.length) return { ...result(url, page), maybeJs: true };
     }
-    return result(url, page);
+    return result(shared || url, page);
   }
 }
+
+const googleNotPublic = (url) => new Error(`This Google file is not open to everyone, or its owner turned downloads off: ${url}. Ask the owner to share it as "Anyone with the link", or paste its text.`);
 
 const NEEDS_JS = /<noscript[^>]*>[^<]*(enable javascript|javascript (is )?(required|disabled)|requires javascript|turn on javascript|need(s)? (to enable )?javascript|자바스크립트|javascript를|javascript가)/i;
 

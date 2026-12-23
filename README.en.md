@@ -13,7 +13,7 @@ For Claude Code, Claude Desktop, Cursor, Codex and other MCP clients. Give it a 
 
 ![Claude summarizing a French Wikipedia article in English with linkbrief](docs/images/usage-en.png)
 
-- **"Summarize this notice and its attachments":** web pages, Naver blogs and news, and attached PDF, Word, Excel, PowerPoint and Hangul .hwp/.hwpx files, tables kept.
+- **"Summarize this notice and its attachments":** web pages, Naver blogs and news, and attached PDF, Word, Excel, PowerPoint and Hangul .hwp/.hwpx files, tables kept. Google Docs, Sheets and Slides with a public link too.
 - **"Find only the refund policy in this document":** long pages are read in part.
 - **"Compare these five links":** several links, or a docs site, at once.
 - **Free:** it runs on your PC. No API key, no account.

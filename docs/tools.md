@@ -281,7 +281,7 @@ Naver news search for "jeonse fraud": 3 of about 12,345 results. Read one with f
 |---|---|
 | ✅ Web pages | Any language. JavaScript pages through your installed Chrome/Edge. Shift_JIS, GBK, Big5, EUC-KR and more |
 | ✅ Developer sites | GitHub issues, PRs and code files · Stack Overflow and Stack Exchange · Hacker News · arXiv · docs sites with `llms.txt` |
-| ✅ Documents | PDF, Word, PowerPoint, Excel, Hangul (.hwp, .hwpx), and documents attached to a page. Scanned PDFs: the page images go to your agent, which reads them |
+| ✅ Documents | PDF, Word, PowerPoint, Excel, Hangul (.hwp, .hwpx), documents attached to a page, and Google Docs, Sheets and Slides shared with anyone who has the link. Scanned PDFs: the page images go to your agent, which reads them |
 | ✅ Shops | Category and search pages: one line per product (name, tagline, price, coupon price), hidden spec lists skipped |
 | ✅ Text in images | Job ads, posters and notices posted as an image: your agent sees the image itself |
 | ✅ Korean sites | Naver Blog, Naver and Daum News, Namuwiki, Tistory, Brunch, Velog; Naver Search through the official API (key needed) |

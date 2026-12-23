@@ -286,7 +286,7 @@ Naver news search for "전세 사기 예방": 3 of about 12,345 results. Read on
 |---|---|
 | ✅ 웹 페이지 | 모든 언어. JavaScript 페이지는 설치된 Chrome·Edge로. Shift_JIS, GBK, Big5, EUC-KR 등 |
 | ✅ 개발자 사이트 | GitHub 이슈·PR·코드 파일 · Stack Overflow·Stack Exchange · Hacker News · arXiv · `llms.txt` 문서 사이트 |
-| ✅ 문서 | PDF, Word, PowerPoint, Excel, 한글(.hwp, .hwpx), 페이지에 첨부된 문서. 스캔 PDF는 페이지 이미지를 에이전트가 직접 읽음 |
+| ✅ 문서 | PDF, Word, PowerPoint, Excel, 한글(.hwp, .hwpx), 페이지에 첨부된 문서, 링크가 공개된 Google 문서·시트·슬라이드. 스캔 PDF는 페이지 이미지를 에이전트가 직접 읽음 |
 | ✅ 쇼핑몰 | 카테고리·검색 목록: 상품마다 한 줄(이름·설명·가격·쿠폰가), 숨겨진 사양표는 제외 |
 | ✅ 이미지 속 글 | 이미지로 올린 채용공고·포스터·공지: 에이전트가 이미지를 직접 봅니다 |
 | ✅ 국내 사이트 | 네이버 블로그, 네이버·다음 뉴스, 나무위키, 티스토리, 브런치, 벨로그. 네이버 공식 API로 네이버 검색(키 선택) |

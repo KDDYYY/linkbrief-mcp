@@ -457,6 +457,41 @@ assert.ok(isBotWall("<html><head><title>Reddit - Prove your humanity</title></he
   assert.match(page.markdown, /was not read/);
   assert.doesNotMatch(page.markdown, /약관/);
 }
+// Google Docs, Sheets, Slides: read through the public download, shown under the shared link; private files say so.
+{
+  const g = "https://docs.google.com";
+  assert.equal(normalizeUrl(`${g}/document/d/abc_-1/edit?usp=sharing`), `${g}/document/d/abc_-1/export?format=docx`);
+  assert.equal(normalizeUrl(`${g}/spreadsheets/u/0/d/abc/edit#gid=5`), `${g}/spreadsheets/d/abc/export?format=xlsx`);
+  assert.equal(normalizeUrl(`${g}/presentation/d/abc`), `${g}/presentation/d/abc/export/pptx`);
+  for (const u of [`${g}/document/d/e/2PACX-abc/pub`, `${g}/forms/d/abc/viewform`]) assert.equal(normalizeUrl(u), u);
+
+  const cells = (row, texts) => `<row r="${row}">${texts.map((t, i) => `<c r="${"ABCD"[i]}${row}" t="inlineStr"><is><t>${t}</t></is></c>`).join("")}</row>`;
+  const xlsx = zipSync({
+    "xl/workbook.xml": strToU8('<workbook><sheets><sheet name="명단" sheetId="1" r:id="r1"/></sheets></workbook>'),
+    "xl/_rels/workbook.xml.rels": strToU8('<Relationships><Relationship Id="r1" Target="worksheets/sheet1.xml"/></Relationships>'),
+    "xl/worksheets/sheet1.xml": strToU8(`<worksheet><sheetData>${cells(1, ["이름", "부서", "", ""])}${cells(2, ["홍길동", "", "", ""])}</sheetData></worksheet>`),
+  });
+  const realFetch = globalThis.fetch, hosts = ["docs.google.com", "doc-1.googleusercontent.com", "short.example"];
+  const to = (location) => new Response(null, { status: 302, headers: { location } });
+  globalThis.fetch = async (url) => {
+    if (url.startsWith("https://short.example/")) return to(`${g}/spreadsheets/d/open/edit`);
+    if (url.includes("/d/open/export")) return to("https://doc-1.googleusercontent.com/export/one-time");
+    if (url.includes("/d/login/export")) return to("https://accounts.google.com/v3/signin");
+    if (url.includes("/d/denied/export")) return new Response("", { status: 401 });
+    return new Response(xlsx, { headers: { "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" } });
+  };
+  hosts.forEach((h) => testAllowHosts.add(h));
+  try {
+    const { text } = await fetchText(`${g}/spreadsheets/d/open/edit?usp=sharing`);
+    assert.ok(text.includes(`URL: ${g}/spreadsheets/d/open/edit?usp=sharing`), text);
+    assert.match(text, /\| 이름 \| 부서 \|\n\| --- \| --- \|\n\| 홍길동 \|  \|/, "empty columns on the right are dropped");
+    assert.ok((await fetchText("https://short.example/a")).text.includes(`URL: ${g}/spreadsheets/d/open/edit`));
+    for (const id of ["login", "denied"]) await assert.rejects(fetchText(`${g}/document/d/${id}/edit`), /not open to everyone/);
+  } finally {
+    globalThis.fetch = realFetch;
+    hosts.forEach((h) => testAllowHosts.delete(h));
+  }
+}
 // setup: installs, registers what is there, and never replaces an existing entry (it may hold the user's keys).
 {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "linkbrief setup ")); // a space, as in "C:\\Users\\Kim Dong"
