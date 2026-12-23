@@ -25,9 +25,11 @@ const turndown = new TurndownService({ headingStyle: "atx", codeBlockStyle: "fen
 // Images, embeds and widgets are noise for an LLM reader (Naver thumbnails alone doubled the size).
 // A rule, not turndown.remove(): built-in rules such as "image" win over remove().
 turndown.addRule("drop", {
-  filter: ["script", "style", "noscript", "svg", "img", "picture", "video", "audio", "iframe", "form", "button", "select"],
+  filter: ["script", "style", "noscript", "svg", "img", "picture", "video", "audio", "iframe", "button", "select"],
   replacement: () => "",
 });
+// Search boxes and sign-up forms go; a form around the page itself stays (ASP.NET pages, Korean government boards).
+turndown.addRule("form", { filter: "form", replacement: (content) => (content.trim().length >= 200 ? `\n\n${content}\n\n` : "") });
 // Links and bold/italic with no visible text (Naver spacers, image-only links) would print as "[](#)" or "****".
 turndown.addRule("emptyInline", {
   filter: (node) => /^(A|B|STRONG|I|EM)$/.test(node.nodeName) && !node.textContent.replace(ZERO_WIDTH, "").trim(),
@@ -378,13 +380,26 @@ function contentImages(html, base) {
   return [...urls];
 }
 
-// On a page of many short blocks Readability can settle on the site footer (menus, company details).
-function isSiteFooter(content, document) {
-  const footer = [...document.querySelectorAll("footer")].filter((el) => !el.closest("main, article")).map(squash).join(" ");
-  if (!footer) return false;
+// Share of an HTML fragment's text (0 to 1) that also appears in a text.
+function shareIn(content, text) {
   const lines = content.split(/<[^>]*>/).map((l) => l.replace(/\s+/g, " ").trim()).filter(Boolean);
   const size = (ls) => ls.reduce((n, l) => n + l.length, 0);
-  return size(lines.filter((l) => footer.includes(l))) > 0.8 * size(lines);
+  return size(lines.filter((l) => text.includes(l))) / (size(lines) || 1);
+}
+
+// The page's biggest list of links with details: a board's table, or 8+ sibling blocks of the same class (posts).
+function rowList(document) {
+  let best = null;
+  for (const box of document.querySelectorAll("table, tbody, ul, ol, div, section")) {
+    if (box.children.length < 8 || box.closest("nav, header, footer, aside")) continue;
+    const groups = Map.groupBy(box.children, (c) => `${c.nodeName} ${c.classList[0] ?? ""}`);
+    const rows = [...groups.values()].sort((a, b) => b.length - a.length)[0];
+    if (rows.length < 8 || rows.filter((r) => [...r.querySelectorAll("a[href]")].some((a) => squash(a).length >= 5)).length < 0.7 * rows.length) continue;
+    const text = rows.map(squash).join(" ");
+    if (text.length < 15 * rows.length || text.length <= (best?.text.length || 0)) continue; // short rows: a menu
+    best = { list: box.closest("table") || box, text };
+  }
+  return best;
 }
 
 export function extract(html, { links = true, pick, url } = {}) {
@@ -398,7 +413,17 @@ export function extract(html, { links = true, pick, url } = {}) {
   // Readability sometimes keeps one block of a sectioned page (job postings: 1k of 3.5k chars); <main> then holds it all.
   const main = !picked && document.querySelector("main");
   const kept = article?.textContent?.trim().length || 0;
-  if (main && ((kept < 1500 && main.textContent.trim().length > 2 * kept) || (kept && squash(main).length >= 200 && isSiteFooter(article.content, document)))) article = { ...article, content: main.innerHTML, textContent: main.textContent };
+  // On a page of many short blocks Readability can settle on the site footer (menus, company details).
+  const footer = [...document.querySelectorAll("footer")].filter((el) => !el.closest("main, article")).map(squash).join(" ");
+  const pickedFooter = !picked && kept && footer && shareIn(article.content, footer) > 0.8;
+  if (main && ((kept < 1500 && main.textContent.trim().length > 2 * kept) || (pickedFooter && squash(main).length >= 200))) article = { ...article, content: main.innerHTML, textContent: main.textContent };
+  else if (!picked) {
+    // Boards and post lists: Readability keeps one row, or drops the titles because they are links.
+    const rows = rowList(document);
+    const size = article ? squash({ textContent: article.textContent || "" }).length : 0;
+    const partOfRows = () => size < 1500 && rows.text.length > 1.3 * size && shareIn(article.content, rows.text) > 0.8;
+    if (rows && (!kept || pickedFooter || partOfRows())) article = { ...article, content: rows.list.outerHTML, textContent: rows.list.textContent };
+  }
   const grid = !picked && itemGrid(document);
   if (grid && grid.length > 0.5 * (article?.textContent?.trim().length || 0)) article = { ...article, content: grid.list.outerHTML, textContent: grid.list.textContent };
   const useArticle = picked || (article && article.textContent.trim().length >= 200);
@@ -417,7 +442,7 @@ export function extract(html, { links = true, pick, url } = {}) {
     if (id && key && !(key in anchors)) anchors[key] = id;
   }
   const content = dropFurniture(useArticle ? article.content : document.body?.innerHTML || html);
-  return { title, byline, siteName, published, hrefs, anchors, attachments: attachmentsOf(document, url), related: relatedLinks(document, url), comments: commentsOf(document), concealed: document.concealedChars || 0, images: contentImages(content, url), markdown: toMarkdown(compactCards(content), { links }) };
+  return { title, byline, siteName, published, hrefs, anchors, picked: !!picked, attachments: attachmentsOf(document, url), related: relatedLinks(document, url), comments: commentsOf(document), concealed: document.concealedChars || 0, images: contentImages(content, url), markdown: toMarkdown(compactCards(content), { links }) };
 }
 
 // HTML fragment -> tidy Markdown (also used for API bodies, which need no Readability).
@@ -946,9 +971,9 @@ async function fetchRendered(url, links) {
 async function fetchUncached(raw, { links }) {
   try {
     const plain = await fetchPlain(raw, { links });
-    if (!plain.needsJs || !findBrowser()) return plain;
+    if (!(plain.needsJs || plain.maybeJs) || !findBrowser()) return plain;
     const rendered = await fetchRendered(plain.url, links).catch(() => null);
-    return rendered && rendered.text.length > plain.text.length ? rendered : plain;
+    return rendered && rendered.text.length > (plain.needsJs ? 1 : 2) * plain.text.length ? rendered : plain;
   } catch (err) {
     if (!err.browserUrl || !findBrowser()) throw err;
     return fetchRendered(err.browserUrl, links).catch((renderErr) => {
@@ -1062,6 +1087,9 @@ async function fetchPlain(raw, { links }) {
       // A short page whose <noscript> says JavaScript is needed is an app shell with some menu text (Nuxt, React):
       // the caller also tries the browser and keeps whichever has more content.
       if (page.markdown.length < 2000 && NEEDS_JS.test(html)) return { ...result(url, page), needsJs: true };
+      // Very short with nothing attached: often the frame of a page that loads its content later (statutes, stock
+      // prices). The browser's version has to be clearly longer, since short notices are real too.
+      if (page.markdown.length < 500 && !page.picked && !page.images.length && !page.attachments.length) return { ...result(url, page), maybeJs: true };
     }
     return result(url, page);
   }

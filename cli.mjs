@@ -10,6 +10,7 @@ import { createServer } from "./tools.mjs";
 const HELP = `Read a link as clean Markdown (the same result an AI agent gets through MCP).
 
 Usage: npx linkbrief-mcp read <URL> [options]
+       npx linkbrief-mcp setup          Install once and register with Claude Code and Codex
 
 Options:
   --find <words>     Only the passages that mention these words or "quoted phrases"
@@ -24,7 +25,7 @@ Options:
   --start <index>    Character offset, to read the next part of a long page
   -h, --help         Show this help
 
-Without "read", linkbrief-mcp runs as an MCP server over stdio (what agents use).`;
+Without a command, linkbrief-mcp runs as an MCP server over stdio (what agents use).`;
 
 export async function cli(argv) {
   let parsed;

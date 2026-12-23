@@ -2,9 +2,9 @@
   "manifest_version": "0.3",
   "name": "linkbrief",
   "display_name": "linkbrief",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "icon": "icon.png",
-  "description": "Read any link (web pages, PDFs, Office files, JavaScript pages) as clean Markdown: the article, not the page.",
+  "description": "Read links as clean Markdown: web pages, Naver blogs and news, PDF, Office and Korean HWP/HWPX documents. Runs on your PC, no API key.",
   "long_description": "linkbrief fetches pages from your own computer and returns only the main content as Markdown with title, source, author and date. It can find just the passages that mention your keywords, show an outline and read one section with a citable link, follow a site's llms.txt, read several links or a docs site at once, and reads GitHub issues and PRs, Stack Overflow, Hacker News, arXiv, PDFs and Word/PowerPoint/Excel/Hangul (hwp, hwpx) files, including the documents attached to a notice or press release. Private network addresses are blocked and bot checks are never bypassed.",
   "author": {
     "name": "KDDYYY",

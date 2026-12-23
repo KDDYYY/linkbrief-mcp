@@ -58,13 +58,15 @@ cafile=C:\certs\company-root.pem
 `npx -y linkbrief-mcp`는 실행할 때마다 최신 버전을 씁니다. 회사에서는 **버전을 적어 두세요.**
 
 ```json
-{ "command": "npx", "args": ["-y", "linkbrief-mcp@0.7.0"] }
+{ "command": "npx", "args": ["-y", "linkbrief-mcp@0.8.0"] }
 ```
 
-더 빨리 시작하고, 실행할 때 인터넷 확인도 없애려면 한 번 설치해 두고 그 명령을 등록합니다.
+개인 PC에서는 `npx -y linkbrief-mcp@0.8.0 setup`이 가장 간단합니다. 사용자 폴더의 `.linkbrief`에 그 버전을 설치하고 Claude Code와 Codex에 `node`로 등록합니다. 이미 있는 등록은 바꾸지 않습니다. 지우려면 `claude mcp remove linkbrief -s user`를 실행하고 `.linkbrief` 폴더를 삭제하세요.
+
+직접 설치해 두고 등록해도 됩니다. 두 방법 모두 `npx`보다 빨리 시작하고, 실행할 때 인터넷 확인도 없습니다.
 
 ```bash
-npm install -g linkbrief-mcp@0.7.0
+npm install -g linkbrief-mcp@0.8.0
 # MCP 설정에는 "command": "linkbrief-mcp"
 ```
 
@@ -74,7 +76,7 @@ npm install -g linkbrief-mcp@0.7.0
 
 ```bash
 mkdir linkbrief && cd linkbrief
-npm init -y && npm install linkbrief-mcp@0.7.0   # package-lock.json이 생깁니다
+npm init -y && npm install linkbrief-mcp@0.8.0   # package-lock.json이 생깁니다
 # 다른 PC에는 이 폴더의 package.json과 package-lock.json을 복사한 뒤
 npm ci                                           # 잠금 파일 그대로 설치
 # MCP 설정: "command": "node", "args": ["<폴더>/node_modules/linkbrief-mcp/server.mjs"]
@@ -99,7 +101,7 @@ npm ci                                           # 잠금 파일 그대로 설�
 **배포물 검증**: 모든 릴리스는 GitHub Actions가 빌드하고 npm 출처 증명(provenance)과 함께 올립니다.
 
 ```bash
-npm install linkbrief-mcp@0.7.0   # 빈 폴더에서
+npm install linkbrief-mcp@0.8.0   # 빈 폴더에서
 npm audit signatures              # 서명과 출처 증명 확인
 ```
 
@@ -115,7 +117,7 @@ npm audit signatures              # 서명과 출처 증명 확인
 
 ```bash
 mkdir linkbrief && cd linkbrief
-npm init -y && npm install linkbrief-mcp@0.7.0
+npm init -y && npm install linkbrief-mcp@0.8.0
 # 이 폴더 전체를 옮기고, MCP 설정에는
 # "command": "node", "args": ["<폴더>/node_modules/linkbrief-mcp/server.mjs"]
 ```
@@ -129,21 +131,21 @@ npm init -y && npm install linkbrief-mcp@0.7.0
 ```json
 {
   "command": "npx",
-  "args": ["-y", "linkbrief-mcp@0.7.0"],
+  "args": ["-y", "linkbrief-mcp@0.8.0"],
   "env": { "HTTPS_PROXY": "http://proxy.사내주소:8080", "LINKBRIEF_BROWSER": "off" }
 }
 ```
 
 | 클라이언트 | 파일 | 감싸는 키 |
 |---|---|---|
-| Claude Code (팀 공유) | 저장소의 `.mcp.json` (`claude mcp add linkbrief -s project -- npx -y linkbrief-mcp@0.7.0`로 생성) | `"mcpServers": { "linkbrief": … }` |
-| Claude Code (개인) | `claude mcp add linkbrief -s user -e KEY=값 -- npx -y linkbrief-mcp@0.7.0` | — |
+| Claude Code (팀 공유) | 저장소의 `.mcp.json` (`claude mcp add linkbrief -s project -- npx -y linkbrief-mcp@0.8.0`로 생성) | `"mcpServers": { "linkbrief": … }` |
+| Claude Code (개인) | `claude mcp add linkbrief -s user -e KEY=값 -- npx -y linkbrief-mcp@0.8.0` | — |
 | Claude Desktop | 설정 → 개발자 → 설정 편집 (`claude_desktop_config.json`) | `"mcpServers"` |
 | Cursor | `.cursor/mcp.json` (프로젝트) 또는 `~/.cursor/mcp.json` | `"mcpServers"` |
 | VS Code | `.vscode/mcp.json` | `"servers"` |
 | Codex | `~/.codex/config.toml` | `[mcp_servers.linkbrief]` 아래 `command`, `args`, `env` |
 
-- Windows에서 `npx`를 직접 실행하지 못하는 클라이언트는 `"command": "cmd"`, `"args": ["/c", "npx", "-y", "linkbrief-mcp@0.7.0"]`로 씁니다.
+- Windows에서 `npx`를 직접 실행하지 못하는 클라이언트는 `"command": "cmd"`, `"args": ["/c", "npx", "-y", "linkbrief-mcp@0.8.0"]`로 씁니다.
 - Claude Code의 `.mcp.json`은 저장소에 커밋해 팀이 같은 버전과 같은 설정을 쓰게 할 수 있습니다. 처음 쓸 때 각자 한 번 승인합니다.
 
 ## 회사 정책에 맞게 끄고 켜기
@@ -162,7 +164,7 @@ npm init -y && npm install linkbrief-mcp@0.7.0
 ## 설치 확인
 
 ```bash
-npx -y linkbrief-mcp@0.7.0 read https://ko.wikipedia.org/wiki/김치 --max 1000
+npx -y linkbrief-mcp@0.8.0 read https://ko.wikipedia.org/wiki/김치 --max 1000
 ```
 
 본문이 나오면 프록시·인증서·Node 설정이 모두 맞은 것입니다. 에이전트에서는 `/mcp`(Claude Code)로 `linkbrief`가 연결됐는지 확인합니다.

@@ -58,13 +58,15 @@ Behind a proxy, the proxy resolves names and decides what can be reached. linkbr
 `npx -y linkbrief-mcp` runs the latest release each time. In a company, **write the version**:
 
 ```json
-{ "command": "npx", "args": ["-y", "linkbrief-mcp@0.7.0"] }
+{ "command": "npx", "args": ["-y", "linkbrief-mcp@0.8.0"] }
 ```
+
+On a personal PC, `npx -y linkbrief-mcp@0.8.0 setup` is simplest: it installs that version into `.linkbrief` in your user folder and registers it with Claude Code and Codex to start with `node`. It never changes an existing registration. To remove it, run `claude mcp remove linkbrief -s user` and delete the `.linkbrief` folder.
 
 For a faster start with no version check at launch, install it once and register that command:
 
 ```bash
-npm install -g linkbrief-mcp@0.7.0
+npm install -g linkbrief-mcp@0.8.0
 # in the MCP configuration: "command": "linkbrief-mcp"
 ```
 
@@ -74,7 +76,7 @@ npm install -g linkbrief-mcp@0.7.0
 
 ```bash
 mkdir linkbrief && cd linkbrief
-npm init -y && npm install linkbrief-mcp@0.7.0   # creates package-lock.json
+npm init -y && npm install linkbrief-mcp@0.8.0   # creates package-lock.json
 # on other PCs, copy this folder's package.json and package-lock.json, then
 npm ci                                           # installs exactly the lockfile
 # MCP configuration: "command": "node", "args": ["<folder>/node_modules/linkbrief-mcp/server.mjs"]
@@ -99,7 +101,7 @@ If you parse replies mechanically, read the CHANGELOG before taking a middle-num
 **Verifying releases**: every release is built by GitHub Actions and published with npm provenance.
 
 ```bash
-npm install linkbrief-mcp@0.7.0   # in an empty folder
+npm install linkbrief-mcp@0.8.0   # in an empty folder
 npm audit signatures              # checks signatures and provenance
 ```
 
@@ -115,7 +117,7 @@ No dependency runs install scripts.
 
 ```bash
 mkdir linkbrief && cd linkbrief
-npm init -y && npm install linkbrief-mcp@0.7.0
+npm init -y && npm install linkbrief-mcp@0.8.0
 # move the whole folder; in the MCP configuration:
 # "command": "node", "args": ["<folder>/node_modules/linkbrief-mcp/server.mjs"]
 ```
@@ -129,21 +131,21 @@ The settings are the same for every client; only the file differs. Agree on one 
 ```json
 {
   "command": "npx",
-  "args": ["-y", "linkbrief-mcp@0.7.0"],
+  "args": ["-y", "linkbrief-mcp@0.8.0"],
   "env": { "HTTPS_PROXY": "http://proxy.your-company.example:8080", "LINKBRIEF_BROWSER": "off" }
 }
 ```
 
 | Client | File | Wrapping key |
 |---|---|---|
-| Claude Code (shared by a team) | `.mcp.json` in the repository (created by `claude mcp add linkbrief -s project -- npx -y linkbrief-mcp@0.7.0`) | `"mcpServers": { "linkbrief": … }` |
-| Claude Code (personal) | `claude mcp add linkbrief -s user -e KEY=value -- npx -y linkbrief-mcp@0.7.0` | — |
+| Claude Code (shared by a team) | `.mcp.json` in the repository (created by `claude mcp add linkbrief -s project -- npx -y linkbrief-mcp@0.8.0`) | `"mcpServers": { "linkbrief": … }` |
+| Claude Code (personal) | `claude mcp add linkbrief -s user -e KEY=value -- npx -y linkbrief-mcp@0.8.0` | — |
 | Claude Desktop | Settings → Developer → Edit Config (`claude_desktop_config.json`) | `"mcpServers"` |
 | Cursor | `.cursor/mcp.json` (project) or `~/.cursor/mcp.json` | `"mcpServers"` |
 | VS Code | `.vscode/mcp.json` | `"servers"` |
 | Codex | `~/.codex/config.toml` | `command`, `args`, `env` under `[mcp_servers.linkbrief]` |
 
-- Clients on Windows that cannot start `npx` directly use `"command": "cmd"`, `"args": ["/c", "npx", "-y", "linkbrief-mcp@0.7.0"]`.
+- Clients on Windows that cannot start `npx` directly use `"command": "cmd"`, `"args": ["/c", "npx", "-y", "linkbrief-mcp@0.8.0"]`.
 - Claude Code's `.mcp.json` can be committed so the team shares one version and configuration; each person approves it once on first use.
 
 ## Switches for company policy
@@ -162,7 +164,7 @@ All are environment variables in the MCP configuration's `env`.
 ## Checking the install
 
 ```bash
-npx -y linkbrief-mcp@0.7.0 read https://en.wikipedia.org/wiki/Kimchi --max 1000
+npx -y linkbrief-mcp@0.8.0 read https://en.wikipedia.org/wiki/Kimchi --max 1000
 ```
 
 If article text comes out, proxy, certificates and Node are all set. In the agent, check that `linkbrief` is connected (`/mcp` in Claude Code).

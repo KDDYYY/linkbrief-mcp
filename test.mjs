@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import zlib from "node:zlib";
-import { attachmentName, cookieJar, extract, guardedLookup, stripInvisible, steeringPassages, imageSize, pixelTiles, toMarkdown, withHostSlot, paginate, isBlockedIp, assertPublicUrl, readBody, formatPage, pdfToMarkdown, isBotWall, fetchText, outline, section, crawlSite, find } from "./page.mjs";
+import { attachmentName, cookieJar, testAllowHosts, extract, guardedLookup, stripInvisible, steeringPassages, imageSize, pixelTiles, toMarkdown, withHostSlot, paginate, isBlockedIp, assertPublicUrl, readBody, formatPage, pdfToMarkdown, isBotWall, fetchText, outline, section, crawlSite, find } from "./page.mjs";
 import http from "node:http";
 import { closeBrowser, findBrowser, renderPage, sliceImage } from "./browser.mjs";
 
@@ -29,6 +29,8 @@ import { compareWithLast, diffLines } from "./changes.mjs";
 import { startGuardProxy } from "./guard-proxy.mjs";
 import net from "node:net";
 import os from "node:os";
+import path from "node:path";
+import { setup } from "./setup.mjs";
 
 const fixture = (name) => fs.readFileSync(new URL(`./fixtures/${name}`, import.meta.url), "utf8");
 
@@ -426,6 +428,54 @@ assert.ok(isBotWall("<html><head><title>Reddit - Prove your humanity</title></he
   const story = `<article>${"<p>기사 본문 문장이 이어지고, 쉼표도 있으며, 충분히 긴 문단입니다. 그래서 본문으로 골라야 합니다.</p>".repeat(20)}</article>`;
   assert.match(extract(`<html><body>${story}<main><p>${"구독 안내 문구입니다. ".repeat(20)}</p></main></body></html>`).markdown, /기사 본문 문장/);
 }
+// Boards and lists that Readability loses.
+{
+  const rows = Array.from({ length: 10 }, (_, i) => `<tr><td>${i + 1}</td><td><a href="/view?id=${i + 1}">${i + 1}번째 지원사업 공고 안내</a></td><td>지역산업과</td></tr>`).join("");
+  const board = `<div><table><tr><th>번호</th><th>제목</th><th>부서</th></tr>${rows}</table></div>`;
+  const footer = `<footer><p>${"(04524) 서울특별시 중구 세종대로 110, 대표전화 안내 문장입니다. ".repeat(6)}</p></footer>`;
+  // The whole page inside a <form> (ASP.NET, Korean government boards); a small form is still dropped.
+  const inForm = extract(`<html><body><main><form action="/list">${board}</form><form><p>검색어를 입력하세요</p></form></main></body></html>`).markdown;
+  assert.match(inForm, /\| 10 \| \[?10번째 지원사업 공고 안내/);
+  assert.doesNotMatch(inForm, /검색어를 입력하세요/);
+  // No <main>, and Readability would settle on the footer.
+  assert.match(extract(`<html><body>${board}${footer}</body></html>`).markdown, /10번째 지원사업 공고 안내/);
+  // Rows of <div>s: the titles are links and must stay.
+  const posts = Array.from({ length: 12 }, (_, i) => `<div class="item row"><span>${i}</span><div class="t"><a href="/p/${i}">${i}번 글의 제목은 이렇게 적혀 있습니다</a></div><div class="d">2026-12-23 09:${10 + i}:00</div></div>`).join("");
+  assert.match(extract(`<html><body><div class="list">${posts}</div>${footer}</body></html>`).markdown, /11번 글의 제목은/);
+  // A short article is not swapped for the longer list of other articles beside it.
+  const news = `<article><h1>속보</h1><p>${"정부가 오늘 새 대책을 발표했습니다, 자세한 내용은 곧 전합니다. ".repeat(8)}</p></article>`;
+  const { markdown } = extract(`<html><body>${news}<div class="related">${posts}</div>${footer}</body></html>`);
+  assert.match(markdown, /새 대책을 발표했습니다/);
+  assert.doesNotMatch(markdown, /11번 글의 제목은/);
+}
+// YouTube: the uploader's text from the page data, said to be only that.
+{
+  const url = "https://www.youtube.com/watch?v=abc";
+  const page = extract(`<html><head><title>영상 - YouTube</title><meta itemprop="datePublished" content="2026-01-02T00:00:00-07:00"></head><body><span itemprop="author"><link itemprop="name" content="채널"></span><script>var p = {"shortDescription":"첫 줄 \\"인용\\"\\n<b>둘째</b> 줄"};</script><p>약관 개인정보처리방침</p></body></html>`, { url, pick: pickFor(url) });
+  assert.match(page.markdown, /Channel: 채널 · Published: 2026-01-02/);
+  assert.match(page.markdown, /첫 줄 "인용"\n\n\\?<b>둘째/);
+  assert.match(page.markdown, /was not read/);
+  assert.doesNotMatch(page.markdown, /약관/);
+}
+// setup: installs, registers what is there, and never replaces an existing entry (it may hold the user's keys).
+{
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "linkbrief setup ")); // a space, as in "C:\\Users\\Kim Dong"
+  const run = (known) => {
+    const calls = [], out = [];
+    const exec = (command, args) => { calls.push([command, ...args].join(" ")); return { ok: !(command === "codex" && args[0] === "--version") && !(args[1] === "get" && !known), output: "" }; };
+    return { code: setup({ dir, spec: "linkbrief-mcp@1.2.3", exec, print: (s) => out.push(s) }), calls, out: out.join("\n") };
+  };
+  const fresh = run(false);
+  assert.equal(fresh.code, 0);
+  assert.match(fresh.calls[0], /^npm install .*linkbrief-mcp@1\.2\.3$/);
+  assert.ok(fresh.calls.some((c) => c.startsWith("claude mcp add linkbrief -s user -- node ") && c.endsWith("server.mjs")));
+  assert.ok(!fresh.calls.some((c) => c.startsWith("codex mcp")), "codex is not installed");
+  const again = run(true);
+  assert.ok(!again.calls.some((c) => / mcp (add|remove) /.test(c)));
+  assert.match(again.out, /already registered/);
+  assert.equal(setup({ dir, exec: () => ({ ok: false, output: "no network" }), print: () => {} }), 1);
+  fs.rmSync(dir, { recursive: true, force: true });
+}
 assert.equal(extract("").markdown, "");
 assert.match(extract("<p>fragment only</p>").markdown, /fragment only/);
 assert.ok(!isBotWall(fixture("article-with-nav.html")));
@@ -794,6 +844,22 @@ if (findBrowser() && await import("puppeteer-core").then(() => true, () => false
       for (const p of ["/set", "/read"]) seen.push(/BEFORE [^<]+/.exec((await renderPage(at + p, async () => {})).html)?.[0]);
       srv.close();
       assert.deepEqual(seen, ["BEFORE cookie=session=secret storage=none", "BEFORE cookie=none storage=none"]);
+    }
+    // A very short page that loads its content later (statutes, stock prices) is read in the browser; one that is
+    // simply short stays as it is.
+    {
+      const srv = http.createServer((q, s) => {
+        s.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+        const late = q.url === "/late" ? `<script>document.getElementById("a").innerHTML = "<p>제1조(목적) 나중에 불러온 조문입니다, 화면에는 보입니다. </p>".repeat(40);</script>` : "";
+        s.end(`<html><head><title>법령</title></head><body><article><p>${"짧은 안내 문장입니다, 그대로 읽습니다. ".repeat(12)}</p><div id="a"></div></article>${late}</body></html>`);
+      });
+      await new Promise((resolve) => srv.listen(0, "127.0.0.1", resolve));
+      const host = `127.0.0.1:${srv.address().port}`;
+      testAllowHosts.add(host);
+      assert.match((await fetchText(`http://${host}/late`)).text, /제1조\(목적\)/);
+      assert.match((await fetchText(`http://${host}/short`)).text, /짧은 안내 문장입니다/);
+      testAllowHosts.delete(host);
+      srv.close();
     }
     // Tall images are cut into overlapping JPEG tiles no taller than the tile height.
     const tiles = await sliceImage(makePng(600, 3300), "image/png", { tileHeight: 1500, overlap: 60 });

@@ -163,6 +163,23 @@ export const sites = [
     },
   },
   {
+    // The video page's own text is only the site's legal footer; its title, channel and description are in the page data.
+    name: "youtube",
+    match: (u) => /^(www\.|m\.)?youtube\.com$/.test(u.hostname) && /^\/(watch|shorts\/|live\/)/.test(u.pathname),
+    pick(document) {
+      const script = [...document.querySelectorAll("script")].map((s) => /"shortDescription":("(?:[^"\\]|\\.)*")/.exec(s.textContent)?.[1]).find(Boolean);
+      if (!script) return null;
+      const box = document.createElement("div");
+      const add = (text) => { const p = document.createElement("p"); p.textContent = text; box.append(p); };
+      const channel = document.querySelector('[itemprop="author"] [itemprop="name"]')?.getAttribute("content");
+      const date = document.querySelector('meta[itemprop="datePublished"]')?.getAttribute("content")?.slice(0, 10);
+      add([channel && `Channel: ${channel}`, date && `Published: ${date}`].filter(Boolean).join(" · "));
+      add("Only the uploader's description is below. What is said or shown in the video (captions, transcript) was not read.");
+      for (const line of JSON.parse(script).split("\n")) if (line.trim()) add(line);
+      return box;
+    },
+  },
+  {
     // Returns a short "trouble accessing Google Search" page to non-browser clients.
     name: "google-search",
     match: (u) => /(^|\.)google\.[a-z.]+$/.test(u.hostname) && u.pathname === "/search",

@@ -11,38 +11,29 @@
 
 Claude Code, Claude Desktop, Cursor, Codex 등에서 씁니다. 링크를 주면 페이지에서 본문만 골라 Markdown으로 넘기고, 제목·출처·작성자·작성일을 붙입니다.
 
-## 왜 linkbrief인가요?
+![Claude Code에서 linkbrief로 링크를 요약하는 화면](docs/images/usage.png)
 
-- **국내 사이트와 한글 문서.**
-  - 네이버 블로그·뉴스, 언론사, 정부 공지를 읽습니다. 첨부된 .hwp·.hwpx·PDF·Word·Excel 문서도 표째로 읽습니다.
-  - 내 PC에서 직접 받기 때문에, Claude Code 기본 WebFetch가 열지 못한 네이버·언론사 페이지도 엽니다([2026-11-30 측정 목록](docs/compare.ko.md#webfetch)).
-- **내 PC에서, 무료로.**
-  - API 키·계정·비용이 없습니다. 페이지는 내 PC가 직접 받습니다.
-  - linkbrief는 아무 데도 데이터를 보내지 않습니다. 다만 읽은 내용은 에이전트가 쓰는 AI 모델로 갑니다([데이터 흐름](docs/security.ko.md)).
-  - 내 PC에 남기는 것은 "바뀐 내용 확인"을 쓸 때 그 페이지의 글뿐입니다(최대 200개, 끌 수 있음).
-- **기본이 안전.**
-  - 내부망 주소는 막습니다.
-  - 페이지에 숨겨진 AI용 지시(프롬프트 인젝션)는 지우거나 표시합니다. 완전히 막지는 못합니다.
+- **"이 공고랑 첨부파일 요약해 줘":** 정부 공지, 네이버 블로그·뉴스, 언론사 페이지를 읽습니다. 첨부된 HWP·HWPX·PDF·Word·Excel 문서도 표째로 읽습니다.
+- **"이 문서에서 환불 규정만 찾아 줘":** 긴 글은 필요한 부분만 골라 읽습니다.
+- **"이 링크 다섯 개 비교해 줘":** 여러 링크와 문서 사이트를 한 번에 읽습니다.
+- **무료:** 내 PC에서 실행되고, API 키나 가입이 필요 없습니다.
 
 ## 설치
 
-[Node.js](https://nodejs.org) 22.12 이상이 필요합니다. 버전을 적어 두면 예고 없는 업데이트로 동작이 바뀌지 않습니다. 다만 linkbrief가 쓰는 라이브러리(의존성)의 버전까지 고정되지는 않습니다. 의존성까지 고정하는 방법은 [회사 배포 가이드](docs/deploy.ko.md#버전-고정과-업데이트)에 있습니다.
+[Node.js](https://nodejs.org) 22.12 이상이 필요합니다. 터미널에 한 줄을 넣으면 됩니다(Windows, macOS, Linux 공통).
 
 ```bash
-claude mcp add linkbrief -s user -- npx -y linkbrief-mcp@0.7.0
+npx -y linkbrief-mcp@latest setup
 ```
 
-Windows(PowerShell)에서는:
-
-```powershell
-claude mcp add linkbrief -s user '--' cmd /c npx -y linkbrief-mcp@0.7.0
-```
-
-Claude Code를 다시 열고 `/mcp`에서 `linkbrief`가 연결됐는지 확인하면 끝입니다. [![Install in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=linkbrief&config=eyJjb21tYW5kIjoibnB4IC15IGxpbmticmllZi1tY3BAMC43LjAifQ%3D%3D) [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=linkbrief&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22linkbrief-mcp%400.7.0%22%5D%7D)
+사용자 폴더의 `.linkbrief`에 설치하고, Claude Code와 Codex가 있으면 등록까지 합니다. Claude Code를 다시 열고 `/mcp`에서 `linkbrief`가 연결됐는지 확인하면 끝입니다.
 
 - **Claude Desktop:** [릴리스](https://github.com/KDDYYY/linkbrief-mcp/releases/latest)의 `linkbrief.mcpb`를 더블클릭하면 설치됩니다.
-- **다른 클라이언트, 회사 배포:** [회사에서 배포하기](docs/deploy.ko.md)를 보세요.
-- **업데이트:** 새 버전이 나오면 [변경 내역](CHANGELOG.md)을 보고 숫자만 바꿔 다시 등록합니다.
+- **Cursor, VS Code:** [![Install in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=linkbrief&config=eyJjb21tYW5kIjoibnB4IC15IGxpbmticmllZi1tY3BAMC44LjAifQ%3D%3D) [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=linkbrief&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22linkbrief-mcp%400.8.0%22%5D%7D)
+- **다른 앱:** `setup`이 마지막에 보여 주는 설정을 앱의 MCP 설정에 붙여 넣으세요.
+- **업데이트:** 같은 명령을 다시 실행합니다. 그 전에는 저절로 바뀌지 않습니다([변경 내역](CHANGELOG.md)).
+- **이전 버전을 `npx`로 등록했다면:** `claude mcp remove linkbrief -s user`를 먼저 실행한 뒤 `setup`을 실행하세요. 시작이 빨라집니다.
+- **회사 배포, 프록시, 버전 고정:** [회사에서 배포하기](docs/deploy.ko.md)를 보세요.
 
 ## 이렇게 씁니다
 
@@ -74,7 +65,7 @@ Source: 대한민국 정책브리핑 | Author: 농림축산식품부 | Published
 
 ## 얼마나 잘 읽나요?
 
-**추출 품질은 다른 좋은 도구와 비슷합니다.** linkbrief의 차이는 품질이 아니라 내 PC·무료·한글 문서 지원에 있습니다.
+한국 웹에서 본문 추출은 Jina Reader와 비슷한 수준입니다. 차이는 내 PC에서 무료로 돌고, 한글 문서와 첨부파일까지 읽는다는 점입니다. Claude Code 기본 WebFetch가 열지 못한 네이버·언론사 페이지도 엽니다([2026-11-30 측정 목록](docs/compare.ko.md#webfetch)).
 
 개발에 쓰지 않은 사이트에서, 본문에서 뽑은 구절이 결과에 들어 있는 비율입니다(2026-12-01, 괄호는 95% 범위). 다른 도구는 linkbrief와 같은 조건이 되도록 링크 주소를 지웠습니다.
 
@@ -94,9 +85,13 @@ Source: 대한민국 정책브리핑 | Author: 농림축산식품부 | Published
 
 사용자가 요청한 페이지를, 로그인하지 않은 브라우저로 여는 것처럼 한 번 읽습니다.
 - **쓰는 것:** 공식 공개 API만 씁니다(GitHub, Stack Exchange, Hacker News, 네이버 검색).
-- **읽지 않는 것:** AI 거부 표시가 있는 사이트, 로그인·봇 확인 페이지, 사이트의 내부 API(YouTube 자막 포함)입니다.
+- **읽지 않는 것:** AI 거부 표시가 있는 사이트, 로그인·봇 확인 페이지, 사이트의 내부 API(YouTube 자막 포함)입니다. YouTube 링크는 제목·채널·설명만 읽습니다.
   - **"AI 거부 표시"의 범위:** robots.txt에서 `Claude-User`·`ChatGPT-User`·`Perplexity-User`를 막은 규칙, 페이지의 robots 메타 태그나 `X-Robots-Tag` 헤더의 `noai`입니다.
   - **인식하지 않는 것:** TDM 예약(TDMRep, `tdm-reservation`)은 인식하지 않습니다.
+- **안전:**
+  - 내부망 주소는 막습니다. 페이지에 숨겨진 AI용 지시(프롬프트 인젝션)는 지우거나 표시하지만, 완전히 막지는 못합니다.
+  - linkbrief는 아무 데도 데이터를 보내지 않습니다. 다만 읽은 내용은 에이전트가 쓰는 AI 모델로 갑니다([데이터 흐름](docs/security.ko.md)).
+  - 내 PC에 남기는 것은 "바뀐 내용 확인"을 쓸 때 그 페이지의 글뿐입니다(최대 200개, 끌 수 있음).
 - **저작권과 약관:**
   - 읽은 글의 저작권은 원저작자에게 있습니다.
   - linkbrief는 사용자가 고른 페이지를 그때 읽어 줄 뿐입니다. 그 내용을 AI에 넘기고 요약·공유·재게시하는 것이 각 사이트의 약관과 저작권법에 맞는지는 사용자(회사라면 법무)가 판단할 몫입니다.

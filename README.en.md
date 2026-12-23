@@ -13,29 +13,27 @@ For Claude Code, Claude Desktop, Cursor, Codex and other MCP clients. Give it a 
 
 ![Claude summarizing a French Wikipedia article in English with linkbrief](docs/images/usage-en.png)
 
-## Why linkbrief
-
-- **Documents and Korean sites.** Reads PDFs, Word, Excel, PowerPoint and Hangul .hwp/.hwpx, including the documents attached to a page, tables kept. Because pages are fetched from your PC, it opens the Naver and Korean news pages Claude Code's built-in WebFetch could not ([list, measured 2026-11-30](docs/compare.md#webfetch)).
-- **On your PC, free.** No API key, no account, no cost; pages are fetched by your own PC. linkbrief sends your data nowhere, but what it reads goes to your agent's AI model like anything else in the conversation ([data flow](docs/security.md)). The only thing kept on your PC is the text of a page you check for changes, and only when you use that feature (at most 200 pages; can be turned off).
-- **Safe by default.** Private networks are blocked, and instructions hidden in pages for AI agents (prompt injection) are removed or flagged. This lowers the risk; it cannot remove it.
+- **"Summarize this notice and its attachments":** web pages, Naver blogs and news, and attached PDF, Word, Excel, PowerPoint and Hangul .hwp/.hwpx files, tables kept.
+- **"Find only the refund policy in this document":** long pages are read in part.
+- **"Compare these five links":** several links, or a docs site, at once.
+- **Free:** it runs on your PC. No API key, no account.
 
 ## Install
 
-Needs [Node.js](https://nodejs.org) 22.12+. With the version written out, an unannounced update can't change its behaviour; the libraries it uses (its dependencies) are not pinned by this, though. To pin those too, see the [deployment guide](docs/deploy.md#pinning-and-updating).
+Needs [Node.js](https://nodejs.org) 22.12+. One line in a terminal, the same on Windows, macOS and Linux:
 
 ```bash
-claude mcp add linkbrief -s user -- npx -y linkbrief-mcp@0.7.0
+npx -y linkbrief-mcp@latest setup
 ```
 
-On Windows (PowerShell):
+It installs into `.linkbrief` in your user folder and registers itself with Claude Code and Codex if you have them. Reopen Claude Code and check `/mcp` shows `linkbrief`.
 
-```powershell
-claude mcp add linkbrief -s user '--' cmd /c npx -y linkbrief-mcp@0.7.0
-```
-
-Reopen Claude Code and check `/mcp` shows `linkbrief`. [![Install in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=linkbrief&config=eyJjb21tYW5kIjoibnB4IC15IGxpbmticmllZi1tY3BAMC43LjAifQ%3D%3D) [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=linkbrief&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22linkbrief-mcp%400.7.0%22%5D%7D)
-
-Claude Desktop: double-click `linkbrief.mcpb` from the [latest release](https://github.com/KDDYYY/linkbrief-mcp/releases/latest). Other clients and company setups: [deployment guide](docs/deploy.md). To update, read the [changelog](CHANGELOG.md) and change the version.
+- **Claude Desktop:** double-click `linkbrief.mcpb` from the [latest release](https://github.com/KDDYYY/linkbrief-mcp/releases/latest).
+- **Cursor, VS Code:** [![Install in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=linkbrief&config=eyJjb21tYW5kIjoibnB4IC15IGxpbmticmllZi1tY3BAMC44LjAifQ%3D%3D) [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=linkbrief&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22linkbrief-mcp%400.8.0%22%5D%7D)
+- **Other apps:** paste the settings `setup` prints at the end into the app's MCP settings.
+- **Update:** run the same command again. Until then nothing changes by itself ([changelog](CHANGELOG.md)).
+- **Registered with `npx` before?** Run `claude mcp remove linkbrief -s user`, then `setup`. It starts faster.
+- **Companies, proxies, pinning:** [deployment guide](docs/deploy.md).
 
 ## What you can ask
 
@@ -45,7 +43,7 @@ It can also return only the passages about one thing (`find`), a long page's out
 
 ## How well does it read?
 
-**Its extraction is about as good as other good tools'.** What sets linkbrief apart is not quality but running on your PC, for free, with Hangul document support.
+Extraction is on a par with Jina Reader's. The difference is that linkbrief runs on your PC, for free, and reads Hangul documents and attachments. It also opens the Naver and Korean news pages Claude Code's built-in WebFetch could not ([list, measured 2026-11-30](docs/compare.md#webfetch)).
 
 Share of answer pieces taken from each article that are in the output, on sites never used in development (2026-12-01; 95% range in brackets). The other tools are measured with link addresses removed, linkbrief's own condition.
 
@@ -63,9 +61,10 @@ Method, all results and limits: [benchmark](docs/benchmark.md), [English results
 
 ## What it reads
 
-A page the user asks for, read once, the way a browser that is not logged in shows it, plus official public APIs (GitHub, Stack Exchange, Hacker News, Naver Search). Not read: sites that ask AI assistants not to read them, pages behind a login or a bot check, and sites' internal APIs (so no YouTube transcripts).
+A page the user asks for, read once, the way a browser that is not logged in shows it, plus official public APIs (GitHub, Stack Exchange, Hacker News, Naver Search). Not read: sites that ask AI assistants not to read them, pages behind a login or a bot check, and sites' internal APIs (so no YouTube transcripts: a YouTube link gives the title, channel and description).
 
 - **"Ask AI assistants not to read":** robots.txt rules blocking `Claude-User`, `ChatGPT-User` or `Perplexity-User`, and `noai` in the robots meta tag or `X-Robots-Tag` header. TDM reservation (TDMRep, `tdm-reservation`) is not recognized.
+- **Safety:** private networks are blocked, and instructions hidden in pages for AI agents (prompt injection) are removed or flagged; this lowers the risk but cannot remove it. linkbrief sends your data nowhere, but what it reads goes to your agent's AI model ([data flow](docs/security.md)). The only thing kept on your PC is the text of a page you check for changes (at most 200 pages; can be turned off).
 - **Copyright and terms:** what it reads belongs to its authors. linkbrief only reads the page you picked, when you pick it. Whether passing it to an AI and summarizing, sharing or republishing it fits each site's terms and copyright law is for you, or your company's legal team, to judge. Details: [security and data flow](docs/security.md#what-it-reads-and-what-it-refuses).
 
 ## More

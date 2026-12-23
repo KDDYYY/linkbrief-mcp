@@ -1,9 +1,16 @@
 # Changelog
 
-## Unreleased
+## 0.8.0 — 2026-12-23
+
+### Added
+- **`npx -y linkbrief-mcp@latest setup`:** installs linkbrief once in `.linkbrief` in your user folder and registers it with Claude Code and Codex, the same command on every OS. It then starts with `node` instead of `npx`, which checks its install on every start (0.6 s instead of several seconds on the PC it was measured on). An existing registration is never changed.
+- **YouTube links** give the title, channel, date and the uploader's description, and say that the video itself was not read. Before, only the site's legal footer came back.
 
 ### Fixed
-- Pages made of many short blocks (service and product pages) could come back as only the site footer (menus, company details). The page's main content is returned instead.
+- Pages wrapped in a `<form>` (ASP.NET sites, many Korean government boards) came back empty or without their tables.
+- Boards and post lists could come back without the titles, or with one post only.
+- Pages made of many short blocks could come back as only the site footer (menus, company details).
+- Pages whose content loads later (statutes, stock prices) came back as a few lines of menus. A result under 500 characters is now also tried in the browser, and used when it has at least twice the text.
 
 ## 0.7.0 — 2026-12-01
 
