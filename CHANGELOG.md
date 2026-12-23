@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- Pages made of many short blocks (service and product pages) could come back as only the site footer (menus, company details). The page's main content is returned instead.
+
 ## 0.7.0 — 2026-12-01
 
 ### Changed

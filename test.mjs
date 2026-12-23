@@ -415,6 +415,17 @@ assert.ok(isBotWall("<html><head><title>Reddit - Prove your humanity</title></he
 }
 
 // Empty or fragment bodies do not crash extraction (Amazon answered HTTP 202 with no body)
+// A page of short blocks: Readability settles on the wordy site footer; the text of <main> must come back instead.
+{
+  const cards = Array.from({ length: 12 }, (_, i) => `<section><h2>기능 ${i + 1}</h2><div><span>링크와 문서를 읽는 기능 ${i + 1}번 설명</span></div></section>`).join("");
+  const footer = `<footer><div><p>만든 서비스를 올리고 바로 써보는 서비스 마켓, 웹사이트와 앱을 찾아서 바로 써보세요.</p><p>${"상호, 대표, 주소, 사업자등록번호와 통신판매업신고번호를 적은 회사 안내 문장입니다. ".repeat(6)}</p></div></footer>`;
+  const { markdown } = extract(`<html><body><main>${cards}</main>${footer}</body></html>`);
+  assert.match(markdown, /기능 12번 설명/);
+  assert.doesNotMatch(markdown, /사업자등록번호/);
+  // An article outside a <main> that holds only a little text stays the article.
+  const story = `<article>${"<p>기사 본문 문장이 이어지고, 쉼표도 있으며, 충분히 긴 문단입니다. 그래서 본문으로 골라야 합니다.</p>".repeat(20)}</article>`;
+  assert.match(extract(`<html><body>${story}<main><p>${"구독 안내 문구입니다. ".repeat(20)}</p></main></body></html>`).markdown, /기사 본문 문장/);
+}
 assert.equal(extract("").markdown, "");
 assert.match(extract("<p>fragment only</p>").markdown, /fragment only/);
 assert.ok(!isBotWall(fixture("article-with-nav.html")));

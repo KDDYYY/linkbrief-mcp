@@ -378,6 +378,15 @@ function contentImages(html, base) {
   return [...urls];
 }
 
+// On a page of many short blocks Readability can settle on the site footer (menus, company details).
+function isSiteFooter(content, document) {
+  const footer = [...document.querySelectorAll("footer")].filter((el) => !el.closest("main, article")).map(squash).join(" ");
+  if (!footer) return false;
+  const lines = content.split(/<[^>]*>/).map((l) => l.replace(/\s+/g, " ").trim()).filter(Boolean);
+  const size = (ls) => ls.reduce((n, l) => n + l.length, 0);
+  return size(lines.filter((l) => footer.includes(l))) > 0.8 * size(lines);
+}
+
 export function extract(html, { links = true, pick, url } = {}) {
   // linkedom gives no documentElement for empty bodies or bare fragments (Amazon answers 202 with nothing).
   if (!/<html[\s>]/i.test(html)) html = `<html><body>${html}</body></html>`;
@@ -389,7 +398,7 @@ export function extract(html, { links = true, pick, url } = {}) {
   // Readability sometimes keeps one block of a sectioned page (job postings: 1k of 3.5k chars); <main> then holds it all.
   const main = !picked && document.querySelector("main");
   const kept = article?.textContent?.trim().length || 0;
-  if (main && kept < 1500 && main.textContent.trim().length > 2 * kept) article = { ...article, content: main.innerHTML, textContent: main.textContent };
+  if (main && ((kept < 1500 && main.textContent.trim().length > 2 * kept) || (kept && squash(main).length >= 200 && isSiteFooter(article.content, document)))) article = { ...article, content: main.innerHTML, textContent: main.textContent };
   const grid = !picked && itemGrid(document);
   if (grid && grid.length > 0.5 * (article?.textContent?.trim().length || 0)) article = { ...article, content: grid.list.outerHTML, textContent: grid.list.textContent };
   const useArticle = picked || (article && article.textContent.trim().length >= 200);
