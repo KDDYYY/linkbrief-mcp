@@ -9,7 +9,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        # Intel Mac: GitHub is short of Apple silicon runners, and jobs waiting for one were cancelled after 15 minutes.
+        os: [ubuntu-latest, windows-latest, macos-26-intel]
         node: [22, 24]
     runs-on: ${{ matrix.os }}
     steps:
