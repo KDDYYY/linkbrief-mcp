@@ -4,6 +4,7 @@
 
 ### Security
 - **A web page or Markdown file built to be slow to parse can no longer freeze linkbrief.** Thousands of nested tags, or a very long run of spaces, kept it busy for half a minute or more, with nothing else answered. Pages are now read in a worker thread, as documents already were, and stopped after 20 seconds. The first page of a session takes up to a second longer; the rest are as fast as before.
+- **A Chrome that hangs no longer holds a request for three minutes.** Opening a tab and cutting tall images now have time limits too, and a hung browser is stopped and replaced instead of being used again.
 - Lockfile: cross-spawn 7.1.2, hono 4.13.28.
 
 ## 0.8.0 — 2026-12-23

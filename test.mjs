@@ -3,7 +3,7 @@ import fs from "node:fs";
 import zlib from "node:zlib";
 import { attachmentName, tidyMarkdown, cookieJar, testAllowHosts, extract, guardedLookup, stripInvisible, steeringPassages, imageSize, pixelTiles, toMarkdown, withHostSlot, paginate, isBlockedIp, assertPublicUrl, readBody, formatPage, pdfToMarkdown, isBotWall, fetchText, outline, section, crawlSite, find } from "./page.mjs";
 import http from "node:http";
-import { closeBrowser, findBrowser, renderPage, sliceImage } from "./browser.mjs";
+import { closeBrowser, findBrowser, limits, renderPage, sliceImage } from "./browser.mjs";
 
 // Minimal grayscale PNG of the given size (for image tests).
 const makePng = (w, h) => {
@@ -900,6 +900,29 @@ if (findBrowser() && await import("puppeteer-core").then(() => true, () => false
       assert.match((await fetchText(`http://${host}/short`)).text, /짧은 안내 문장입니다/);
       testAllowHosts.delete(host);
       srv.close();
+    }
+    // A browser that hangs while opening a tab is stopped and replaced; the page is still read.
+    {
+      await closeBrowser();
+      const puppeteer = (await import("puppeteer-core")).default;
+      const { launch } = puppeteer, { openMs } = limits;
+      const launched = [];
+      puppeteer.launch = async (options) => {
+        const browser = await launch.call(puppeteer, options);
+        if (!launched.length) browser.createBrowserContext = () => new Promise(() => {});
+        launched.push(browser);
+        return browser;
+      };
+      limits.openMs = 3000;
+      try {
+        const page = await renderPage("data:text/html,<p>read by the second browser</p>", assertPublicUrl);
+        assert.match(page.html, /read by the second browser/);
+        assert.equal(launched.length, 2);
+        assert.equal(launched[0].connected, false, "the hung browser is gone");
+      } finally {
+        puppeteer.launch = launch;
+        limits.openMs = openMs;
+      }
     }
     // Tall images are cut into overlapping JPEG tiles no taller than the tile height.
     const tiles = await sliceImage(makePng(600, 3300), "image/png", { tileHeight: 1500, overlap: 60 });

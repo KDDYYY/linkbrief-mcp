@@ -43,10 +43,9 @@ export function renderPage(url, checkUrl) {
 // Cuts a tall image into JPEG tiles (each at most 1,500 px high, overlapping so no line of text is lost),
 // scaled to at most 1,568 px wide. The page loads nothing from the network.
 export function sliceImage(bytes, mimeType, { tileHeight = 1500, overlap = 60, maxTiles = 8 } = {}) {
-  const run = queue.then(() => withBrowser(async (page) => {
+  const slice = async (page) => {
     await page.setRequestInterception(true);
     page.on("request", (req) => (req.url().startsWith("data:") ? req.continue() : req.abort()).catch(() => {}));
-    await page.setViewport({ width: 1568, height: tileHeight });
     await page.setContent(`<style>*{margin:0}img{display:block;max-width:1568px}</style><img src="data:${mimeType};base64,${Buffer.from(bytes).toString("base64")}">`);
     const { width, height } = await page.$eval("img", (img) => img.decode().then(() => img.getBoundingClientRect().toJSON()));
     const tiles = [];
@@ -55,18 +54,20 @@ export function sliceImage(bytes, mimeType, { tileHeight = 1500, overlap = 60, m
       if (y + tileHeight >= height) break;
     }
     return tiles;
-  }));
+  };
+  const run = queue.then(() => withBrowser((page) => within(limits.renderMs, slice(page), "The browser did not finish cutting the image"), { width: 1568, height: tileHeight }));
   queue = run.catch(() => {});
   return run;
 }
 
 // A page can stall the browser after loading (an alert() waiting for a click, a script that never yields), and
 // page.content() then waits forever: dialogs are dismissed, and each step and the whole render have deadlines.
-const RENDER_LIMIT_MS = 45_000;
+// Opening a tab takes well under a second; a browser that does not manage it in openMs has hung.
+export const limits = { renderMs: 45_000, openMs: 15_000, closeMs: 5000 }; // changed only by tests
 const within = (ms, promise, what) => Promise.race([promise, new Promise((_, fail) => setTimeout(() => fail(new Error(what)), ms).unref())]);
 
 async function renderNow(url, checkUrl) {
-  return withBrowser((page) => within(RENDER_LIMIT_MS, renderIn(page, url, checkUrl), `The page did not finish rendering within ${RENDER_LIMIT_MS / 1000} seconds in the browser: ${url}`));
+  return withBrowser((page) => within(limits.renderMs, renderIn(page, url, checkUrl), `The page did not finish rendering within ${limits.renderMs / 1000} seconds in the browser: ${url}`));
 }
 
 async function renderIn(page, url, checkUrl) {
@@ -171,27 +172,42 @@ function removeDir(dir) {
   try { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* ignore */ }
 }
 
-async function closeShared(s) {
+async function closeShared(s, { hung } = {}) {
   if (shared === s) shared = null;
+  clearTimeout(s.timer);
   const browser = await s.browser.catch(() => null);
+  if (hung) browser?.process()?.kill("SIGKILL"); // it would not answer close() either
   await browser?.close().catch(() => {});
   s.guard?.close();
   removeDir(s.dir);
 }
 
-async function withBrowser(fn) {
+async function openPage(viewport, retry = true) {
   if (shared && !(await shared.browser.catch(() => null))?.connected) await closeShared(shared);
   shared ??= await launch();
   const s = shared;
   clearTimeout(s.timer);
   const browser = await s.browser.catch((err) => { closeShared(s); throw err; });
-  const context = await browser.createBrowserContext();
+  const open = async () => {
+    const context = await browser.createBrowserContext();
+    const page = await context.newPage();
+    if (viewport) await page.setViewport(viewport);
+    return { s, context, page };
+  };
+  return within(limits.openMs, open(), "The browser stopped responding").catch(async (err) => {
+    await closeShared(s, { hung: true });
+    if (!retry) throw err;
+    return openPage(viewport, false); // a browser can hang or die between pages: once more, with a new one
+  });
+}
+
+async function withBrowser(fn, viewport) {
+  const { s, context, page } = await openPage(viewport);
   try {
-    return await fn(await context.newPage());
+    return await fn(page);
   } finally {
-    await context.close().catch(() => {});
-    s.timer = setTimeout(() => closeShared(s), IDLE_MS);
-    s.timer.unref(); // an idle browser never keeps the process alive; puppeteer closes it when the process exits
+    if (await within(limits.closeMs, context.close(), "close").then(() => false, () => true)) await closeShared(s, { hung: true });
+    else (s.timer = setTimeout(() => closeShared(s), IDLE_MS)).unref(); // an idle browser never keeps the process alive; puppeteer closes it when the process exits
   }
 }
 
