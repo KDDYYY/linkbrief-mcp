@@ -4,6 +4,11 @@ import { parentPort } from "node:worker_threads";
 
 const readers = {
   html: async ({ html, links, url }) => (await import("./page.mjs")).extract(html, { links, url, pick: (await import("./sites.mjs")).pickFor(url) }),
+  // Text that is Markdown already (.md files, GitHub), or HTML from a public API.
+  text: async ({ markdown, html, links }) => {
+    const { tidyMarkdown, toMarkdown } = await import("./page.mjs");
+    return markdown != null ? tidyMarkdown(markdown, { links }) : toMarkdown(html, { links });
+  },
   pdf: async ({ bytes }) => (await import("./page.mjs")).pdfToMarkdown(bytes),
 };
 const office = async ({ kind, bytes }) => (await import("./office.mjs")).officeToMarkdown(bytes, kind);

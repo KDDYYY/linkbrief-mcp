@@ -457,7 +457,7 @@ export function tidyMarkdown(markdown, { links = true } = {}) {
     .replace(ZERO_WIDTH, "")
     .replace(/\[\s*\]\([^)]*\)/g, "") // links left empty once icons/images were dropped
     .replace(/^([ \t]*(?:-|\d+\.)) {2,}/gm, "$1 ") // turndown pads list markers to 4 columns
-    .replace(/[ \t ]+$/gm, "")
+    .replace(/(?<![ \t ])[ \t ]+$/gm, "") // the lookbehind keeps a long run of spaces linear
     .replace(/^[ \t]*[-*+]$/gm, "") // list items left empty once icon-only buttons were dropped
     .replace(/^[ \t ]+(?![-*+] |\d+\. )/gm, "") // stray indentation (often NBSP); keeps nested list items
     .replace(/\n{3,}/g, "\n\n")
@@ -831,12 +831,13 @@ function warmPageWorker() {
   }
   return pageWorker;
 }
-export function extractPage(html, { links, url }, { timeoutMs = 20_000 } = {}) {
+export const extractPage = (html, { links, url }, limits) => readInWorker({ kind: "html", html, links, url }, limits);
+function readInWorker(message, { timeoutMs = 20_000 } = {}) {
   const read = async () => {
     const worker = warmPageWorker();
     worker.ref();
     try {
-      return await ask(worker, { kind: "html", html, links, url }, [], { what: "page", timeoutMs, memoryMb: PARSE_LIMITS.memoryMb });
+      return await ask(worker, message, [], { what: "page", timeoutMs, memoryMb: PARSE_LIMITS.memoryMb });
     } catch (err) {
       if (pageWorker === worker) pageWorker = null; // stopped or in doubt: the next page gets a new one
       worker.terminate();
@@ -1050,7 +1051,7 @@ export const loaderFor = (raw) => sites.find((s) => s.load && s.match(new URL(ra
 
 async function fetchViaLoader(site, u, links) {
   const { html, markdown, ...meta } = await site.load(u, getJson);
-  const md = markdown != null ? tidyMarkdown(markdown, { links }) : toMarkdown(html, { links });
+  const md = await readInWorker({ kind: "text", markdown, html, links });
   return result(u.href, { ...meta, markdown: md }); // same shape as every other page (no images or attachments)
 }
 
@@ -1121,7 +1122,7 @@ async function fetchPlain(raw, { links }) {
       // Plain text (code files, llms.txt) and Markdown docs: links are collected before any are stripped, for fetch_site.
       const raw = (await readBody(res)).trim();
       const hrefs = [...raw.matchAll(/\]\(([^)\s]+)/g)].map((m) => m[1]);
-      page = { markdown: /markdown/i.test(type) ? tidyMarkdown(raw, { links }) : raw, hrefs };
+      page = { markdown: /markdown/i.test(type) ? await readInWorker({ kind: "text", markdown: raw, links }) : raw, hrefs };
     } else {
       const html = await readBody(res);
       if (isBotWall(html)) throw botWallError(url);

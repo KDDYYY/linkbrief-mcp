@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import zlib from "node:zlib";
-import { attachmentName, cookieJar, testAllowHosts, extract, guardedLookup, stripInvisible, steeringPassages, imageSize, pixelTiles, toMarkdown, withHostSlot, paginate, isBlockedIp, assertPublicUrl, readBody, formatPage, pdfToMarkdown, isBotWall, fetchText, outline, section, crawlSite, find } from "./page.mjs";
+import { attachmentName, tidyMarkdown, cookieJar, testAllowHosts, extract, guardedLookup, stripInvisible, steeringPassages, imageSize, pixelTiles, toMarkdown, withHostSlot, paginate, isBlockedIp, assertPublicUrl, readBody, formatPage, pdfToMarkdown, isBotWall, fetchText, outline, section, crawlSite, find } from "./page.mjs";
 import http from "node:http";
 import { closeBrowser, findBrowser, renderPage, sliceImage } from "./browser.mjs";
 
@@ -510,6 +510,11 @@ assert.ok(isBotWall("<html><head><title>Reddit - Prove your humanity</title></he
   assert.match(again.out, /already registered/);
   assert.equal(setup({ dir, exec: () => ({ ok: false, output: "no network" }), print: () => {} }), 1);
   fs.rmSync(dir, { recursive: true, force: true });
+}
+{
+  const started = Date.now();
+  assert.equal(tidyMarkdown("a" + " ".repeat(200_000) + "b  \nc\u00a0 "), "a" + " ".repeat(200_000) + "b\nc");
+  assert.ok(Date.now() - started < 1000, "a long run of spaces is not scanned again from every space");
 }
 assert.equal(extract("").markdown, "");
 assert.match(extract("<p>fragment only</p>").markdown, /fragment only/);
