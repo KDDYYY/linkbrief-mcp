@@ -32,23 +32,19 @@ const DEFAULT_URLS = [
   "https://calibre-ebook.com/downloads/demos/demo.docx",
   "https://go.microsoft.com/fwlink/?LinkID=521962",
   // Global sites
-  "https://namu.wiki/w/%EA%B9%80%EC%B9%98",
   "https://github.com/modelcontextprotocol/servers",
   "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
   "https://news.ycombinator.com/",
   "https://www3.nhk.or.jp/news/",
   // Google
   "https://blog.google/",
-  // Other languages (UTF-8)
+  // Other languages (UTF-8). One Wikipedia only: it answers GitHub's shared addresses with HTTP 429 after the first page.
   "https://en.wikipedia.org/wiki/Kimchi",
   "https://www.bbc.com/news",
-  "https://fr.wikipedia.org/wiki/Kimchi",
+  "https://developer.mozilla.org/fr/docs/Web/JavaScript",
   "https://www.lemonde.fr/",
-  "https://zh.wikipedia.org/wiki/韩国泡菜",
-  "https://ja.wikipedia.org/wiki/キムチ",
-  "https://th.wikipedia.org/wiki/กิมจิ",
+  "https://www.bbc.com/thai",
   "https://www.thairath.co.th/",
-  "https://vi.wikipedia.org/wiki/Kimchi",
   "https://vnexpress.net/",
   // Legacy charsets
   "https://www.aozora.gr.jp/cards/000148/files/752_14964.html", // Shift_JIS
@@ -56,7 +52,7 @@ const DEFAULT_URLS = [
 ];
 
 // Refused by the site (bot check) or by linkbrief: these must fail, with a clear message, and are not counted.
-const REFUSED = ["https://medium.com/", "https://www.reddit.com/r/ClaudeAI/", "https://www.google.com/search?q=kimchi"];
+const REFUSED = ["https://namu.wiki/w/%EA%B9%80%EC%B9%98", "https://medium.com/", "https://www.reddit.com/r/ClaudeAI/", "https://www.google.com/search?q=kimchi"];
 
 const SCRIPTS = { Hangul: /\p{Script=Hangul}/gu, Latin: /\p{Script=Latin}/gu, Han: /\p{Script=Han}/gu, Kana: /[\p{Script=Hiragana}\p{Script=Katakana}]/gu, Thai: /\p{Script=Thai}/gu };
 
@@ -100,7 +96,7 @@ for (const url of urls) {
 }
 if (!args.length && !korean) {
   // fetch_pages: several links in one call, one of them failing
-  const multi = ["https://ko.wikipedia.org/wiki/한글", "https://en.wikipedia.org/wiki/Kimchi", "https://www.google.com/search?q=x"];
+  const multi = ["https://docs.stripe.com/testing-use-cases.md", "https://developer.mozilla.org/en-US/docs/Web/JavaScript", "https://www.google.com/search?q=x"];
   const r = await client.callTool({ name: "fetch_pages", arguments: { urls: multi, max_length_per_page: 2000 } });
   const sections = r.content[0].text.split(/^=== Page \d+ of \d+ ===$/m).slice(1); // [0] is the fetched-content marker
   const ok = sections.filter((s) => !s.includes("[Failed:")).length;
