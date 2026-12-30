@@ -91,7 +91,7 @@ Logs go only to standard error, which the agent receives; nothing is written to 
 | DNS rebinding (one address when checked, another when connecting) | The address actually connected to is checked again; the browser goes through the guard proxy | `test.mjs` (proxy unit test) |
 | Prompt injection | Hidden text and invisible characters removed, text addressed to AI flagged, random-code fence, MCP server instructions; [details below](#prompt-injection) | `test.mjs`, `test-http.mjs`, real-browser test |
 | Documents built to exhaust memory (zip bombs, huge PDFs) | Download caps (web 5 MB, documents 30 MB), 60 MB decompression cap, documents parsed in a worker (768 MB, 60 s, two at a time) | `test.mjs`, `test-http.mjs`, fuzz test |
-| Pages or documents that never finish | 20 s per request, 45 s in the browser, 60 s per document | `test-http.mjs` |
+| Pages or documents that never finish | 20 s per request, 45 s in the browser, 60 s per document, 20 s to parse a web page. Pages are parsed in a worker too, so other requests are answered meanwhile | `test-http.mjs` |
 | Data leaking between sites | A new browsing context per page (no shared cookies or storage) | `test.mjs` (real browser) |
 | Supply chain (a swapped package) | Built on GitHub Actions and published with npm provenance; no dependency runs install scripts | `npm audit signatures` |
 | Bypassing bot checks or logins | Never done; reported only | — |

@@ -13,7 +13,7 @@ import TurndownService from "turndown";
 import { findBrowser, renderPage, setBrowserLookup, sliceImage } from "./browser.mjs";
 import { documentKind, isGenericType, sniffKind } from "./office.mjs";
 import { aiOptOut, robotsAllows } from "./robots.mjs";
-import { isGoogleExport, normalizeUrl, pickFor, sites } from "./sites.mjs";
+import { isGoogleExport, normalizeUrl, sites } from "./sites.mjs";
 
 const MAX_BYTES = 5 * 1024 * 1024;
 const MAX_PDF_BYTES = 30 * 1024 * 1024;
@@ -796,18 +796,56 @@ export async function withHostSlot(url, fn) {
 // exhaust memory or to loop forever (a PDF, an Office or Hangul file from any site) stops that thread, and the
 // server keeps answering. Not a security sandbox: the worker runs with this process's permissions.
 const PARSE_LIMITS = { timeoutMs: 60_000, memoryMb: 768 };
+const parseWorker = (memoryMb) => new Worker(new URL("./parse-worker.mjs", import.meta.url), { resourceLimits: { maxOldGenerationSizeMb: memoryMb } });
+// One question to a worker; it is stopped when it takes too long or breaks, and lives on after an answer.
+function ask(worker, message, transfer, { what, timeoutMs, memoryMb }) {
+  return new Promise((resolve, reject) => {
+    const done = (fn, value) => { clearTimeout(timer); worker.off("message", onMessage); worker.off("error", onError); fn(value); };
+    const stop = (err) => { worker.on("error", () => {}); worker.terminate(); done(reject, err); };
+    const onMessage = (m) => (m.error ? done(reject, new Error(m.error)) : done(resolve, m.page));
+    const onError = (err) => stop(err.code === "ERR_WORKER_OUT_OF_MEMORY" ? new Error(`Reading this ${what} needed more than ${memoryMb} MB and was stopped`) : err);
+    const timer = setTimeout(() => stop(new Error(`Reading this ${what} took more than ${timeoutMs / 1000} seconds and was stopped`)), timeoutMs);
+    worker.on("message", onMessage);
+    worker.on("error", onError);
+    worker.postMessage(message, transfer);
+  });
+}
 // At most two at a time (the per-site slot, keyed "documents"): ten attachments or PDFs in one call would
 // otherwise start ten workers allowed 768 MB each.
 export function parseDocument(bytes, kind, { timeoutMs = PARSE_LIMITS.timeoutMs, memoryMb = PARSE_LIMITS.memoryMb } = {}) {
-  return withHostSlot("parse://documents", () => new Promise((resolve, reject) => {
-    const worker = new Worker(new URL("./parse-worker.mjs", import.meta.url), { resourceLimits: { maxOldGenerationSizeMb: memoryMb } });
-    const done = (fn, value) => { clearTimeout(timer); worker.terminate(); fn(value); };
-    const timer = setTimeout(() => done(reject, new Error(`Reading this document took more than ${timeoutMs / 1000} seconds and was stopped`)), timeoutMs);
-    worker.once("message", (m) => (m.error ? done(reject, new Error(m.error)) : done(resolve, m.page)));
-    worker.once("error", (err) => done(reject, err.code === "ERR_WORKER_OUT_OF_MEMORY" ? new Error(`Reading this document needed more than ${memoryMb} MB and was stopped`) : err));
+  return withHostSlot("parse://documents", () => {
+    const worker = parseWorker(memoryMb);
     const copy = new Uint8Array(bytes); // its own buffer, handed over without another copy
-    worker.postMessage({ kind, bytes: copy }, [copy.buffer]);
-  }));
+    return ask(worker, { kind, bytes: copy }, [copy.buffer], { what: "document", timeoutMs, memoryMb }).finally(() => worker.terminate());
+  });
+}
+
+// Web pages too: thousands of nested tags take the HTML parser minutes. One worker is kept for all pages (starting
+// one takes up to a second) and reads them one at a time; it is replaced after a page that had to be stopped.
+let pageWorker, pageQueue = Promise.resolve();
+function warmPageWorker() {
+  if (!pageWorker) {
+    const worker = pageWorker = parseWorker(PARSE_LIMITS.memoryMb);
+    worker.once("exit", () => { if (pageWorker === worker) pageWorker = null; });
+    worker.unref(); // an idle worker does not keep the process running
+  }
+  return pageWorker;
+}
+export function extractPage(html, { links, url }, { timeoutMs = 20_000 } = {}) {
+  const read = async () => {
+    const worker = warmPageWorker();
+    worker.ref();
+    try {
+      return await ask(worker, { kind: "html", html, links, url }, [], { what: "page", timeoutMs, memoryMb: PARSE_LIMITS.memoryMb });
+    } catch (err) {
+      if (pageWorker === worker) pageWorker = null; // stopped or in doubt: the next page gets a new one
+      worker.terminate();
+      throw err;
+    } finally {
+      worker.unref();
+    }
+  };
+  return (pageQueue = pageQueue.then(read, read));
 }
 
 export async function pdfToMarkdown(bytes) {
@@ -961,7 +999,7 @@ async function fetchRendered(url, links) {
   const rendered = await renderPage(url, assertPublicUrl);
   if (isBotWall(rendered.html)) throw botWallError(rendered.url);
   if (rendered.status >= 400) throw new Error(`Fetch failed in browser: HTTP ${rendered.status} for ${rendered.url}`);
-  const page = extract(rendered.html, { links, pick: pickFor(rendered.url), url: rendered.url });
+  const page = await extractPage(rendered.html, { links, url: rendered.url });
   page.noai = hasNoai(rendered.html);
   if (page.markdown.length < 200 && !page.images.length && !page.attachments.length) throw new Error(`Page text too short even after JavaScript rendering - page may need login: ${rendered.url}`);
   return result(rendered.url, page);
@@ -1037,6 +1075,7 @@ async function fetchPlain(raw, { links }) {
   if (process.env.LINKBRIEF_ROBOTS === "always" && !(await robotsAllow(normalizeUrl(raw)))) throw robotsBlocked(raw);
   const loader = loaderFor(raw);
   if (loader) return fetchViaLoader(loader, new URL(raw), links);
+  warmPageWorker(); // starts while the page downloads
   let url = normalizeUrl(raw);
   let shared = isGoogleExport(url) && raw; // the link people share, shown instead of the one-time download address
   // Some sites set a cookie and redirect until it comes back: Brunch to the same URL, Nature through a sign-in
@@ -1086,7 +1125,7 @@ async function fetchPlain(raw, { links }) {
     } else {
       const html = await readBody(res);
       if (isBotWall(html)) throw botWallError(url);
-      page = extract(html, { links, pick: pickFor(url), url });
+      page = await extractPage(html, { links, url });
       page.noai = hasNoai(html, res.headers.get("x-robots-tag"));
       if (page.markdown.length < 200 && !page.images.length && !page.attachments.length) throw browserRetryable(`Page text too short (${page.markdown.length} chars) - page may need JavaScript or login: ${url}`, url);
       // A short page whose <noscript> says JavaScript is needed is an app shell with some menu text (Nuxt, React):

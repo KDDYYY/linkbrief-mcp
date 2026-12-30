@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Security
+- **A web page built to be slow to parse can no longer freeze linkbrief.** Thousands of nested tags kept it busy for half a minute or more, with nothing else answered. Pages are now read in a worker thread, as documents already were, and stopped after 20 seconds. The first page of a session takes up to a second longer; the rest are as fast as before.
+- Lockfile: cross-spawn 7.1.2, hono 4.13.28.
+
 ## 0.8.0 — 2026-12-23
 
 ### Added

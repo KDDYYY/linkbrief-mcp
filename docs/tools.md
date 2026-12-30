@@ -308,6 +308,7 @@ A failure comes back as `isError: true` with the reason. linkbrief **already ret
 | `Fetch failed: HTTP 404` / `HTTP 5xx` | 404 no; 5xx may work a little later | Check the address, or try again later |
 | `The page did not finish rendering within 45 seconds` | Sometimes | Try once more, then tell the user |
 | `Reading this document took more than 60 seconds` / `needed more than 768 MB` | No | The file is too large or broken |
+| `Reading this page took more than 20 seconds` | No | The page's structure is abnormally complex |
 | `This .hwp document is distribution-protected` / `password-protected` | No | Suggest saving it as PDF and attaching it |
 | `Not a web page or a supported document` | No | ZIPs, images and installers are not read |
 

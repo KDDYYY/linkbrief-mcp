@@ -313,6 +313,7 @@ Naver news search for "전세 사기 예방": 3 of about 12,345 results. Read on
 | `Fetch failed: HTTP 404` / `HTTP 5xx` | 404는 아니요, 5xx는 잠시 뒤에는 될 수 있습니다 | 주소를 확인하거나 잠시 뒤 다시 |
 | `The page did not finish rendering within 45 seconds` | 가끔 됩니다 | 한 번 더 시도하고, 안 되면 알립니다 |
 | `Reading this document took more than 60 seconds` / `needed more than 768 MB` | 아니요 | 파일이 너무 크거나 깨졌습니다 |
+| `Reading this page took more than 20 seconds` | 아니요 | 페이지 구조가 비정상적으로 복잡합니다 |
 | `This .hwp document is distribution-protected` / `password-protected` | 아니요 | PDF로 저장해 직접 첨부하라고 안내합니다 |
 | `Not a web page or a supported document` | 아니요 | ZIP·이미지·설치 파일 등은 읽지 않습니다 |
 

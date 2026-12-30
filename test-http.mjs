@@ -10,7 +10,7 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import CFB from "cfb";
 import { deflateSync, strToU8, zipSync } from "fflate";
-import { crawlSite, fetchText, parseDocument, testAllowHosts } from "./page.mjs";
+import { crawlSite, extractPage, fetchText, parseDocument, testAllowHosts } from "./page.mjs";
 import { cli } from "./cli.mjs";
 import { createServer } from "./tools.mjs";
 
@@ -393,6 +393,18 @@ delete process.env.LINKBRIEF_ROBOTS;
     // Five at once: all finish, two at a time (the time limit starts when a parse starts, not while it waits).
     const five = await Promise.all(Array.from({ length: 5 }, () => parseDocument(pdf, "pdf", { timeoutMs: 20_000 })));
     assert.ok(five.every((p) => /Worker PDF text/.test(p.markdown)));
+  }
+  // Web pages too: one built to keep the HTML parser busy for minutes is stopped, the server answers meanwhile,
+  // and the pages waiting behind it are still read.
+  {
+    const nested = "<div>".repeat(200_000) + "x";
+    const started = Date.now();
+    const stuck = assert.rejects(extractPage(nested, { url: "https://example.com/nested" }, { timeoutMs: 1500 }), /Reading this page took more than 1\.5 seconds and was stopped/);
+    const next = extractPage(`<p>${"Read after the stopped page. ".repeat(20)}</p>`, { url: "https://example.com/" });
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    assert.ok(Date.now() - started < 1000, "the server's own thread stays free");
+    await stuck;
+    assert.match((await next).markdown, /Read after the stopped page/);
   }
 
   // Prompt injection: hidden text and invisible characters removed and said first; text addressed to AI flagged.

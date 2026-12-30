@@ -1,7 +1,8 @@
 // Live check against real sites through the MCP server (needs internet; not part of `npm test`).
 // Usage: npm run check:live [-- <url> ...]
 // LIVE_MIN_OK=0.8 exits with 1 when fewer than 80% of the pages are read (the weekly CI run). A site's AI
-// opt-out is the site's choice, not a failure. In GitHub Actions a summary table goes to the job summary.
+// opt-out is the site's choice, not a failure, and neither is a page listed as refused below. In GitHub Actions a
+// summary table goes to the job summary, and each failure becomes an annotation (readable without signing in).
 import { appendFileSync, readFileSync } from "node:fs";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
@@ -36,12 +37,8 @@ const DEFAULT_URLS = [
   "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
   "https://news.ycombinator.com/",
   "https://www3.nhk.or.jp/news/",
-  // Bot check: expected to fail with a clear message
-  "https://medium.com/",
-  "https://www.reddit.com/r/ClaudeAI/",
   // Google
   "https://blog.google/",
-  "https://www.google.com/search?q=kimchi",
   // Other languages (UTF-8)
   "https://en.wikipedia.org/wiki/Kimchi",
   "https://www.bbc.com/news",
@@ -57,6 +54,9 @@ const DEFAULT_URLS = [
   "https://www.aozora.gr.jp/cards/000148/files/752_14964.html", // Shift_JIS
   "http://www.people.com.cn/", // GB2312/GBK
 ];
+
+// Refused by the site (bot check) or by linkbrief: these must fail, with a clear message, and are not counted.
+const REFUSED = ["https://medium.com/", "https://www.reddit.com/r/ClaudeAI/", "https://www.google.com/search?q=kimchi"];
 
 const SCRIPTS = { Hangul: /\p{Script=Hangul}/gu, Latin: /\p{Script=Latin}/gu, Han: /\p{Script=Han}/gu, Kana: /[\p{Script=Hiragana}\p{Script=Katakana}]/gu, Thai: /\p{Script=Thai}/gu };
 
@@ -86,6 +86,7 @@ for (const url of urls) {
   }
   if (r.isError) {
     failed++;
+    if (process.env.GITHUB_ACTIONS) console.log(`::warning title=Not read::${url} ${text.split("\n")[0].slice(0, 300)}`);
     rows.push(`| ${url} | **failed**: ${text.split("\n")[0].replace(/\|/g, "/").slice(0, 160)} | ${secs}s |`);
     console.log(`FAIL ${url} (${secs}s)\n     ${text}`);
     continue;
@@ -105,6 +106,10 @@ if (!args.length && !korean) {
   const ok = sections.filter((s) => !s.includes("[Failed:")).length;
   const good = ok === 2 && !r.isError;
   if (!good) failed++;
+  for (const url of REFUSED) {
+    const refused = await client.callTool({ name: "fetch_page", arguments: { url } });
+    console.log(`${refused.isError ? "refused, as expected" : "READ, no longer refused"}: ${url} ${refused.isError ? refused.content[0].text.split("\n")[0].slice(0, 120) : ""}`);
+  }
   rows.push(`| fetch_pages (3 links, 1 must fail) | ${good ? "ok" : "**failed**"} | |`);
   console.log(`\n${ok === 2 && !r.isError ? "OK  " : "FAIL"} fetch_pages: ${sections.length} sections, ${ok} fetched, ${sections.length - ok} failed as expected`);
 }
