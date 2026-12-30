@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.8.1 — 2026-12-30
 
 ### Security
 - **A web page or Markdown file built to be slow to parse can no longer freeze linkbrief.** Thousands of nested tags, or a very long run of spaces, kept it busy for half a minute or more, with nothing else answered. Pages are now read in a worker thread, as documents already were, and stopped after 20 seconds. The first page of a session takes up to a second longer; the rest are as fast as before.

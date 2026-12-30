@@ -29,7 +29,7 @@ npx -y linkbrief-mcp@latest setup
 사용자 폴더의 `.linkbrief`에 설치하고, Claude Code와 Codex가 있으면 등록까지 합니다. Claude Code를 다시 열고 `/mcp`에서 `linkbrief`가 연결됐는지 확인하면 끝입니다.
 
 - **Claude Desktop:** [릴리스](https://github.com/KDDYYY/linkbrief-mcp/releases/latest)의 `linkbrief.mcpb`를 더블클릭하면 설치됩니다.
-- **Cursor, VS Code:** [![Install in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=linkbrief&config=eyJjb21tYW5kIjoibnB4IC15IGxpbmticmllZi1tY3BAMC44LjAifQ%3D%3D) [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=linkbrief&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22linkbrief-mcp%400.8.0%22%5D%7D)
+- **Cursor, VS Code:** [![Install in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=linkbrief&config=eyJjb21tYW5kIjoibnB4IC15IGxpbmticmllZi1tY3BAMC44LjEifQ%3D%3D) [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=linkbrief&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22linkbrief-mcp%400.8.1%22%5D%7D)
 - **다른 앱:** `setup`이 마지막에 보여 주는 설정을 앱의 MCP 설정에 붙여 넣으세요.
 - **업데이트:** 같은 명령을 다시 실행합니다. 그 전에는 저절로 바뀌지 않습니다([변경 내역](CHANGELOG.md)).
 - **이전 버전을 `npx`로 등록했다면:** `claude mcp remove linkbrief -s user`를 먼저 실행한 뒤 `setup`을 실행하세요. 시작이 빨라집니다.

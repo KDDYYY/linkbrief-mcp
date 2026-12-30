@@ -1,7 +1,7 @@
 {
   "name": "linkbrief-mcp",
   "mcpName": "io.github.KDDYYY/linkbrief-mcp",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "MCP server that reads links for AI agents (Claude, Cursor, Codex): web pages, Naver blogs and news, PDF, Word, Excel and Korean HWP/HWPX documents as clean Markdown. Runs on your PC, no API key. 링크와 한글(HWP) 문서를 읽어 주는 MCP 서버",
   "type": "module",
   "bin": {

@@ -29,7 +29,7 @@ npx -y linkbrief-mcp@latest setup
 It installs into `.linkbrief` in your user folder and registers itself with Claude Code and Codex if you have them. Reopen Claude Code and check `/mcp` shows `linkbrief`.
 
 - **Claude Desktop:** double-click `linkbrief.mcpb` from the [latest release](https://github.com/KDDYYY/linkbrief-mcp/releases/latest).
-- **Cursor, VS Code:** [![Install in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=linkbrief&config=eyJjb21tYW5kIjoibnB4IC15IGxpbmticmllZi1tY3BAMC44LjAifQ%3D%3D) [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=linkbrief&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22linkbrief-mcp%400.8.0%22%5D%7D)
+- **Cursor, VS Code:** [![Install in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=linkbrief&config=eyJjb21tYW5kIjoibnB4IC15IGxpbmticmllZi1tY3BAMC44LjEifQ%3D%3D) [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=linkbrief&config=%7B%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22linkbrief-mcp%400.8.1%22%5D%7D)
 - **Other apps:** paste the settings `setup` prints at the end into the app's MCP settings.
 - **Update:** run the same command again. Until then nothing changes by itself ([changelog](CHANGELOG.md)).
 - **Registered with `npx` before?** Run `claude mcp remove linkbrief -s user`, then `setup`. It starts faster.
